@@ -1,0 +1,55 @@
+{
+  "run_id": "20261130T144105-ecafd984",
+  "base_model": "model/Qwen3-8B",
+  "embedding_model": "model/Qwen3-Embedding-0.6B",
+  "embedding_dimensions": 1024,
+  "auxiliary_nli": "model/mDeBERTa-v3-base-mnli-xnli (CASP entailment/contradiction)",
+  "model_service": "http://127.0.0.1:18888/v1",
+  "server_engine": "Transformers BF16 CUDA",
+  "context_length": 16384,
+  "max_output_tokens": 10000,
+  "concurrency": 1,
+  "temperature": 0.6,
+  "top_p": 0.95,
+  "top_k": 20,
+  "min_p": 0,
+  "seed": 42,
+  "seed_policy": "torch.manual_seed(42) per request",
+  "enable_thinking": true,
+  "thinking_policy": "forced at service for all calls; CASP experimental QwenClient uses thinking=True for every operation",
+  "dataset": "dataset/memory_update_pilot/smoke.jsonl",
+  "baseline": "project copied Mem0 v0.1.118 adapted to Qwen3; direct Memory.add; no CASP guards",
+  "store": "separate persistent local Qdrant and SQLite per method/run; unique user per sample",
+  "config": {
+    "experiment": "full",
+    "seed": 42,
+    "models": {
+      "llm_path": "model/Qwen3-8B",
+      "llm_service_url": "http://127.0.0.1:18888/v1",
+      "llm_served_name": "Qwen3-8B-local",
+      "embedding_path": "model/Qwen3-Embedding-0.6B",
+      "nli_path": "model/mDeBERTa-v3-base-mnli-xnli",
+      "embedding_dimensions": 1024
+    },
+    "paths": {
+      "dataset": "dataset/HaluMem-Medium",
+      "mem0": "mem0_v0.1.118_local",
+      "results": "results"
+    },
+    "modules": {
+      "preconditions": true,
+      "counterfactual": true,
+      "patch_check": true,
+      "hard_lock": true,
+      "multi_anchor": true,
+      "split_condition": true,
+      "contradiction_threshold": 0.8,
+      "entailment_threshold": 0.5,
+      "modification_cost": 0.5,
+      "miss_cost": 1.0,
+      "dependency_weight": 1.0,
+      "propagation": 1.0,
+      "max_spans": 22
+    }
+  }
+}

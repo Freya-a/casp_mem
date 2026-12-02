@@ -1,0 +1,52 @@
+| Run | Group | Metric | Value (valid n) | Unavailable |
+| --- | --- | --- | ---: | ---: |
+| full | Overall | qa_accuracy | N/A (n=0) | 11 |
+| full | Overall | token_f1 | N/A (n=0) | 11 |
+| full | Overall | halumem_official_hallucination_rate | N/A (n=0) | 11 |
+| full | Overall | forgetting_rate | N/A (n=0) | 11 |
+| full | Overall | invariant_span_retention | N/A (n=0) | 11 |
+| full | Overall | zero_damage_rate | N/A (n=0) | 11 |
+| full | Overall | scope_precision | N/A (n=0) | 11 |
+| full | Overall | scope_recall | N/A (n=0) | 11 |
+| full | Overall | scope_f1 | N/A (n=0) | 11 |
+| full | Overall | guard_rejected_rate | N/A (n=0) | 11 |
+| full | Overall | output_tokens | N/A (n=0) | 11 |
+| full | Overall | elapsed_seconds | N/A (n=0) | 11 |
+| full | A | qa_accuracy | N/A (n=0) | 6 |
+| full | A | token_f1 | N/A (n=0) | 6 |
+| full | A | halumem_official_hallucination_rate | N/A (n=0) | 6 |
+| full | A | forgetting_rate | N/A (n=0) | 6 |
+| full | A | invariant_span_retention | N/A (n=0) | 6 |
+| full | A | zero_damage_rate | N/A (n=0) | 6 |
+| full | A | scope_precision | N/A (n=0) | 6 |
+| full | A | scope_recall | N/A (n=0) | 6 |
+| full | A | scope_f1 | N/A (n=0) | 6 |
+| full | A | guard_rejected_rate | N/A (n=0) | 6 |
+| full | A | output_tokens | N/A (n=0) | 6 |
+| full | A | elapsed_seconds | N/A (n=0) | 6 |
+| full | B | qa_accuracy | N/A (n=0) | 3 |
+| full | B | token_f1 | N/A (n=0) | 3 |
+| full | B | halumem_official_hallucination_rate | N/A (n=0) | 3 |
+| full | B | forgetting_rate | N/A (n=0) | 3 |
+| full | B | invariant_span_retention | N/A (n=0) | 3 |
+| full | B | zero_damage_rate | N/A (n=0) | 3 |
+| full | B | scope_precision | N/A (n=0) | 3 |
+| full | B | scope_recall | N/A (n=0) | 3 |
+| full | B | scope_f1 | N/A (n=0) | 3 |
+| full | B | guard_rejected_rate | N/A (n=0) | 3 |
+| full | B | output_tokens | N/A (n=0) | 3 |
+| full | B | elapsed_seconds | N/A (n=0) | 3 |
+| full | C | qa_accuracy | N/A (n=0) | 2 |
+| full | C | token_f1 | N/A (n=0) | 2 |
+| full | C | halumem_official_hallucination_rate | N/A (n=0) | 2 |
+| full | C | forgetting_rate | N/A (n=0) | 2 |
+| full | C | invariant_span_retention | N/A (n=0) | 2 |
+| full | C | zero_damage_rate | N/A (n=0) | 2 |
+| full | C | scope_precision | N/A (n=0) | 2 |
+| full | C | scope_recall | N/A (n=0) | 2 |
+| full | C | scope_f1 | N/A (n=0) | 2 |
+| full | C | guard_rejected_rate | N/A (n=0) | 2 |
+| full | C | output_tokens | N/A (n=0) | 2 |
+| full | C | elapsed_seconds | N/A (n=0) | 2 |
+
+注：n 为各指标有效分母；跨度保留率的 n 为跨度数，其余通常为样本数。具体不可用原因及待人工复核数见 CSV 和各 metrics.json。

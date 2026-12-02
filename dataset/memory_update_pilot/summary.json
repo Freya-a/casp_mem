@@ -1,0 +1,39 @@
+{
+  "requested": {
+    "A": 40,
+    "B": 40,
+    "C": 40
+  },
+  "requested_smoke": {
+    "A": 6,
+    "B": 6,
+    "C": 6
+  },
+  "actual": {
+    "A": 6,
+    "B": 3,
+    "C": 2
+  },
+  "smoke_actual": {
+    "A": 6,
+    "B": 3,
+    "C": 2
+  },
+  "input_sha256": {
+    "dataset/LongMemEval/longmemeval_s_knowledge_update.json": "1dcb1253b357b1fd9609ef5a17b228bcd14f8cee9e8317a7cd4c23d5c0a5c60d",
+    "dataset/HaluMem-Medium/HaluMem-Medium.jsonl": "486fbc130a5c8781a2af27ffa508a1d7855245137aa449c193ac4d29c45634e7"
+  },
+  "review_status": "全部待人工复核",
+  "qwen3_8b_used": false,
+  "construction": "助手逐条整理来源事实、附逐条来源原文；冒烟集是主集子集",
+  "shortfall": {
+    "A": 34,
+    "B": 37,
+    "C": 38
+  },
+  "smoke_shortfall": {
+    "A": 0,
+    "B": 3,
+    "C": 4
+  }
+}

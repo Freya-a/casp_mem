@@ -1,8 +1,18 @@
 import re
+import logging
+from dataclasses import replace
 from casp_mem.schemas import PatchOp
 from casp_mem.patching.patch_checker import check
 
 OPS = {'REPLACE_ATTR', 'SPLIT_CONDITION', 'PRUNE_OR_ADAPT'}
+logger = logging.getLogger(__name__)
+_FUNCTION_AND_TIME_WORDS = set('the and for with from that this those these their they them was were has have had are is am be been being but not its his her she him into than then also more less other some same every each once twice weekly daily monthly yearly week weeks day days month months year years one two three four five six seven eight nine ten first second third morning evening afternoon usually currently now previously before after used to'.split())
+
+
+def _unmentioned_content(original, candidate, evidence):
+    def words(value):
+        return {w.casefold() for w in re.findall(r'[^\W_]+', value) if len(w) >= 3 and not w.isdigit()}
+    return sorted(words(original) - words(candidate) - words(evidence) - _FUNCTION_AND_TIME_WORDS)
 
 def generate(llm, nli, text, evidence, spans, decisions, options):
     affected = {d.span_id for d in decisions if d.label != 'LOCKED_INVARIANT'}
@@ -12,12 +22,21 @@ def generate(llm, nli, text, evidence, spans, decisions, options):
             context_ids.update(spans[j].id for j in (idx-1, idx+1) if 0 <= j < len(spans))
     context = [{'id':s.id, 'text':text[s.start:s.end], 'editable':s.id in affected} for s in spans if s.id in context_ids]
     def validate(patches):
-        if not isinstance(patches, list) or any(not isinstance(p, PatchOp) for p in patches) or {p.span_id for p in patches} != affected or len(patches) != len(affected):
+        if not isinstance(patches, list) or any(not isinstance(p, PatchOp) for p in patches):
             raise ValueError('patches must cover affected spans exactly once')
+        ids = [p.span_id for p in patches]
+        if set(ids) != affected or len(ids) != len(affected):
+            missing = sorted(affected - set(ids))
+            extra = sorted(set(ids) - affected)
+            duplicates = sorted(i for i in set(ids) if ids.count(i) > 1)
+            raise ValueError(f'patches must cover affected spans exactly once; expected {sorted(affected)}; missing {missing}; extra {extra}; duplicates {duplicates}')
         for p in patches:
             decision = next(d for d in decisions if d.span_id == p.span_id)
+            span = next(s for s in spans if s.id == p.span_id)
             if p.operation not in OPS or not isinstance(p.text, str) or (not p.text.strip() and not (p.text == '' and p.operation == 'PRUNE_OR_ADAPT' and p.op_mode == 'PRUNE' and decision.label in {'ATTR_CONFLICT', 'CASCADED_INVALID'} and isinstance(decision.reason, str) and decision.reason.strip())):
                 raise ValueError('invalid patch')
+            if decision.label in {'ATTR_CONFLICT', 'CASCADED_INVALID'} and p.text.strip() == text[span.start:span.end].strip():
+                raise ValueError(f'conflicting span {p.span_id} is unchanged; replace the outdated fact')
             if p.op_mode not in (None, 'PRUNE', 'ADAPT') or (p.op_mode is not None and p.operation != 'PRUNE_OR_ADAPT'):
                 raise ValueError('invalid patch mode')
             if decision.label == 'CONDITION_SHIFT' and p.operation != 'SPLIT_CONDITION':
@@ -34,13 +53,65 @@ def generate(llm, nli, text, evidence, spans, decisions, options):
                     raise ValueError('condition anchors must appear in source and patch')
             elif p.anchors:
                 raise ValueError('anchors require a condition split')
-    patches = llm.patches(evidence, context, decisions, options.get('split_condition', True))
-    validate(patches)
-    if options.get('patch_check', True):
-        failing = [p for p in patches if p.text and not check(nli, evidence, text, p, options.get('contradiction_threshold', .8))]
-        if failing:
-            patches = llm.patches(evidence, context, decisions, options.get('split_condition', True), repair='Patch NLI contradiction; repair once')
-            validate(patches)
-            if any(p.text and not check(nli, evidence, text, p, options.get('contradiction_threshold', .8)) for p in patches):
-                raise ValueError('patch NLI check failed after repair')
-    return patches
+    def attempt(repair=None):
+        patches = llm.patches(evidence, context, decisions, options.get('split_condition', True), repair=repair)
+        if isinstance(patches, list):
+            normalized = []
+            span_map = {s.id: s for s in spans}
+            for patch in patches:
+                if (isinstance(patch, PatchOp) and patch.operation == 'REPLACE_ATTR'
+                        and isinstance(patch.text, str) and isinstance(patch.new_branch, str)
+                        and patch.new_branch.strip() and patch.text.strip() == patch.new_branch.strip()):
+                    span = span_map.get(patch.span_id)
+                    old_value, new_value = patch.old_branch, patch.new_branch
+                    original = text[span.start:span.end] if span else ''
+                    if isinstance(old_value, str) and old_value.strip() and old_value.strip() == original.strip():
+                        normalized.append(patch)
+                        continue
+                    if (not isinstance(old_value, str) or not old_value.strip() or original.count(old_value) != 1
+                            or new_value not in evidence):
+                        raise ValueError('attribute fragment requires unique source-backed old and new branches')
+                    patch = replace(patch, text=original.replace(old_value, new_value, 1))
+                normalized.append(patch)
+            patches = normalized
+        validate(patches)
+        if options.get('patch_check', True) and any(p.text and not check(nli, evidence, text, p, options.get('contradiction_threshold', .8)) for p in patches):
+            raise ValueError('patch NLI contradiction')
+        preservation = getattr(llm, 'review_patch_preservation', None)
+        if options.get('patch_check', True) and callable(preservation):
+            span_map = {s.id: s for s in spans}
+            for p in patches:
+                span = span_map[p.span_id]
+                original = text[span.start:span.end]
+                # Low-conflict cases need extra caution: a reviewer may call an
+                # omitted, unmentioned detail "implicitly" preserved.
+                if nli.score(evidence, original)['contradiction'] < .2:
+                    missing_words = _unmentioned_content(original, p.text, evidence)
+                    if missing_words:
+                        raise ValueError(f'patch may omit unmentioned old details in span {p.span_id}: {missing_words}')
+                verdict = preservation(original, p.text, evidence)
+                missing = verdict.get('missing') if isinstance(verdict, dict) else None
+                accepted = isinstance(verdict, dict) and verdict.get('verdict') == 'PRESERVED' and missing == []
+                if (not accepted and isinstance(verdict, dict) and verdict.get('verdict') == 'PRESERVED'
+                        and isinstance(missing, list) and missing and all(isinstance(m, str) and m and m in original for m in missing)
+                        and callable(getattr(llm, 'classify_missing_detail', None))):
+                    accepted = True
+                    for detail in missing:
+                        judgment = llm.classify_missing_detail(original, p.text, evidence, detail)
+                        quote = judgment.get('evidence_quote') if isinstance(judgment, dict) else None
+                        if (not isinstance(judgment, dict) or judgment.get('verdict') != 'OBSOLETE'
+                                or not isinstance(quote, str) or len(quote.strip()) < 3 or quote not in evidence
+                                or not isinstance(judgment.get('reason'), str) or not judgment['reason'].strip()):
+                            accepted = False
+                            break
+                if not accepted:
+                    reason = verdict.get('reason', '') if isinstance(verdict, dict) else ''
+                    grounded = [m for m in missing if isinstance(m, str) and m and m in original] if isinstance(missing, list) else []
+                    raise ValueError(f'patch may omit unaffected details in span {p.span_id}: {grounded}; {reason}')
+        return patches
+
+    try:
+        return attempt()
+    except (ValueError, KeyError, TypeError) as exc:
+        logger.warning('Patch validation failed; retrying once: %s', exc)
+        return attempt(repair=f'Patch rejected: {exc}. Regenerate all affected patches and correct this error.')

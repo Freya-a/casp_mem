@@ -4,7 +4,7 @@ from dataclasses import asdict
 from casp_mem.schemas import Span
 
 # Keep delimiters and whitespace exactly where they appeared.
-BOUNDARY = re.compile(r'[。！？；;!?，,.]|\b(?:if|when|unless|while|because)\b|如果|假如|除非|当|因为', re.I)
+BOUNDARY = re.compile(r'[。！？；;!?，,]|(?<!\bDr)\.|(?<=\bDr)\.(?!\s+(?-i:[A-Z]))|\b(?:if|when|unless|while|because)\b|如果|假如|除非|当|因为', re.I)
 
 def segment(text):
     if not text:
@@ -54,5 +54,5 @@ def valid_annotations(spans, preconditions):
     return all(s.kind in {'ASSERTION', 'CONDITION'} and s.scope in {'NONE', 'LOCAL', 'FORWARD', 'GLOBAL'}
                and (s.modifies_id is None or (s.modifies_id in ids and s.modifies_id != s.id))
                and isinstance(s.preconditions, tuple) and all(isinstance(p, str) and p.strip() for p in s.preconditions)
-               and (not preconditions or s.kind != 'ASSERTION' or 1 <= len(s.preconditions) <= 2)
+               and (not preconditions or len(s.preconditions) <= 2)
                and (preconditions or not s.preconditions) for s in spans)

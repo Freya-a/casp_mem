@@ -1,10 +1,13 @@
 from dataclasses import dataclass
 from casp_mem.segmentation.segmenter import BOUNDARY, cached_segment, cache_record, segment
 from casp_mem.segmentation.preconditions import annotate
-from casp_mem.grounding.seed_detector import detect
+from casp_mem.grounding.seed_detector import detect, top_candidates
 from casp_mem.grounding.counterfactual import sensitivities
 from casp_mem.grounding.scope_solver import solve
-from casp_mem.grounding.scope_reviewer import review
+from casp_mem.grounding.scope_reviewer import review, screen, resolve_temporal_shifts, resolve_independent_uncertainty, _require_complete
+import logging
+
+logger = logging.getLogger(__name__)
 from casp_mem.patching.patch_generator import generate
 from casp_mem.patching.assembler import assemble
 from casp_mem.guard.fidelity_guard import audit
@@ -45,6 +48,15 @@ class Pipeline:
                 if not forced or not forced <= {s.id for s in spans}:
                     raise ValueError('invalid forced delete seeds')
                 seeds |= forced
+            screened = None
+            if not seeds and callable(getattr(self.llm, 'screen_candidates', None)):
+                candidates = top_candidates(scores, self.options.get('fallback_top_k', 2))
+                logger.warning('No hard conflict seed; sending candidates %s for semantic review', sorted(candidates))
+                screened = _require_complete(screen(self.llm, old, evidence, spans, candidates))
+                screened = resolve_independent_uncertainty(self.llm, old, evidence, spans, screened, scores)
+                if any(d.label == 'UNCERTAIN' for d in screened):
+                    raise ValueError('semantic scope uncertain')
+                seeds = {d.span_id for d in screened if d.span_id in candidates and d.label in {'ATTR_CONFLICT', 'CONDITION_SHIFT'}}
             if not seeds:
                 raise ValueError('no reliable conflict seed')
             deltas = sensitivities(self.nli, old, evidence, spans, seeds) if self.options.get('counterfactual', True) else {s.id:0.0 for s in spans}
@@ -55,9 +67,14 @@ class Pipeline:
             edges = [(index[s.modifies_id], index[s.id], weight) for s in spans if s.modifies_id is not None]
             selected_idx = solve(a, b, edges, {index[i] for i in seeds}, self.options.get('propagation', 1.0), self.options.get('max_spans', 22))
             selected = {spans[i].id for i in selected_idx}
-            decisions = review(self.llm, old, evidence, spans, selected)
+            if screened is not None and all(d.label != 'LOCKED_INVARIANT' for d in screened if d.span_id in selected):
+                decisions = screened
+            else:
+                decisions = _require_complete(review(self.llm, old, evidence, spans, selected))
+            decisions = resolve_independent_uncertainty(self.llm, old, evidence, spans, decisions, scores)
             if any(d.label == 'UNCERTAIN' for d in decisions):
                 raise ValueError('semantic scope uncertain')
+            decisions = resolve_temporal_shifts(self.llm, old, evidence, spans, decisions)
             patches = generate(self.llm, self.nli, old, evidence, spans, decisions, self.options)
             if forced_seeds is not None and any(p.operation != 'PRUNE_OR_ADAPT' or p.op_mode not in {'PRUNE', 'ADAPT'} for p in patches if p.span_id in forced_seeds):
                 raise ValueError('partial delete requires a prune or adapt patch')

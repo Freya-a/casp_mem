@@ -14,6 +14,53 @@ def test_empty_prune_only_with_explicit_mode_and_grounded_decision():
         generate(SimpleNamespace(patches=lambda *a, **k: [PatchOp(0, 'PRUNE_OR_ADAPT', '')]), None, 'bad.', 'new', [Span(0, 0, 4)], decisions, {})
 
 
+def test_invalid_patch_format_is_retried_once_with_validation_error():
+    class LLM:
+        def patches(self, evidence, context, decisions, split, repair=None):
+            if repair is None:
+                return [PatchOp(0, 'REPLACE_ATTR', 'new.', ('irrelevant',))]
+            assert 'anchors require a condition split' in repair
+            return [PatchOp(0, 'REPLACE_ATTR', 'new.')]
+    result = generate(LLM(), None, 'old.', 'new.', [Span(0, 0, 4)],
+                      [ScopeDecision(0, 'ATTR_CONFLICT', 'contradiction')], {'patch_check': False})
+    assert result[0].text == 'new.' and result[0].anchors == ()
+
+
+def test_invalid_regenerated_patch_is_still_rejected():
+    llm = SimpleNamespace(patches=lambda *a, **k: [PatchOp(0, 'REPLACE_ATTR', 'new.', ('invalid',))])
+    with pytest.raises(ValueError, match='anchors require'):
+        generate(llm, None, 'old.', 'new.', [Span(0, 0, 4)],
+                 [ScopeDecision(0, 'ATTR_CONFLICT', 'contradiction')], {'patch_check': False})
+
+
+def test_attribute_value_fragment_is_applied_to_complete_source_span():
+    old = 'I lead a team of four engineers.'
+    llm = SimpleNamespace(patches=lambda *a, **k: [PatchOp(0, 'REPLACE_ATTR', 'five',
+                                                                old_branch='four', new_branch='five')])
+    patches = generate(llm, None, old, 'I now lead five engineers.', [Span(0, 0, len(old))],
+                       [ScopeDecision(0, 'ATTR_CONFLICT', 'new team size')], {'patch_check': False})
+    assert patches[0].text == 'I lead a team of five engineers.'
+
+
+def test_attribute_fragment_with_ungrounded_branch_is_not_applied():
+    old = 'I lead a team of four engineers.'
+    llm = SimpleNamespace(patches=lambda *a, **k: [PatchOp(0, 'REPLACE_ATTR', 'five',
+                                                                old_branch='four', new_branch='five')])
+    with pytest.raises(ValueError, match='source-backed'):
+        generate(llm, None, old, 'I lead engineers.', [Span(0, 0, len(old))],
+                 [ScopeDecision(0, 'ATTR_CONFLICT', 'new team size')], {'patch_check': False})
+
+
+def test_complete_replacement_with_full_sentence_branches_is_not_treated_as_fragment():
+    old = 'I currently own three bikes.'
+    new = 'I currently own four bikes.'
+    llm = SimpleNamespace(patches=lambda *a, **k: [PatchOp(0, 'REPLACE_ATTR', new,
+                                                                old_branch=old, new_branch=new)])
+    patches = generate(llm, None, old, 'I have four bikes on this trip.', [Span(0, 0, len(old))],
+                       [ScopeDecision(0, 'ATTR_CONFLICT', 'new bike count')], {'patch_check': False})
+    assert patches[0].text == new
+
+
 def test_annotation_cache_checks_configuration_and_contents():
     spans = [Span(0, 0, 4, 'ASSERTION', 'LOCAL', None, ('premise',))]
     cache = cache_record('text', spans, annotation_config={'model':'x', 'preconditions':True})

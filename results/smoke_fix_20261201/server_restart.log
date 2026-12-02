@@ -1,0 +1,4 @@
+Loading model
+Loading weights:   0%|          | 0/399 [00:00<?, ?it/s]Loading weights:  22%|██▏       | 89/399 [00:00<00:00, 876.32it/s]Loading weights: 100%|██████████| 399/399 [00:00<00:00, 2842.53it/s]
+READY 127.0.0.1:18888
+127.0.0.1 - - [01/Dec/2026 14:39:49] "GET /v1/models HTTP/1.1" 200 -

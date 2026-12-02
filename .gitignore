@@ -15,4 +15,9 @@ dataset/LongMemEval/longmemeval_s_cleaned.json
 __pycache__/
 .pytest_cache/
 .venv/
+.venv-*/
+*.egg-info/
+results/**/anchor_qdrant/
+results/**/memory_qdrant/
+results/**/mem0_internal/
 *.py[cod]

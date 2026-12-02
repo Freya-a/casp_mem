@@ -170,8 +170,26 @@ class Mem0Adapter:
             prompt = get_update_memory_messages(old, facts, m.config.custom_update_memory_prompt)
             response = m.llm.generate_response(messages=[{'role':'user','content':prompt}], response_format={'type':'json_object'})
             actions = json.loads(remove_code_blocks(response))['memory']
-            if not isinstance(actions, list):
-                raise ValueError('invalid Mem0 actions')
+            def validate_actions(rows):
+                if not isinstance(rows, list) or any(not isinstance(a, dict) for a in rows):
+                    raise ValueError('invalid Mem0 actions')
+                for action in rows:
+                    event = action.get('event')
+                    if event not in {'ADD', 'UPDATE', 'DELETE', 'NONE'}:
+                        raise ValueError('invalid Mem0 action event')
+                    if event in {'UPDATE', 'DELETE'} and (not isinstance(action.get('id'), str) or action['id'] not in id_map):
+                        raise ValueError(f'invalid Mem0 action id {action.get("id")!r}; allowed existing ids: {list(id_map)}')
+                    if event == 'ADD' and (not isinstance(action.get('text'), str) or not action['text'].strip()):
+                        raise ValueError('empty ADD')
+            try:
+                validate_actions(actions)
+            except ValueError as exc:
+                repair = (prompt + '\nThe previous action list was rejected before any writes: ' + str(exc)
+                          + '\nPrevious response: ' + response
+                          + '\nRegenerate the complete memory action JSON. UPDATE and DELETE must use only existing IDs from the input. Do not invent an ID.')
+                response = m.llm.generate_response(messages=[{'role':'user','content':repair}], response_format={'type':'json_object'})
+                actions = json.loads(remove_code_blocks(response))['memory']
+                validate_actions(actions)
             output = []
             for action in actions:
                 try:

@@ -1,0 +1,14 @@
+Loading model
+Loading weights:   0%|          | 0/399 [00:00<?, ?it/s]Loading weights: 100%|██████████| 399/399 [00:00<00:00, 8888.13it/s]
+READY 127.0.0.1:18888
+127.0.0.1 - - [30/Nov/2026 16:14:51] "POST /v1/chat/completions HTTP/1.1" 200 -
+127.0.0.1 - - [30/Nov/2026 16:16:54] "POST /v1/chat/completions HTTP/1.1" 200 -
+127.0.0.1 - - [30/Nov/2026 16:17:20] "POST /v1/chat/completions HTTP/1.1" 200 -
+127.0.0.1 - - [30/Nov/2026 16:17:37] "POST /v1/chat/completions HTTP/1.1" 200 -
+127.0.0.1 - - [30/Nov/2026 16:19:54] "POST /v1/chat/completions HTTP/1.1" 200 -
+127.0.0.1 - - [30/Nov/2026 16:22:14] "POST /v1/chat/completions HTTP/1.1" 200 -
+127.0.0.1 - - [30/Nov/2026 16:23:41] "POST /v1/chat/completions HTTP/1.1" 200 -
+127.0.0.1 - - [30/Nov/2026 16:24:06] "POST /v1/chat/completions HTTP/1.1" 200 -
+127.0.0.1 - - [30/Nov/2026 16:29:35] "POST /v1/chat/completions HTTP/1.1" 200 -
+127.0.0.1 - - [30/Nov/2026 16:30:05] "POST /v1/chat/completions HTTP/1.1" 200 -
+127.0.0.1 - - [30/Nov/2026 16:31:03] "POST /v1/chat/completions HTTP/1.1" 200 -

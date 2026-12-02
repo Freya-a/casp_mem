@@ -52,3 +52,15 @@ $PY scripts/run_casp_update.py --config config/mem0_baseline.yaml --user-id exam
 每次正常进入执行阶段后将配置、模型标识、随机种子、状态及错误或结果写入该实验结果目录。日志可能包含记忆文本，请妥善管理。`--check-import` 只验证源码导入位置，不加载模型；正常运行创建新的实验数据库。基线 CLI 支持 add/search；CASP CLI 还支持 update/search/delete/recover。要恢复部分同步，使用原实验的同一配置与 user ID。
 
 服务器恢复后应先用独立实验目录验证 Qwen 服务的思考开关与 JSON 解析、NLI 标签和阈值、嵌入维度及 Qdrant API、原生动作决策与实际数据上的端到端写入/恢复，再进行数据集实验。本项目离线 mock 样例不是正式实验数据，不能据此声称方法有效或真实服务已联调。
+# 真实模型 smoke 测试
+
+先按配置启动模型服务，再用以下命令运行。每次会创建独立结果目录；`predictions.jsonl` 包含每条结果和数据库回读，`trace.jsonl` 包含模型请求与回答、逐事实检索命中及得分、前提和跨度补齐警告。日志包含原始记忆内容。
+
+```bash
+.venv-py310/bin/python scripts/run_smoke.py --mode end-to-end --force-thinking
+.venv-py310/bin/python scripts/run_smoke.py --mode local --force-thinking
+.venv-py310/bin/python scripts/run_smoke.py --mode local --old 'Likes tea.' --evidence 'Likes coffee.' --force-thinking
+```
+
+`end-to-end` 先写入旧记忆，再调用 `Mem0Adapter.add`；`local` 将旧记忆与新证据直接送入 `Pipeline.run`，不会调用 Mem0 的事实提取或动作决策。默认读取 11 条 `dataset/memory_update_pilot/smoke.jsonl`，可用 `--ids ID ...` 选择样本；`--force-thinking` 仅适用于所有请求都强制开启 thinking 的服务。运行参数和模型地址来自 `--config`。
+

@@ -27,3 +27,18 @@ def test_non_thinking_request_rejects_thinking_output():
     client=make_client(SimpleNamespace(content='{"ok":true}', model_extra={'reasoning_content':'some reasoning'}))
     with pytest.raises(ValueError, match='non-thinking'):
         client._json('instruction', {}, thinking=False)
+
+
+@pytest.mark.parametrize('content', [
+    '{"spans":[{"text":"brace } in string"}]}}',
+    '```json\n{"spans":[{"text":"brace } in string"}]}\n``` trailing text',
+])
+def test_json_extracts_one_complete_object_with_trailing_noise(content):
+    client = make_client(SimpleNamespace(content=content, model_extra={'reasoning_content': 'reasoning'}))
+    assert client._json('instruction', {}, thinking=True) == {'spans': [{'text': 'brace } in string'}]}
+
+
+def test_json_does_not_salvage_nested_object_from_invalid_outer_object():
+    client = make_client(SimpleNamespace(content='{"outer": {"valid": true}', model_extra={}))
+    with pytest.raises(ValueError):
+        client._json('instruction', {})

@@ -160,8 +160,40 @@ def test_condition_split_rejects_missing_old_and_new_branches():
         generate(BadLLM(), FakeNLI(), 'Likes tea.', 'on Tuesday likes coffee', [Span(0,0,10)], [ScopeDecision(0,'CONDITION_SHIFT','new schedule')], {'patch_check':False})
 
 
-def test_invalid_annotation_refuses_instead_of_inventing_preconditions():
+def test_empty_preconditions_do_not_prevent_update():
     llm = FakeLLM()
     llm.annotate = lambda *args: [{'id':0,'kind':'ASSERTION','scope':'NONE','modifies_id':None,'preconditions':[]}]
-    with pytest.raises(Rejected, match='preconditions'):
-        Pipeline(llm, FakeNLI(), {}).run('Likes tea.', 'Likes coffee.')
+    result = Pipeline(llm, FakeNLI(), {}).run('Likes tea.', 'Likes coffee.')
+    assert result.text == 'Likes coffee.'
+
+
+class LowConflictNLI(FakeNLI):
+    def score(self, premise, hypothesis):
+        contradiction = .54 if premise == 'Likes coffee.' and hypothesis == 'Likes tea.' else .01
+        return {'contradiction': contradiction, 'entailment': .8}
+
+
+class ScreeningLLM(FakeLLM):
+    def __init__(self, label):
+        super().__init__()
+        self.screen_label = label
+        self.screened = None
+
+    def screen_candidates(self, text, evidence, spans, selected):
+        self.screened = selected
+        return [{'span_id': s.id, 'label': self.screen_label if s.id == 0 else 'LOCKED_INVARIANT',
+                 'reason': 'assessment'} for s in spans]
+
+
+def test_low_nli_conflict_reaches_semantic_screen_before_update():
+    llm = ScreeningLLM('ATTR_CONFLICT')
+    result = Pipeline(llm, LowConflictNLI(), {'preconditions': False, 'counterfactual': False, 'patch_check': False}).run('Likes tea. Enjoys hiking.', 'Likes coffee.')
+    assert llm.screened == {0, 1}
+    assert result.text == 'Likes coffee. Enjoys hiking.'
+
+
+@pytest.mark.parametrize('label', ['LOCKED_INVARIANT', 'UNCERTAIN'])
+def test_low_nli_candidate_does_not_authorize_update_without_explicit_conflict(label):
+    llm = ScreeningLLM(label)
+    with pytest.raises(Rejected):
+        Pipeline(llm, LowConflictNLI(), {'preconditions': False}).run('Likes tea. Enjoys hiking.', 'Likes coffee.')

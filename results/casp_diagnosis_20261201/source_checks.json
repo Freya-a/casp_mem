@@ -1,0 +1,349 @@
+[
+  {
+    "id": "pilot-A-945e3d21",
+    "source_file": "dataset/LongMemEval/longmemeval_s_knowledge_update.json",
+    "source_pointer_checks": [
+      {
+        "pointer": "/4/haystack_sessions/3/4/content",
+        "matches": true
+      },
+      {
+        "pointer": "/4/haystack_sessions/3/8/content",
+        "matches": true
+      },
+      {
+        "pointer": "/4/haystack_sessions/19/2/content",
+        "matches": true
+      }
+    ],
+    "new_evidence_matches": true,
+    "candidate_affected": [
+      "c1"
+    ],
+    "candidate_invariants": [
+      {
+        "clause_id": "c2",
+        "text": "I had a therapist to talk to.",
+        "start_char": 24,
+        "end_char_exclusive": 53
+      }
+    ],
+    "review_status": "待人工复核"
+  },
+  {
+    "id": "pilot-A-89941a93",
+    "source_file": "dataset/LongMemEval/longmemeval_s_knowledge_update.json",
+    "source_pointer_checks": [
+      {
+        "pointer": "/7/haystack_sessions/6/6/content",
+        "matches": true
+      },
+      {
+        "pointer": "/7/haystack_sessions/29/4/content",
+        "matches": true
+      }
+    ],
+    "new_evidence_matches": true,
+    "candidate_affected": [
+      "c1"
+    ],
+    "candidate_invariants": [
+      {
+        "clause_id": "c2",
+        "text": "I own a mountain bike.",
+        "start_char": 29,
+        "end_char_exclusive": 51
+      }
+    ],
+    "review_status": "待人工复核"
+  },
+  {
+    "id": "pilot-A-031748ae",
+    "source_file": "dataset/LongMemEval/longmemeval_s_knowledge_update.json",
+    "source_pointer_checks": [
+      {
+        "pointer": "/13/haystack_sessions/0/10/content",
+        "matches": true
+      },
+      {
+        "pointer": "/13/haystack_sessions/6/2/content",
+        "matches": true
+      }
+    ],
+    "new_evidence_matches": true,
+    "candidate_affected": [
+      "c1"
+    ],
+    "candidate_invariants": [
+      {
+        "clause_id": "c2",
+        "text": "My role is Senior Software Engineer.",
+        "start_char": 33,
+        "end_char_exclusive": 69
+      }
+    ],
+    "review_status": "待人工复核"
+  },
+  {
+    "id": "pilot-A-6071bd76",
+    "source_file": "dataset/LongMemEval/longmemeval_s_knowledge_update.json",
+    "source_pointer_checks": [
+      {
+        "pointer": "/23/haystack_sessions/1/0/content",
+        "matches": true
+      },
+      {
+        "pointer": "/23/haystack_sessions/1/6/content",
+        "matches": true
+      },
+      {
+        "pointer": "/23/haystack_sessions/19/0/content",
+        "matches": true
+      }
+    ],
+    "new_evidence_matches": true,
+    "candidate_affected": [
+      "c1"
+    ],
+    "candidate_invariants": [
+      {
+        "clause_id": "c2",
+        "text": "I signed up for a coffee subscription service.",
+        "start_char": 74,
+        "end_char_exclusive": 120
+      }
+    ],
+    "review_status": "待人工复核"
+  },
+  {
+    "id": "pilot-A-c6853660",
+    "source_file": "dataset/LongMemEval/longmemeval_s_knowledge_update.json",
+    "source_pointer_checks": [
+      {
+        "pointer": "/67/haystack_sessions/2/0/content",
+        "matches": true
+      },
+      {
+        "pointer": "/67/haystack_sessions/13/6/content",
+        "matches": true
+      }
+    ],
+    "new_evidence_matches": true,
+    "candidate_affected": [
+      "c1"
+    ],
+    "candidate_invariants": [
+      {
+        "clause_id": "c2",
+        "text": "I use a darker roast for coffee.",
+        "start_char": 36,
+        "end_char_exclusive": 68
+      }
+    ],
+    "review_status": "待人工复核"
+  },
+  {
+    "id": "pilot-A-halumem-20-25-1",
+    "source_file": "dataset/HaluMem-Medium/HaluMem-Medium.jsonl",
+    "source_pointer_checks": [
+      {
+        "pointer": "/sessions/25/memory_points/1/original_memories/0",
+        "matches": true
+      },
+      {
+        "pointer": "/persona_info",
+        "matches": true
+      },
+      {
+        "pointer": "/sessions/25/dialogue/0/content",
+        "matches": true
+      },
+      {
+        "pointer": "/sessions/25/dialogue/4/content",
+        "matches": true
+      },
+      {
+        "pointer": "/sessions/25/dialogue/6/content",
+        "matches": true
+      }
+    ],
+    "new_evidence_matches": true,
+    "candidate_affected": [
+      "c1"
+    ],
+    "candidate_invariants": [
+      {
+        "clause_id": "c2",
+        "text": "Christopher Anderson was born on 1984-01-15.",
+        "start_char": 44,
+        "end_char_exclusive": 88
+      }
+    ],
+    "review_status": "待人工复核"
+  },
+  {
+    "id": "pilot-B-59524333",
+    "source_file": "dataset/LongMemEval/longmemeval_s_knowledge_update.json",
+    "source_pointer_checks": [
+      {
+        "pointer": "/44/haystack_sessions/6/4/content",
+        "matches": true
+      },
+      {
+        "pointer": "/44/haystack_sessions/40/2/content",
+        "matches": true
+      },
+      {
+        "pointer": "/44/haystack_sessions/40/4/content",
+        "matches": true
+      }
+    ],
+    "new_evidence_matches": true,
+    "candidate_affected": [
+      "c1"
+    ],
+    "candidate_invariants": [
+      {
+        "clause_id": "c2",
+        "text": "I usually go to the gym on Mondays, Wednesdays, and Fridays.",
+        "start_char": 36,
+        "end_char_exclusive": 96
+      }
+    ],
+    "review_status": "待人工复核"
+  },
+  {
+    "id": "pilot-B-f685340e",
+    "source_file": "dataset/LongMemEval/longmemeval_s_knowledge_update.json",
+    "source_pointer_checks": [
+      {
+        "pointer": "/51/haystack_sessions/1/0/content",
+        "matches": true
+      },
+      {
+        "pointer": "/51/haystack_sessions/1/6/content",
+        "matches": true
+      },
+      {
+        "pointer": "/51/haystack_sessions/38/0/content",
+        "matches": true
+      }
+    ],
+    "new_evidence_matches": true,
+    "candidate_affected": [
+      "c1"
+    ],
+    "candidate_invariants": [
+      {
+        "clause_id": "c2",
+        "text": "I play tennis with my friends at the local park.",
+        "start_char": 38,
+        "end_char_exclusive": 86
+      }
+    ],
+    "review_status": "待人工复核"
+  },
+  {
+    "id": "pilot-B-2698e78f",
+    "source_file": "dataset/LongMemEval/longmemeval_s_knowledge_update.json",
+    "source_pointer_checks": [
+      {
+        "pointer": "/19/haystack_sessions/24/2/content",
+        "matches": true
+      },
+      {
+        "pointer": "/19/haystack_sessions/24/4/content",
+        "matches": true
+      },
+      {
+        "pointer": "/19/haystack_sessions/38/0/content",
+        "matches": true
+      },
+      {
+        "pointer": "/19/haystack_sessions/38/4/content",
+        "matches": true
+      }
+    ],
+    "new_evidence_matches": true,
+    "candidate_affected": [
+      "c1"
+    ],
+    "candidate_invariants": [
+      {
+        "clause_id": "c2",
+        "text": "Dr. Smith has advised me to set healthy boundaries.",
+        "start_char": 45,
+        "end_char_exclusive": 96
+      }
+    ],
+    "review_status": "待人工复核"
+  },
+  {
+    "id": "pilot-C-ba61f0b9",
+    "source_file": "dataset/LongMemEval/longmemeval_s_knowledge_update.json",
+    "source_pointer_checks": [
+      {
+        "pointer": "/64/haystack_sessions/13/2/content",
+        "matches": true
+      },
+      {
+        "pointer": "/64/haystack_sessions/40/0/content",
+        "matches": true
+      }
+    ],
+    "new_evidence_matches": true,
+    "candidate_affected": [
+      "c1",
+      "c2"
+    ],
+    "candidate_invariants": [
+      {
+        "clause_id": "c3",
+        "text": "Rachel is my former manager.",
+        "start_char": 117,
+        "end_char_exclusive": 145
+      }
+    ],
+    "review_status": "待人工复核"
+  },
+  {
+    "id": "pilot-C-d7c942c3",
+    "source_file": "dataset/LongMemEval/longmemeval_s_knowledge_update.json",
+    "source_pointer_checks": [
+      {
+        "pointer": "/5/haystack_sessions/1/4/content",
+        "matches": true
+      },
+      {
+        "pointer": "/5/haystack_sessions/1/8/content",
+        "matches": true
+      },
+      {
+        "pointer": "/5/haystack_sessions/1/10/content",
+        "matches": true
+      },
+      {
+        "pointer": "/5/haystack_sessions/36/4/content",
+        "matches": true
+      },
+      {
+        "pointer": "/5/haystack_sessions/36/10/content",
+        "matches": true
+      }
+    ],
+    "new_evidence_matches": true,
+    "candidate_affected": [
+      "c1",
+      "c2"
+    ],
+    "candidate_invariants": [
+      {
+        "clause_id": "c3",
+        "text": "I chose brown butter sage sauce for cauliflower gnocchi.",
+        "start_char": 83,
+        "end_char_exclusive": 139
+      }
+    ],
+    "review_status": "待人工复核"
+  }
+]

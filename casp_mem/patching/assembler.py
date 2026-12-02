@@ -11,9 +11,14 @@ def assemble(text, spans, patches, locked):
         by_id[p.span_id] = p
     parts, locations, pos = [], {}, 0
     for s in spans:
-        piece = by_id[s.id].text if s.id in by_id else text[s.start:s.end]
+        original = text[s.start:s.end]
+        piece = by_id[s.id].text if s.id in by_id else original
         if not isinstance(piece, str):
             raise ValueError('patch text must be a string')
+        if s.id in by_id and piece and not piece[0].isspace():
+            leading = original[:len(original) - len(original.lstrip())]
+            if leading and (not parts or not parts[-1] or not parts[-1][-1].isspace()):
+                piece = leading + piece
         locations[s.id] = (pos, pos + len(piece))
         parts.append(piece)
         pos += len(piece)

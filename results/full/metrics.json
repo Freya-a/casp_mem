@@ -1,0 +1,843 @@
+{
+  "schema_version": 1,
+  "groups": {
+    "Overall": {
+      "sample_count": 11,
+      "pending_manual_review": 11,
+      "metrics": {
+        "qa_accuracy": {
+          "value": null,
+          "n": 0,
+          "n_unavailable": 11,
+          "unavailable_reasons": {
+            "missing_prediction": 11
+          }
+        },
+        "token_f1": {
+          "value": null,
+          "n": 0,
+          "n_unavailable": 11,
+          "unavailable_reasons": {
+            "missing_prediction": 11
+          }
+        },
+        "halumem_official_hallucination_rate": {
+          "value": null,
+          "n": 0,
+          "n_unavailable": 11,
+          "unavailable_reasons": {
+            "missing_prediction": 11
+          }
+        },
+        "forgetting_rate": {
+          "value": null,
+          "n": 0,
+          "n_unavailable": 11,
+          "unavailable_reasons": {
+            "missing_prediction": 11
+          },
+          "n_ineligible_before_incorrect": 0
+        },
+        "invariant_span_retention": {
+          "value": null,
+          "n": 0,
+          "n_unavailable": 11,
+          "unavailable_reasons": {
+            "missing_prediction": 11
+          }
+        },
+        "zero_damage_rate": {
+          "value": null,
+          "n": 0,
+          "n_unavailable": 11,
+          "unavailable_reasons": {
+            "missing_prediction": 11
+          }
+        },
+        "scope_precision": {
+          "value": null,
+          "n": 0,
+          "n_unavailable": 11,
+          "unavailable_reasons": {
+            "missing_prediction": 11
+          }
+        },
+        "scope_recall": {
+          "value": null,
+          "n": 0,
+          "n_unavailable": 11,
+          "unavailable_reasons": {
+            "missing_prediction": 11
+          }
+        },
+        "scope_f1": {
+          "value": null,
+          "n": 0,
+          "n_unavailable": 11,
+          "unavailable_reasons": {
+            "missing_prediction": 11
+          }
+        },
+        "guard_rejected_rate": {
+          "value": null,
+          "n": 0,
+          "n_unavailable": 11,
+          "unavailable_reasons": {
+            "missing_prediction": 11
+          }
+        },
+        "output_tokens": {
+          "value": null,
+          "n": 0,
+          "n_unavailable": 11,
+          "unavailable_reasons": {
+            "missing_prediction": 11
+          }
+        },
+        "elapsed_seconds": {
+          "value": null,
+          "n": 0,
+          "n_unavailable": 11,
+          "unavailable_reasons": {
+            "missing_prediction": 11
+          }
+        }
+      }
+    },
+    "A": {
+      "sample_count": 6,
+      "pending_manual_review": 6,
+      "metrics": {
+        "qa_accuracy": {
+          "value": null,
+          "n": 0,
+          "n_unavailable": 6,
+          "unavailable_reasons": {
+            "missing_prediction": 6
+          }
+        },
+        "token_f1": {
+          "value": null,
+          "n": 0,
+          "n_unavailable": 6,
+          "unavailable_reasons": {
+            "missing_prediction": 6
+          }
+        },
+        "halumem_official_hallucination_rate": {
+          "value": null,
+          "n": 0,
+          "n_unavailable": 6,
+          "unavailable_reasons": {
+            "missing_prediction": 6
+          }
+        },
+        "forgetting_rate": {
+          "value": null,
+          "n": 0,
+          "n_unavailable": 6,
+          "unavailable_reasons": {
+            "missing_prediction": 6
+          },
+          "n_ineligible_before_incorrect": 0
+        },
+        "invariant_span_retention": {
+          "value": null,
+          "n": 0,
+          "n_unavailable": 6,
+          "unavailable_reasons": {
+            "missing_prediction": 6
+          }
+        },
+        "zero_damage_rate": {
+          "value": null,
+          "n": 0,
+          "n_unavailable": 6,
+          "unavailable_reasons": {
+            "missing_prediction": 6
+          }
+        },
+        "scope_precision": {
+          "value": null,
+          "n": 0,
+          "n_unavailable": 6,
+          "unavailable_reasons": {
+            "missing_prediction": 6
+          }
+        },
+        "scope_recall": {
+          "value": null,
+          "n": 0,
+          "n_unavailable": 6,
+          "unavailable_reasons": {
+            "missing_prediction": 6
+          }
+        },
+        "scope_f1": {
+          "value": null,
+          "n": 0,
+          "n_unavailable": 6,
+          "unavailable_reasons": {
+            "missing_prediction": 6
+          }
+        },
+        "guard_rejected_rate": {
+          "value": null,
+          "n": 0,
+          "n_unavailable": 6,
+          "unavailable_reasons": {
+            "missing_prediction": 6
+          }
+        },
+        "output_tokens": {
+          "value": null,
+          "n": 0,
+          "n_unavailable": 6,
+          "unavailable_reasons": {
+            "missing_prediction": 6
+          }
+        },
+        "elapsed_seconds": {
+          "value": null,
+          "n": 0,
+          "n_unavailable": 6,
+          "unavailable_reasons": {
+            "missing_prediction": 6
+          }
+        }
+      }
+    },
+    "B": {
+      "sample_count": 3,
+      "pending_manual_review": 3,
+      "metrics": {
+        "qa_accuracy": {
+          "value": null,
+          "n": 0,
+          "n_unavailable": 3,
+          "unavailable_reasons": {
+            "missing_prediction": 3
+          }
+        },
+        "token_f1": {
+          "value": null,
+          "n": 0,
+          "n_unavailable": 3,
+          "unavailable_reasons": {
+            "missing_prediction": 3
+          }
+        },
+        "halumem_official_hallucination_rate": {
+          "value": null,
+          "n": 0,
+          "n_unavailable": 3,
+          "unavailable_reasons": {
+            "missing_prediction": 3
+          }
+        },
+        "forgetting_rate": {
+          "value": null,
+          "n": 0,
+          "n_unavailable": 3,
+          "unavailable_reasons": {
+            "missing_prediction": 3
+          },
+          "n_ineligible_before_incorrect": 0
+        },
+        "invariant_span_retention": {
+          "value": null,
+          "n": 0,
+          "n_unavailable": 3,
+          "unavailable_reasons": {
+            "missing_prediction": 3
+          }
+        },
+        "zero_damage_rate": {
+          "value": null,
+          "n": 0,
+          "n_unavailable": 3,
+          "unavailable_reasons": {
+            "missing_prediction": 3
+          }
+        },
+        "scope_precision": {
+          "value": null,
+          "n": 0,
+          "n_unavailable": 3,
+          "unavailable_reasons": {
+            "missing_prediction": 3
+          }
+        },
+        "scope_recall": {
+          "value": null,
+          "n": 0,
+          "n_unavailable": 3,
+          "unavailable_reasons": {
+            "missing_prediction": 3
+          }
+        },
+        "scope_f1": {
+          "value": null,
+          "n": 0,
+          "n_unavailable": 3,
+          "unavailable_reasons": {
+            "missing_prediction": 3
+          }
+        },
+        "guard_rejected_rate": {
+          "value": null,
+          "n": 0,
+          "n_unavailable": 3,
+          "unavailable_reasons": {
+            "missing_prediction": 3
+          }
+        },
+        "output_tokens": {
+          "value": null,
+          "n": 0,
+          "n_unavailable": 3,
+          "unavailable_reasons": {
+            "missing_prediction": 3
+          }
+        },
+        "elapsed_seconds": {
+          "value": null,
+          "n": 0,
+          "n_unavailable": 3,
+          "unavailable_reasons": {
+            "missing_prediction": 3
+          }
+        }
+      }
+    },
+    "C": {
+      "sample_count": 2,
+      "pending_manual_review": 2,
+      "metrics": {
+        "qa_accuracy": {
+          "value": null,
+          "n": 0,
+          "n_unavailable": 2,
+          "unavailable_reasons": {
+            "missing_prediction": 2
+          }
+        },
+        "token_f1": {
+          "value": null,
+          "n": 0,
+          "n_unavailable": 2,
+          "unavailable_reasons": {
+            "missing_prediction": 2
+          }
+        },
+        "halumem_official_hallucination_rate": {
+          "value": null,
+          "n": 0,
+          "n_unavailable": 2,
+          "unavailable_reasons": {
+            "missing_prediction": 2
+          }
+        },
+        "forgetting_rate": {
+          "value": null,
+          "n": 0,
+          "n_unavailable": 2,
+          "unavailable_reasons": {
+            "missing_prediction": 2
+          },
+          "n_ineligible_before_incorrect": 0
+        },
+        "invariant_span_retention": {
+          "value": null,
+          "n": 0,
+          "n_unavailable": 2,
+          "unavailable_reasons": {
+            "missing_prediction": 2
+          }
+        },
+        "zero_damage_rate": {
+          "value": null,
+          "n": 0,
+          "n_unavailable": 2,
+          "unavailable_reasons": {
+            "missing_prediction": 2
+          }
+        },
+        "scope_precision": {
+          "value": null,
+          "n": 0,
+          "n_unavailable": 2,
+          "unavailable_reasons": {
+            "missing_prediction": 2
+          }
+        },
+        "scope_recall": {
+          "value": null,
+          "n": 0,
+          "n_unavailable": 2,
+          "unavailable_reasons": {
+            "missing_prediction": 2
+          }
+        },
+        "scope_f1": {
+          "value": null,
+          "n": 0,
+          "n_unavailable": 2,
+          "unavailable_reasons": {
+            "missing_prediction": 2
+          }
+        },
+        "guard_rejected_rate": {
+          "value": null,
+          "n": 0,
+          "n_unavailable": 2,
+          "unavailable_reasons": {
+            "missing_prediction": 2
+          }
+        },
+        "output_tokens": {
+          "value": null,
+          "n": 0,
+          "n_unavailable": 2,
+          "unavailable_reasons": {
+            "missing_prediction": 2
+          }
+        },
+        "elapsed_seconds": {
+          "value": null,
+          "n": 0,
+          "n_unavailable": 2,
+          "unavailable_reasons": {
+            "missing_prediction": 2
+          }
+        }
+      }
+    }
+  },
+  "per_sample": [
+    {
+      "id": "pilot-A-945e3d21",
+      "type": "A",
+      "values": {
+        "qa_accuracy": null,
+        "token_f1": null,
+        "halumem_official_hallucination_rate": null,
+        "forgetting_rate": null,
+        "invariant_span_retention": null,
+        "zero_damage_rate": null,
+        "scope_precision": null,
+        "scope_recall": null,
+        "scope_f1": null,
+        "guard_rejected_rate": null,
+        "output_tokens": null,
+        "elapsed_seconds": null
+      },
+      "unavailable_reasons": {
+        "qa_accuracy": "missing_prediction",
+        "token_f1": "missing_prediction",
+        "halumem_official_hallucination_rate": "missing_prediction",
+        "forgetting_rate": "missing_prediction",
+        "invariant_span_retention": "missing_prediction",
+        "zero_damage_rate": "missing_prediction",
+        "scope_precision": "missing_prediction",
+        "scope_recall": "missing_prediction",
+        "scope_f1": "missing_prediction",
+        "guard_rejected_rate": "missing_prediction",
+        "output_tokens": "missing_prediction",
+        "elapsed_seconds": "missing_prediction"
+      },
+      "span_values": [],
+      "span_expected_count": 1
+    },
+    {
+      "id": "pilot-A-89941a93",
+      "type": "A",
+      "values": {
+        "qa_accuracy": null,
+        "token_f1": null,
+        "halumem_official_hallucination_rate": null,
+        "forgetting_rate": null,
+        "invariant_span_retention": null,
+        "zero_damage_rate": null,
+        "scope_precision": null,
+        "scope_recall": null,
+        "scope_f1": null,
+        "guard_rejected_rate": null,
+        "output_tokens": null,
+        "elapsed_seconds": null
+      },
+      "unavailable_reasons": {
+        "qa_accuracy": "missing_prediction",
+        "token_f1": "missing_prediction",
+        "halumem_official_hallucination_rate": "missing_prediction",
+        "forgetting_rate": "missing_prediction",
+        "invariant_span_retention": "missing_prediction",
+        "zero_damage_rate": "missing_prediction",
+        "scope_precision": "missing_prediction",
+        "scope_recall": "missing_prediction",
+        "scope_f1": "missing_prediction",
+        "guard_rejected_rate": "missing_prediction",
+        "output_tokens": "missing_prediction",
+        "elapsed_seconds": "missing_prediction"
+      },
+      "span_values": [],
+      "span_expected_count": 1
+    },
+    {
+      "id": "pilot-A-031748ae",
+      "type": "A",
+      "values": {
+        "qa_accuracy": null,
+        "token_f1": null,
+        "halumem_official_hallucination_rate": null,
+        "forgetting_rate": null,
+        "invariant_span_retention": null,
+        "zero_damage_rate": null,
+        "scope_precision": null,
+        "scope_recall": null,
+        "scope_f1": null,
+        "guard_rejected_rate": null,
+        "output_tokens": null,
+        "elapsed_seconds": null
+      },
+      "unavailable_reasons": {
+        "qa_accuracy": "missing_prediction",
+        "token_f1": "missing_prediction",
+        "halumem_official_hallucination_rate": "missing_prediction",
+        "forgetting_rate": "missing_prediction",
+        "invariant_span_retention": "missing_prediction",
+        "zero_damage_rate": "missing_prediction",
+        "scope_precision": "missing_prediction",
+        "scope_recall": "missing_prediction",
+        "scope_f1": "missing_prediction",
+        "guard_rejected_rate": "missing_prediction",
+        "output_tokens": "missing_prediction",
+        "elapsed_seconds": "missing_prediction"
+      },
+      "span_values": [],
+      "span_expected_count": 1
+    },
+    {
+      "id": "pilot-A-6071bd76",
+      "type": "A",
+      "values": {
+        "qa_accuracy": null,
+        "token_f1": null,
+        "halumem_official_hallucination_rate": null,
+        "forgetting_rate": null,
+        "invariant_span_retention": null,
+        "zero_damage_rate": null,
+        "scope_precision": null,
+        "scope_recall": null,
+        "scope_f1": null,
+        "guard_rejected_rate": null,
+        "output_tokens": null,
+        "elapsed_seconds": null
+      },
+      "unavailable_reasons": {
+        "qa_accuracy": "missing_prediction",
+        "token_f1": "missing_prediction",
+        "halumem_official_hallucination_rate": "missing_prediction",
+        "forgetting_rate": "missing_prediction",
+        "invariant_span_retention": "missing_prediction",
+        "zero_damage_rate": "missing_prediction",
+        "scope_precision": "missing_prediction",
+        "scope_recall": "missing_prediction",
+        "scope_f1": "missing_prediction",
+        "guard_rejected_rate": "missing_prediction",
+        "output_tokens": "missing_prediction",
+        "elapsed_seconds": "missing_prediction"
+      },
+      "span_values": [],
+      "span_expected_count": 1
+    },
+    {
+      "id": "pilot-C-ba61f0b9",
+      "type": "C",
+      "values": {
+        "qa_accuracy": null,
+        "token_f1": null,
+        "halumem_official_hallucination_rate": null,
+        "forgetting_rate": null,
+        "invariant_span_retention": null,
+        "zero_damage_rate": null,
+        "scope_precision": null,
+        "scope_recall": null,
+        "scope_f1": null,
+        "guard_rejected_rate": null,
+        "output_tokens": null,
+        "elapsed_seconds": null
+      },
+      "unavailable_reasons": {
+        "qa_accuracy": "missing_prediction",
+        "token_f1": "missing_prediction",
+        "halumem_official_hallucination_rate": "missing_prediction",
+        "forgetting_rate": "missing_prediction",
+        "invariant_span_retention": "missing_prediction",
+        "zero_damage_rate": "missing_prediction",
+        "scope_precision": "missing_prediction",
+        "scope_recall": "missing_prediction",
+        "scope_f1": "missing_prediction",
+        "guard_rejected_rate": "missing_prediction",
+        "output_tokens": "missing_prediction",
+        "elapsed_seconds": "missing_prediction"
+      },
+      "span_values": [],
+      "span_expected_count": 1
+    },
+    {
+      "id": "pilot-A-c6853660",
+      "type": "A",
+      "values": {
+        "qa_accuracy": null,
+        "token_f1": null,
+        "halumem_official_hallucination_rate": null,
+        "forgetting_rate": null,
+        "invariant_span_retention": null,
+        "zero_damage_rate": null,
+        "scope_precision": null,
+        "scope_recall": null,
+        "scope_f1": null,
+        "guard_rejected_rate": null,
+        "output_tokens": null,
+        "elapsed_seconds": null
+      },
+      "unavailable_reasons": {
+        "qa_accuracy": "missing_prediction",
+        "token_f1": "missing_prediction",
+        "halumem_official_hallucination_rate": "missing_prediction",
+        "forgetting_rate": "missing_prediction",
+        "invariant_span_retention": "missing_prediction",
+        "zero_damage_rate": "missing_prediction",
+        "scope_precision": "missing_prediction",
+        "scope_recall": "missing_prediction",
+        "scope_f1": "missing_prediction",
+        "guard_rejected_rate": "missing_prediction",
+        "output_tokens": "missing_prediction",
+        "elapsed_seconds": "missing_prediction"
+      },
+      "span_values": [],
+      "span_expected_count": 1
+    },
+    {
+      "id": "pilot-B-59524333",
+      "type": "B",
+      "values": {
+        "qa_accuracy": null,
+        "token_f1": null,
+        "halumem_official_hallucination_rate": null,
+        "forgetting_rate": null,
+        "invariant_span_retention": null,
+        "zero_damage_rate": null,
+        "scope_precision": null,
+        "scope_recall": null,
+        "scope_f1": null,
+        "guard_rejected_rate": null,
+        "output_tokens": null,
+        "elapsed_seconds": null
+      },
+      "unavailable_reasons": {
+        "qa_accuracy": "missing_prediction",
+        "token_f1": "missing_prediction",
+        "halumem_official_hallucination_rate": "missing_prediction",
+        "forgetting_rate": "missing_prediction",
+        "invariant_span_retention": "missing_prediction",
+        "zero_damage_rate": "missing_prediction",
+        "scope_precision": "missing_prediction",
+        "scope_recall": "missing_prediction",
+        "scope_f1": "missing_prediction",
+        "guard_rejected_rate": "missing_prediction",
+        "output_tokens": "missing_prediction",
+        "elapsed_seconds": "missing_prediction"
+      },
+      "span_values": [],
+      "span_expected_count": 1
+    },
+    {
+      "id": "pilot-B-f685340e",
+      "type": "B",
+      "values": {
+        "qa_accuracy": null,
+        "token_f1": null,
+        "halumem_official_hallucination_rate": null,
+        "forgetting_rate": null,
+        "invariant_span_retention": null,
+        "zero_damage_rate": null,
+        "scope_precision": null,
+        "scope_recall": null,
+        "scope_f1": null,
+        "guard_rejected_rate": null,
+        "output_tokens": null,
+        "elapsed_seconds": null
+      },
+      "unavailable_reasons": {
+        "qa_accuracy": "missing_prediction",
+        "token_f1": "missing_prediction",
+        "halumem_official_hallucination_rate": "missing_prediction",
+        "forgetting_rate": "missing_prediction",
+        "invariant_span_retention": "missing_prediction",
+        "zero_damage_rate": "missing_prediction",
+        "scope_precision": "missing_prediction",
+        "scope_recall": "missing_prediction",
+        "scope_f1": "missing_prediction",
+        "guard_rejected_rate": "missing_prediction",
+        "output_tokens": "missing_prediction",
+        "elapsed_seconds": "missing_prediction"
+      },
+      "span_values": [],
+      "span_expected_count": 1
+    },
+    {
+      "id": "pilot-B-2698e78f",
+      "type": "B",
+      "values": {
+        "qa_accuracy": null,
+        "token_f1": null,
+        "halumem_official_hallucination_rate": null,
+        "forgetting_rate": null,
+        "invariant_span_retention": null,
+        "zero_damage_rate": null,
+        "scope_precision": null,
+        "scope_recall": null,
+        "scope_f1": null,
+        "guard_rejected_rate": null,
+        "output_tokens": null,
+        "elapsed_seconds": null
+      },
+      "unavailable_reasons": {
+        "qa_accuracy": "missing_prediction",
+        "token_f1": "missing_prediction",
+        "halumem_official_hallucination_rate": "missing_prediction",
+        "forgetting_rate": "missing_prediction",
+        "invariant_span_retention": "missing_prediction",
+        "zero_damage_rate": "missing_prediction",
+        "scope_precision": "missing_prediction",
+        "scope_recall": "missing_prediction",
+        "scope_f1": "missing_prediction",
+        "guard_rejected_rate": "missing_prediction",
+        "output_tokens": "missing_prediction",
+        "elapsed_seconds": "missing_prediction"
+      },
+      "span_values": [],
+      "span_expected_count": 1
+    },
+    {
+      "id": "pilot-C-d7c942c3",
+      "type": "C",
+      "values": {
+        "qa_accuracy": null,
+        "token_f1": null,
+        "halumem_official_hallucination_rate": null,
+        "forgetting_rate": null,
+        "invariant_span_retention": null,
+        "zero_damage_rate": null,
+        "scope_precision": null,
+        "scope_recall": null,
+        "scope_f1": null,
+        "guard_rejected_rate": null,
+        "output_tokens": null,
+        "elapsed_seconds": null
+      },
+      "unavailable_reasons": {
+        "qa_accuracy": "missing_prediction",
+        "token_f1": "missing_prediction",
+        "halumem_official_hallucination_rate": "missing_prediction",
+        "forgetting_rate": "missing_prediction",
+        "invariant_span_retention": "missing_prediction",
+        "zero_damage_rate": "missing_prediction",
+        "scope_precision": "missing_prediction",
+        "scope_recall": "missing_prediction",
+        "scope_f1": "missing_prediction",
+        "guard_rejected_rate": "missing_prediction",
+        "output_tokens": "missing_prediction",
+        "elapsed_seconds": "missing_prediction"
+      },
+      "span_values": [],
+      "span_expected_count": 1
+    },
+    {
+      "id": "pilot-A-halumem-20-25-1",
+      "type": "A",
+      "values": {
+        "qa_accuracy": null,
+        "token_f1": null,
+        "halumem_official_hallucination_rate": null,
+        "forgetting_rate": null,
+        "invariant_span_retention": null,
+        "zero_damage_rate": null,
+        "scope_precision": null,
+        "scope_recall": null,
+        "scope_f1": null,
+        "guard_rejected_rate": null,
+        "output_tokens": null,
+        "elapsed_seconds": null
+      },
+      "unavailable_reasons": {
+        "qa_accuracy": "missing_prediction",
+        "token_f1": "missing_prediction",
+        "halumem_official_hallucination_rate": "missing_prediction",
+        "forgetting_rate": "missing_prediction",
+        "invariant_span_retention": "missing_prediction",
+        "zero_damage_rate": "missing_prediction",
+        "scope_precision": "missing_prediction",
+        "scope_recall": "missing_prediction",
+        "scope_f1": "missing_prediction",
+        "guard_rejected_rate": "missing_prediction",
+        "output_tokens": "missing_prediction",
+        "elapsed_seconds": "missing_prediction"
+      },
+      "span_values": [],
+      "span_expected_count": 1
+    }
+  ],
+  "annotations": {
+    "pending_manual_review": 11,
+    "total": 11
+  },
+  "diagnostics": {
+    "missing_predictions": [
+      "pilot-A-945e3d21",
+      "pilot-A-89941a93",
+      "pilot-A-031748ae",
+      "pilot-A-6071bd76",
+      "pilot-C-ba61f0b9",
+      "pilot-A-c6853660",
+      "pilot-B-59524333",
+      "pilot-B-f685340e",
+      "pilot-B-2698e78f",
+      "pilot-C-d7c942c3",
+      "pilot-A-halumem-20-25-1"
+    ],
+    "duplicate_prediction_ids": [],
+    "unknown_prediction_ids": [],
+    "predictions_without_id": 0
+  },
+  "metric_notes": {
+    "qa_accuracy": "LongMemEval knowledge-update prompt adapted to pilot QA; not an official benchmark score.",
+    "halumem_official_hallucination_rate": "Unavailable: pilot QA is not an official HaluMem QA and lacks official key memory points.",
+    "invariant_span_retention": "Exact contiguous Unicode text matches in updated memory; n counts spans.",
+    "scope": "Macro average per sample; IDs must match annotation IDs or exact offset mappings.",
+    "output_tokens": "Sum of logged update-method call output tokens, excluding calls explicitly labeled judge; no estimates."
+  },
+  "run_id": "full",
+  "inputs": {
+    "dataset": "/home/shu1004/ld/system/casp_mem_project/dataset/memory_update_pilot/pilot.jsonl",
+    "dataset_sha256": "9271ffc81a5fb940e07176a0558732a47f80cb2f0770825b22e18910081d5417",
+    "predictions": "/home/shu1004/ld/system/casp_mem_project/results/full/predictions.jsonl",
+    "predictions_file_missing": true,
+    "predictions_sha256": null,
+    "judge_mode": "local",
+    "judge_config": {
+      "mode": "local",
+      "base_url": "http://127.0.0.1:8000/v1",
+      "model": "Qwen2.5-32B-Instruct-AWQ",
+      "temperature": 0,
+      "max_tokens": 10,
+      "timeout_seconds": 120
+    },
+    "judge_resolved_model": "Qwen2.5-32B-Instruct-AWQ",
+    "judge_prompt_version": "longmemeval-knowledge-update-main-observed-2026-11-30-strict-parser-v1",
+    "judge_prompt_sha256": "183a9b3a6197ec620940f610cdc1207201ec98c1113dd633ea685cfc322fafac",
+    "judge_cache": "/home/shu1004/ld/system/casp_mem_project/results/full/judge_cache.jsonl"
+  }
+}
