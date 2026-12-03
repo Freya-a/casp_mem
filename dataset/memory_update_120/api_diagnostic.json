@@ -1,0 +1,9 @@
+{
+  "diagnostic_requests": 1,
+  "http_status": 400,
+  "error_code": "Arrearage",
+  "message": "Access denied, please make sure your account is in good standing.",
+  "billed_cost": null,
+  "usage": null,
+  "note": "Diagnostic request repeated one of the rejected trial requests to read the service error response; no model output was received."
+}

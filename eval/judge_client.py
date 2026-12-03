@@ -22,22 +22,22 @@ class CachedJudge:
                     try:
                         row = json.loads(line.decode('utf-8'))
                         if isinstance(row,dict) and row.get('status') == 'ok' and type(row.get('value')) is bool:
-                            self.completed[row['key']] = row['value']
+                            self.completed[row['key']] = row.get('audit',row['value'])
                     except (ValueError, KeyError, TypeError, UnicodeDecodeError):
                         continue
 
-    def _request(self, prompt):
+    def _request(self, prompt, max_tokens=None):
         cfg = self.config
         base = cfg.get('base_url') or os.environ.get(cfg.get('base_url_env',''), '')
         model = cfg.get('model') or os.environ.get(cfg.get('model_env',''), '')
         if not base or not model:
             raise ValueError('judge base URL or model is not configured')
         env_name = cfg.get('api_key_env')
-        key = os.environ.get(env_name, '') if env_name else cfg.get('api_key', 'local-only')
+        key = cfg.get('api_key') if 'api_key' in cfg else (os.environ.get(env_name, '') if env_name else 'local-only')
         if cfg.get('mode') == 'external' and not key:
             raise ValueError('external judge API key is missing')
         payload = {'model':model,'messages':[{'role':'user','content':prompt}],
-                   'temperature':cfg.get('temperature',0),'max_tokens':cfg.get('max_tokens',10)}
+                   'temperature':cfg.get('temperature',0),'max_tokens':max_tokens if max_tokens is not None else cfg.get('max_tokens',10)}
         req = urllib.request.Request(base.rstrip('/')+'/chat/completions',
              data=json.dumps(payload,ensure_ascii=False).encode(),
              headers={'Content-Type':'application/json','Authorization':'Bearer '+key})
@@ -53,26 +53,46 @@ class CachedJudge:
 
     def judge(self, question, answer, response):
         prompt = PROMPT.format(question,answer,response)
+        return self.judge_prompt(prompt, PROMPT_VERSION)
+
+    def judge_prompt(self, prompt, prompt_version):
+        return self._judge(prompt,prompt_version,structured=False)
+
+    def judge_audit(self, prompt, prompt_version):
+        return self._judge(prompt,prompt_version,structured=True)
+
+    def _judge(self, prompt, prompt_version, structured):
         # Never persist a secret; resolved endpoint and model must distinguish cache entries.
         cfg = {k:v for k,v in self.config.items() if k != 'api_key'}
         if not cfg.get('base_url') and cfg.get('base_url_env'):
             cfg['resolved_base_url']=os.environ.get(cfg['base_url_env'],'')
         if not cfg.get('model') and cfg.get('model_env'):
             cfg['resolved_model']=os.environ.get(cfg['model_env'],'')
-        key=hashlib.sha256(json.dumps({'prompt_version':PROMPT_VERSION,'prompt':prompt,'config':cfg},
+        key=hashlib.sha256(json.dumps({'prompt_version':prompt_version,'prompt':prompt,'config':cfg, **({'format':'audit_json','max_tokens':cfg.get('audit_max_tokens',512)} if structured else {})},
                                       sort_keys=True,ensure_ascii=False).encode()).hexdigest()
         if key in self.completed:
             return self.completed[key]
         try:
-            raw=self.transport(prompt)
-            if not isinstance(raw,str) or raw.strip().lower().rstrip('.') not in ('yes','no'):
-                raise ValueError('judge response is not an unambiguous yes/no')
-            value=raw.strip().lower().rstrip('.') == 'yes'
-            row={'key':key,'status':'ok','value':value,'prompt_version':PROMPT_VERSION,'raw':raw}
+            raw=self._request(prompt,cfg.get('audit_max_tokens',512)) if structured and self.transport==self._request else self.transport(prompt)
+            if structured:
+                if not isinstance(raw,str): raise ValueError('judge response is not JSON')
+                payload=raw.strip()
+                if payload.startswith('```') and payload.endswith('```'):
+                    payload=payload.split('\n',1)[1].rsplit('```',1)[0].strip()
+                obj=json.loads(payload)
+                if not isinstance(obj,dict) or not all(isinstance(obj.get(k),str) and obj[k].strip() for k in ('evidence','reason','verdict')) or obj['verdict'] not in ('yes','no'):
+                    raise ValueError('judge response requires evidence, reason and yes/no verdict')
+                value={k:obj[k].strip() for k in ('evidence','reason','verdict')}
+                row={'key':key,'status':'ok','value':value['verdict']=='yes','audit':value,'prompt_version':prompt_version,'raw':raw}
+            else:
+                if not isinstance(raw,str) or raw.strip().lower().rstrip('.') not in ('yes','no'):
+                    raise ValueError('judge response is not an unambiguous yes/no')
+                value=raw.strip().lower().rstrip('.') == 'yes'
+                row={'key':key,'status':'ok','value':value,'prompt_version':prompt_version,'raw':raw}
             self.completed[key]=value
         except Exception as exc:
             value=None
-            row={'key':key,'status':'error','error_type':type(exc).__name__,'prompt_version':PROMPT_VERSION}
+            row={'key':key,'status':'error','error_type':type(exc).__name__,'prompt_version':prompt_version}
         # Append immediately, even on failure; failures are retried on the next call.
         with self.path.open('a+b') as f:
             f.seek(0,os.SEEK_END)

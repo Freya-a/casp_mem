@@ -1,0 +1,12 @@
+{
+  "source_dataset": "/home/shu1004/ld/system/casp_mem_project/dataset/memory_update_pilot/pilot.jsonl",
+  "source_dataset_sha256": "9271ffc81a5fb940e07176a0558732a47f80cb2f0770825b22e18910081d5417",
+  "source_readback": "/home/shu1004/ld/system/casp_mem_project/results/e2e_repair_20261202/native-20261202T095836-aa766815/predictions.jsonl",
+  "source_readback_sha256": "eab613ce576d081abf7ec566c0cf3d3af5ccee1c8005089db75794ddcc8a3fff",
+  "generator_model": "qwen-plus",
+  "endpoint": "https://dashscope.aliyuncs.com/compatible-mode/v1",
+  "temperature": 0,
+  "max_tokens": 256,
+  "answers_generated": 20,
+  "generation_log": "/home/shu1004/ld/system/casp_mem_project/results/pilot_longmemeval_qa_mem0/generation.jsonl"
+}

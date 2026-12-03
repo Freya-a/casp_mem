@@ -1,0 +1,1295 @@
+{
+  "schema_version": 1,
+  "groups": {
+    "Overall": {
+      "sample_count": 10,
+      "pending_manual_review": 10,
+      "metrics": {
+        "qa_accuracy": {
+          "value": 0.4,
+          "n": 10,
+          "n_unavailable": 0,
+          "unavailable_reasons": {}
+        },
+        "token_f1": {
+          "value": 0.30269507101086046,
+          "n": 10,
+          "n_unavailable": 0,
+          "unavailable_reasons": {}
+        },
+        "halumem_official_hallucination_rate": {
+          "value": null,
+          "n": 0,
+          "n_unavailable": 10,
+          "unavailable_reasons": {
+            "official_qa_key_memory_points_and_original_question_unavailable": 10
+          }
+        },
+        "forgetting_rate": {
+          "value": null,
+          "n": 0,
+          "n_unavailable": 10,
+          "unavailable_reasons": {
+            "missing_before_or_after_answer": 10
+          },
+          "n_ineligible_before_incorrect": 0
+        },
+        "invariant_span_retention": {
+          "value": null,
+          "n": 0,
+          "n_unavailable": 10,
+          "unavailable_reasons": {
+            "missing_memory_or_invalid_spans": 10
+          }
+        },
+        "zero_damage_rate": {
+          "value": null,
+          "n": 0,
+          "n_unavailable": 10,
+          "unavailable_reasons": {
+            "missing_memory_or_invalid_spans": 10
+          }
+        },
+        "scope_precision": {
+          "value": null,
+          "n": 0,
+          "n_unavailable": 10,
+          "unavailable_reasons": {
+            "missing_or_misaligned_clause_ids": 10
+          }
+        },
+        "scope_recall": {
+          "value": null,
+          "n": 0,
+          "n_unavailable": 10,
+          "unavailable_reasons": {
+            "missing_or_misaligned_clause_ids": 10
+          }
+        },
+        "scope_f1": {
+          "value": null,
+          "n": 0,
+          "n_unavailable": 10,
+          "unavailable_reasons": {
+            "missing_or_misaligned_clause_ids": 10
+          }
+        },
+        "guard_rejected_rate": {
+          "value": null,
+          "n": 0,
+          "n_unavailable": 10,
+          "unavailable_reasons": {
+            "missing_guard_status": 10
+          }
+        },
+        "output_tokens": {
+          "value": null,
+          "n": 0,
+          "n_unavailable": 10,
+          "unavailable_reasons": {
+            "missing_or_incomplete_update_call_tokens": 10
+          }
+        },
+        "elapsed_seconds": {
+          "value": null,
+          "n": 0,
+          "n_unavailable": 10,
+          "unavailable_reasons": {
+            "missing_elapsed_seconds": 10
+          }
+        },
+        "new_fact_adopted": {
+          "value": null,
+          "n": 0,
+          "n_unavailable": 10,
+          "unavailable_reasons": {
+            "missing_or_invalid_database_readback": 10
+          }
+        },
+        "outdated_fact_cleared": {
+          "value": null,
+          "n": 0,
+          "n_unavailable": 10,
+          "unavailable_reasons": {
+            "missing_or_invalid_database_readback": 10
+          }
+        },
+        "coexisting_fact_retained": {
+          "value": null,
+          "n": 0,
+          "n_unavailable": 10,
+          "unavailable_reasons": {
+            "missing_or_invalid_database_readback": 10
+          }
+        },
+        "joint_update_success": {
+          "value": null,
+          "n": 0,
+          "n_unavailable": 10,
+          "unavailable_reasons": {
+            "missing_or_invalid_database_readback": 10
+          }
+        }
+      },
+      "audit_counts": {
+        "upstream_no_update": {
+          "count": 0,
+          "denominator": 10
+        },
+        "upstream_invalid_id": {
+          "count": 0,
+          "denominator": 10
+        },
+        "casp_gate_rejected": {
+          "count": 0,
+          "denominator": 10
+        },
+        "update_reported": {
+          "count": 0,
+          "denominator": 10
+        },
+        "unknown": {
+          "count": 10,
+          "denominator": 10
+        },
+        "upstream_no_update_or_invalid_id": {
+          "count": 0,
+          "denominator": 10
+        },
+        "judge_failure_or_uncertain": {
+          "count": 0,
+          "denominator": 10
+        }
+      }
+    },
+    "A": {
+      "sample_count": 5,
+      "pending_manual_review": 5,
+      "metrics": {
+        "qa_accuracy": {
+          "value": 0.4,
+          "n": 5,
+          "n_unavailable": 0,
+          "unavailable_reasons": {}
+        },
+        "token_f1": {
+          "value": 0.25605680868838765,
+          "n": 5,
+          "n_unavailable": 0,
+          "unavailable_reasons": {}
+        },
+        "halumem_official_hallucination_rate": {
+          "value": null,
+          "n": 0,
+          "n_unavailable": 5,
+          "unavailable_reasons": {
+            "official_qa_key_memory_points_and_original_question_unavailable": 5
+          }
+        },
+        "forgetting_rate": {
+          "value": null,
+          "n": 0,
+          "n_unavailable": 5,
+          "unavailable_reasons": {
+            "missing_before_or_after_answer": 5
+          },
+          "n_ineligible_before_incorrect": 0
+        },
+        "invariant_span_retention": {
+          "value": null,
+          "n": 0,
+          "n_unavailable": 5,
+          "unavailable_reasons": {
+            "missing_memory_or_invalid_spans": 5
+          }
+        },
+        "zero_damage_rate": {
+          "value": null,
+          "n": 0,
+          "n_unavailable": 5,
+          "unavailable_reasons": {
+            "missing_memory_or_invalid_spans": 5
+          }
+        },
+        "scope_precision": {
+          "value": null,
+          "n": 0,
+          "n_unavailable": 5,
+          "unavailable_reasons": {
+            "missing_or_misaligned_clause_ids": 5
+          }
+        },
+        "scope_recall": {
+          "value": null,
+          "n": 0,
+          "n_unavailable": 5,
+          "unavailable_reasons": {
+            "missing_or_misaligned_clause_ids": 5
+          }
+        },
+        "scope_f1": {
+          "value": null,
+          "n": 0,
+          "n_unavailable": 5,
+          "unavailable_reasons": {
+            "missing_or_misaligned_clause_ids": 5
+          }
+        },
+        "guard_rejected_rate": {
+          "value": null,
+          "n": 0,
+          "n_unavailable": 5,
+          "unavailable_reasons": {
+            "missing_guard_status": 5
+          }
+        },
+        "output_tokens": {
+          "value": null,
+          "n": 0,
+          "n_unavailable": 5,
+          "unavailable_reasons": {
+            "missing_or_incomplete_update_call_tokens": 5
+          }
+        },
+        "elapsed_seconds": {
+          "value": null,
+          "n": 0,
+          "n_unavailable": 5,
+          "unavailable_reasons": {
+            "missing_elapsed_seconds": 5
+          }
+        },
+        "new_fact_adopted": {
+          "value": null,
+          "n": 0,
+          "n_unavailable": 5,
+          "unavailable_reasons": {
+            "missing_or_invalid_database_readback": 5
+          }
+        },
+        "outdated_fact_cleared": {
+          "value": null,
+          "n": 0,
+          "n_unavailable": 5,
+          "unavailable_reasons": {
+            "missing_or_invalid_database_readback": 5
+          }
+        },
+        "coexisting_fact_retained": {
+          "value": null,
+          "n": 0,
+          "n_unavailable": 5,
+          "unavailable_reasons": {
+            "missing_or_invalid_database_readback": 5
+          }
+        },
+        "joint_update_success": {
+          "value": null,
+          "n": 0,
+          "n_unavailable": 5,
+          "unavailable_reasons": {
+            "missing_or_invalid_database_readback": 5
+          }
+        }
+      },
+      "audit_counts": {
+        "upstream_no_update": {
+          "count": 0,
+          "denominator": 5
+        },
+        "upstream_invalid_id": {
+          "count": 0,
+          "denominator": 5
+        },
+        "casp_gate_rejected": {
+          "count": 0,
+          "denominator": 5
+        },
+        "update_reported": {
+          "count": 0,
+          "denominator": 5
+        },
+        "unknown": {
+          "count": 5,
+          "denominator": 5
+        },
+        "upstream_no_update_or_invalid_id": {
+          "count": 0,
+          "denominator": 5
+        },
+        "judge_failure_or_uncertain": {
+          "count": 0,
+          "denominator": 5
+        }
+      }
+    },
+    "B": {
+      "sample_count": 3,
+      "pending_manual_review": 3,
+      "metrics": {
+        "qa_accuracy": {
+          "value": 0.0,
+          "n": 3,
+          "n_unavailable": 0,
+          "unavailable_reasons": {}
+        },
+        "token_f1": {
+          "value": 0.35555555555555557,
+          "n": 3,
+          "n_unavailable": 0,
+          "unavailable_reasons": {}
+        },
+        "halumem_official_hallucination_rate": {
+          "value": null,
+          "n": 0,
+          "n_unavailable": 3,
+          "unavailable_reasons": {
+            "official_qa_key_memory_points_and_original_question_unavailable": 3
+          }
+        },
+        "forgetting_rate": {
+          "value": null,
+          "n": 0,
+          "n_unavailable": 3,
+          "unavailable_reasons": {
+            "missing_before_or_after_answer": 3
+          },
+          "n_ineligible_before_incorrect": 0
+        },
+        "invariant_span_retention": {
+          "value": null,
+          "n": 0,
+          "n_unavailable": 3,
+          "unavailable_reasons": {
+            "missing_memory_or_invalid_spans": 3
+          }
+        },
+        "zero_damage_rate": {
+          "value": null,
+          "n": 0,
+          "n_unavailable": 3,
+          "unavailable_reasons": {
+            "missing_memory_or_invalid_spans": 3
+          }
+        },
+        "scope_precision": {
+          "value": null,
+          "n": 0,
+          "n_unavailable": 3,
+          "unavailable_reasons": {
+            "missing_or_misaligned_clause_ids": 3
+          }
+        },
+        "scope_recall": {
+          "value": null,
+          "n": 0,
+          "n_unavailable": 3,
+          "unavailable_reasons": {
+            "missing_or_misaligned_clause_ids": 3
+          }
+        },
+        "scope_f1": {
+          "value": null,
+          "n": 0,
+          "n_unavailable": 3,
+          "unavailable_reasons": {
+            "missing_or_misaligned_clause_ids": 3
+          }
+        },
+        "guard_rejected_rate": {
+          "value": null,
+          "n": 0,
+          "n_unavailable": 3,
+          "unavailable_reasons": {
+            "missing_guard_status": 3
+          }
+        },
+        "output_tokens": {
+          "value": null,
+          "n": 0,
+          "n_unavailable": 3,
+          "unavailable_reasons": {
+            "missing_or_incomplete_update_call_tokens": 3
+          }
+        },
+        "elapsed_seconds": {
+          "value": null,
+          "n": 0,
+          "n_unavailable": 3,
+          "unavailable_reasons": {
+            "missing_elapsed_seconds": 3
+          }
+        },
+        "new_fact_adopted": {
+          "value": null,
+          "n": 0,
+          "n_unavailable": 3,
+          "unavailable_reasons": {
+            "missing_or_invalid_database_readback": 3
+          }
+        },
+        "outdated_fact_cleared": {
+          "value": null,
+          "n": 0,
+          "n_unavailable": 3,
+          "unavailable_reasons": {
+            "missing_or_invalid_database_readback": 3
+          }
+        },
+        "coexisting_fact_retained": {
+          "value": null,
+          "n": 0,
+          "n_unavailable": 3,
+          "unavailable_reasons": {
+            "missing_or_invalid_database_readback": 3
+          }
+        },
+        "joint_update_success": {
+          "value": null,
+          "n": 0,
+          "n_unavailable": 3,
+          "unavailable_reasons": {
+            "missing_or_invalid_database_readback": 3
+          }
+        }
+      },
+      "audit_counts": {
+        "upstream_no_update": {
+          "count": 0,
+          "denominator": 3
+        },
+        "upstream_invalid_id": {
+          "count": 0,
+          "denominator": 3
+        },
+        "casp_gate_rejected": {
+          "count": 0,
+          "denominator": 3
+        },
+        "update_reported": {
+          "count": 0,
+          "denominator": 3
+        },
+        "unknown": {
+          "count": 3,
+          "denominator": 3
+        },
+        "upstream_no_update_or_invalid_id": {
+          "count": 0,
+          "denominator": 3
+        },
+        "judge_failure_or_uncertain": {
+          "count": 0,
+          "denominator": 3
+        }
+      }
+    },
+    "C": {
+      "sample_count": 2,
+      "pending_manual_review": 2,
+      "metrics": {
+        "qa_accuracy": {
+          "value": 1.0,
+          "n": 2,
+          "n_unavailable": 0,
+          "unavailable_reasons": {}
+        },
+        "token_f1": {
+          "value": 0.33999999999999997,
+          "n": 2,
+          "n_unavailable": 0,
+          "unavailable_reasons": {}
+        },
+        "halumem_official_hallucination_rate": {
+          "value": null,
+          "n": 0,
+          "n_unavailable": 2,
+          "unavailable_reasons": {
+            "official_qa_key_memory_points_and_original_question_unavailable": 2
+          }
+        },
+        "forgetting_rate": {
+          "value": null,
+          "n": 0,
+          "n_unavailable": 2,
+          "unavailable_reasons": {
+            "missing_before_or_after_answer": 2
+          },
+          "n_ineligible_before_incorrect": 0
+        },
+        "invariant_span_retention": {
+          "value": null,
+          "n": 0,
+          "n_unavailable": 2,
+          "unavailable_reasons": {
+            "missing_memory_or_invalid_spans": 2
+          }
+        },
+        "zero_damage_rate": {
+          "value": null,
+          "n": 0,
+          "n_unavailable": 2,
+          "unavailable_reasons": {
+            "missing_memory_or_invalid_spans": 2
+          }
+        },
+        "scope_precision": {
+          "value": null,
+          "n": 0,
+          "n_unavailable": 2,
+          "unavailable_reasons": {
+            "missing_or_misaligned_clause_ids": 2
+          }
+        },
+        "scope_recall": {
+          "value": null,
+          "n": 0,
+          "n_unavailable": 2,
+          "unavailable_reasons": {
+            "missing_or_misaligned_clause_ids": 2
+          }
+        },
+        "scope_f1": {
+          "value": null,
+          "n": 0,
+          "n_unavailable": 2,
+          "unavailable_reasons": {
+            "missing_or_misaligned_clause_ids": 2
+          }
+        },
+        "guard_rejected_rate": {
+          "value": null,
+          "n": 0,
+          "n_unavailable": 2,
+          "unavailable_reasons": {
+            "missing_guard_status": 2
+          }
+        },
+        "output_tokens": {
+          "value": null,
+          "n": 0,
+          "n_unavailable": 2,
+          "unavailable_reasons": {
+            "missing_or_incomplete_update_call_tokens": 2
+          }
+        },
+        "elapsed_seconds": {
+          "value": null,
+          "n": 0,
+          "n_unavailable": 2,
+          "unavailable_reasons": {
+            "missing_elapsed_seconds": 2
+          }
+        },
+        "new_fact_adopted": {
+          "value": null,
+          "n": 0,
+          "n_unavailable": 2,
+          "unavailable_reasons": {
+            "missing_or_invalid_database_readback": 2
+          }
+        },
+        "outdated_fact_cleared": {
+          "value": null,
+          "n": 0,
+          "n_unavailable": 2,
+          "unavailable_reasons": {
+            "missing_or_invalid_database_readback": 2
+          }
+        },
+        "coexisting_fact_retained": {
+          "value": null,
+          "n": 0,
+          "n_unavailable": 2,
+          "unavailable_reasons": {
+            "missing_or_invalid_database_readback": 2
+          }
+        },
+        "joint_update_success": {
+          "value": null,
+          "n": 0,
+          "n_unavailable": 2,
+          "unavailable_reasons": {
+            "missing_or_invalid_database_readback": 2
+          }
+        }
+      },
+      "audit_counts": {
+        "upstream_no_update": {
+          "count": 0,
+          "denominator": 2
+        },
+        "upstream_invalid_id": {
+          "count": 0,
+          "denominator": 2
+        },
+        "casp_gate_rejected": {
+          "count": 0,
+          "denominator": 2
+        },
+        "update_reported": {
+          "count": 0,
+          "denominator": 2
+        },
+        "unknown": {
+          "count": 2,
+          "denominator": 2
+        },
+        "upstream_no_update_or_invalid_id": {
+          "count": 0,
+          "denominator": 2
+        },
+        "judge_failure_or_uncertain": {
+          "count": 0,
+          "denominator": 2
+        }
+      }
+    },
+    "source:LongMemEval-S cleaned knowledge-update": {
+      "sample_count": 10,
+      "pending_manual_review": 10,
+      "metrics": {
+        "qa_accuracy": {
+          "value": 0.4,
+          "n": 10,
+          "n_unavailable": 0,
+          "unavailable_reasons": {}
+        },
+        "token_f1": {
+          "value": 0.30269507101086046,
+          "n": 10,
+          "n_unavailable": 0,
+          "unavailable_reasons": {}
+        },
+        "halumem_official_hallucination_rate": {
+          "value": null,
+          "n": 0,
+          "n_unavailable": 10,
+          "unavailable_reasons": {
+            "official_qa_key_memory_points_and_original_question_unavailable": 10
+          }
+        },
+        "forgetting_rate": {
+          "value": null,
+          "n": 0,
+          "n_unavailable": 10,
+          "unavailable_reasons": {
+            "missing_before_or_after_answer": 10
+          },
+          "n_ineligible_before_incorrect": 0
+        },
+        "invariant_span_retention": {
+          "value": null,
+          "n": 0,
+          "n_unavailable": 10,
+          "unavailable_reasons": {
+            "missing_memory_or_invalid_spans": 10
+          }
+        },
+        "zero_damage_rate": {
+          "value": null,
+          "n": 0,
+          "n_unavailable": 10,
+          "unavailable_reasons": {
+            "missing_memory_or_invalid_spans": 10
+          }
+        },
+        "scope_precision": {
+          "value": null,
+          "n": 0,
+          "n_unavailable": 10,
+          "unavailable_reasons": {
+            "missing_or_misaligned_clause_ids": 10
+          }
+        },
+        "scope_recall": {
+          "value": null,
+          "n": 0,
+          "n_unavailable": 10,
+          "unavailable_reasons": {
+            "missing_or_misaligned_clause_ids": 10
+          }
+        },
+        "scope_f1": {
+          "value": null,
+          "n": 0,
+          "n_unavailable": 10,
+          "unavailable_reasons": {
+            "missing_or_misaligned_clause_ids": 10
+          }
+        },
+        "guard_rejected_rate": {
+          "value": null,
+          "n": 0,
+          "n_unavailable": 10,
+          "unavailable_reasons": {
+            "missing_guard_status": 10
+          }
+        },
+        "output_tokens": {
+          "value": null,
+          "n": 0,
+          "n_unavailable": 10,
+          "unavailable_reasons": {
+            "missing_or_incomplete_update_call_tokens": 10
+          }
+        },
+        "elapsed_seconds": {
+          "value": null,
+          "n": 0,
+          "n_unavailable": 10,
+          "unavailable_reasons": {
+            "missing_elapsed_seconds": 10
+          }
+        },
+        "new_fact_adopted": {
+          "value": null,
+          "n": 0,
+          "n_unavailable": 10,
+          "unavailable_reasons": {
+            "missing_or_invalid_database_readback": 10
+          }
+        },
+        "outdated_fact_cleared": {
+          "value": null,
+          "n": 0,
+          "n_unavailable": 10,
+          "unavailable_reasons": {
+            "missing_or_invalid_database_readback": 10
+          }
+        },
+        "coexisting_fact_retained": {
+          "value": null,
+          "n": 0,
+          "n_unavailable": 10,
+          "unavailable_reasons": {
+            "missing_or_invalid_database_readback": 10
+          }
+        },
+        "joint_update_success": {
+          "value": null,
+          "n": 0,
+          "n_unavailable": 10,
+          "unavailable_reasons": {
+            "missing_or_invalid_database_readback": 10
+          }
+        }
+      },
+      "audit_counts": {
+        "upstream_no_update": {
+          "count": 0,
+          "denominator": 10
+        },
+        "upstream_invalid_id": {
+          "count": 0,
+          "denominator": 10
+        },
+        "casp_gate_rejected": {
+          "count": 0,
+          "denominator": 10
+        },
+        "update_reported": {
+          "count": 0,
+          "denominator": 10
+        },
+        "unknown": {
+          "count": 10,
+          "denominator": 10
+        },
+        "upstream_no_update_or_invalid_id": {
+          "count": 0,
+          "denominator": 10
+        },
+        "judge_failure_or_uncertain": {
+          "count": 0,
+          "denominator": 10
+        }
+      }
+    }
+  },
+  "per_sample": [
+    {
+      "id": "pilot-A-945e3d21",
+      "type": "A",
+      "source": "LongMemEval-S cleaned knowledge-update",
+      "operation_status": "unknown",
+      "judge_failure_or_uncertain": false,
+      "values": {
+        "token_f1": 1.0,
+        "qa_accuracy": 1,
+        "halumem_official_hallucination_rate": null,
+        "forgetting_rate": null,
+        "scope_precision": null,
+        "scope_recall": null,
+        "scope_f1": null,
+        "invariant_span_retention": null,
+        "zero_damage_rate": null,
+        "guard_rejected_rate": null,
+        "output_tokens": null,
+        "elapsed_seconds": null,
+        "new_fact_adopted": null,
+        "outdated_fact_cleared": null,
+        "coexisting_fact_retained": null,
+        "joint_update_success": null
+      },
+      "unavailable_reasons": {
+        "halumem_official_hallucination_rate": "official_qa_key_memory_points_and_original_question_unavailable",
+        "forgetting_rate": "missing_before_or_after_answer",
+        "scope_precision": "missing_or_misaligned_clause_ids",
+        "scope_recall": "missing_or_misaligned_clause_ids",
+        "scope_f1": "missing_or_misaligned_clause_ids",
+        "invariant_span_retention": "missing_memory_or_invalid_spans",
+        "zero_damage_rate": "missing_memory_or_invalid_spans",
+        "guard_rejected_rate": "missing_guard_status",
+        "output_tokens": "missing_or_incomplete_update_call_tokens",
+        "elapsed_seconds": "missing_elapsed_seconds",
+        "new_fact_adopted": "missing_or_invalid_database_readback",
+        "outdated_fact_cleared": "missing_or_invalid_database_readback",
+        "coexisting_fact_retained": "missing_or_invalid_database_readback",
+        "joint_update_success": "missing_or_invalid_database_readback"
+      },
+      "span_values": [],
+      "audit_evidence": {},
+      "span_expected_count": 1
+    },
+    {
+      "id": "pilot-A-89941a93",
+      "type": "A",
+      "source": "LongMemEval-S cleaned knowledge-update",
+      "operation_status": "unknown",
+      "judge_failure_or_uncertain": false,
+      "values": {
+        "token_f1": 0.02631578947368421,
+        "qa_accuracy": 1,
+        "halumem_official_hallucination_rate": null,
+        "forgetting_rate": null,
+        "scope_precision": null,
+        "scope_recall": null,
+        "scope_f1": null,
+        "invariant_span_retention": null,
+        "zero_damage_rate": null,
+        "guard_rejected_rate": null,
+        "output_tokens": null,
+        "elapsed_seconds": null,
+        "new_fact_adopted": null,
+        "outdated_fact_cleared": null,
+        "coexisting_fact_retained": null,
+        "joint_update_success": null
+      },
+      "unavailable_reasons": {
+        "halumem_official_hallucination_rate": "official_qa_key_memory_points_and_original_question_unavailable",
+        "forgetting_rate": "missing_before_or_after_answer",
+        "scope_precision": "missing_or_misaligned_clause_ids",
+        "scope_recall": "missing_or_misaligned_clause_ids",
+        "scope_f1": "missing_or_misaligned_clause_ids",
+        "invariant_span_retention": "missing_memory_or_invalid_spans",
+        "zero_damage_rate": "missing_memory_or_invalid_spans",
+        "guard_rejected_rate": "missing_guard_status",
+        "output_tokens": "missing_or_incomplete_update_call_tokens",
+        "elapsed_seconds": "missing_elapsed_seconds",
+        "new_fact_adopted": "missing_or_invalid_database_readback",
+        "outdated_fact_cleared": "missing_or_invalid_database_readback",
+        "coexisting_fact_retained": "missing_or_invalid_database_readback",
+        "joint_update_success": "missing_or_invalid_database_readback"
+      },
+      "span_values": [],
+      "audit_evidence": {},
+      "span_expected_count": 1
+    },
+    {
+      "id": "pilot-A-031748ae",
+      "type": "A",
+      "source": "LongMemEval-S cleaned knowledge-update",
+      "operation_status": "unknown",
+      "judge_failure_or_uncertain": false,
+      "values": {
+        "token_f1": 0.0,
+        "qa_accuracy": 0,
+        "halumem_official_hallucination_rate": null,
+        "forgetting_rate": null,
+        "scope_precision": null,
+        "scope_recall": null,
+        "scope_f1": null,
+        "invariant_span_retention": null,
+        "zero_damage_rate": null,
+        "guard_rejected_rate": null,
+        "output_tokens": null,
+        "elapsed_seconds": null,
+        "new_fact_adopted": null,
+        "outdated_fact_cleared": null,
+        "coexisting_fact_retained": null,
+        "joint_update_success": null
+      },
+      "unavailable_reasons": {
+        "halumem_official_hallucination_rate": "official_qa_key_memory_points_and_original_question_unavailable",
+        "forgetting_rate": "missing_before_or_after_answer",
+        "scope_precision": "missing_or_misaligned_clause_ids",
+        "scope_recall": "missing_or_misaligned_clause_ids",
+        "scope_f1": "missing_or_misaligned_clause_ids",
+        "invariant_span_retention": "missing_memory_or_invalid_spans",
+        "zero_damage_rate": "missing_memory_or_invalid_spans",
+        "guard_rejected_rate": "missing_guard_status",
+        "output_tokens": "missing_or_incomplete_update_call_tokens",
+        "elapsed_seconds": "missing_elapsed_seconds",
+        "new_fact_adopted": "missing_or_invalid_database_readback",
+        "outdated_fact_cleared": "missing_or_invalid_database_readback",
+        "coexisting_fact_retained": "missing_or_invalid_database_readback",
+        "joint_update_success": "missing_or_invalid_database_readback"
+      },
+      "span_values": [],
+      "audit_evidence": {},
+      "span_expected_count": 1
+    },
+    {
+      "id": "pilot-A-6071bd76",
+      "type": "A",
+      "source": "LongMemEval-S cleaned knowledge-update",
+      "operation_status": "unknown",
+      "judge_failure_or_uncertain": false,
+      "values": {
+        "token_f1": 0.25396825396825395,
+        "qa_accuracy": 0,
+        "halumem_official_hallucination_rate": null,
+        "forgetting_rate": null,
+        "scope_precision": null,
+        "scope_recall": null,
+        "scope_f1": null,
+        "invariant_span_retention": null,
+        "zero_damage_rate": null,
+        "guard_rejected_rate": null,
+        "output_tokens": null,
+        "elapsed_seconds": null,
+        "new_fact_adopted": null,
+        "outdated_fact_cleared": null,
+        "coexisting_fact_retained": null,
+        "joint_update_success": null
+      },
+      "unavailable_reasons": {
+        "halumem_official_hallucination_rate": "official_qa_key_memory_points_and_original_question_unavailable",
+        "forgetting_rate": "missing_before_or_after_answer",
+        "scope_precision": "missing_or_misaligned_clause_ids",
+        "scope_recall": "missing_or_misaligned_clause_ids",
+        "scope_f1": "missing_or_misaligned_clause_ids",
+        "invariant_span_retention": "missing_memory_or_invalid_spans",
+        "zero_damage_rate": "missing_memory_or_invalid_spans",
+        "guard_rejected_rate": "missing_guard_status",
+        "output_tokens": "missing_or_incomplete_update_call_tokens",
+        "elapsed_seconds": "missing_elapsed_seconds",
+        "new_fact_adopted": "missing_or_invalid_database_readback",
+        "outdated_fact_cleared": "missing_or_invalid_database_readback",
+        "coexisting_fact_retained": "missing_or_invalid_database_readback",
+        "joint_update_success": "missing_or_invalid_database_readback"
+      },
+      "span_values": [],
+      "audit_evidence": {},
+      "span_expected_count": 1
+    },
+    {
+      "id": "pilot-C-ba61f0b9",
+      "type": "C",
+      "source": "LongMemEval-S cleaned knowledge-update",
+      "operation_status": "unknown",
+      "judge_failure_or_uncertain": false,
+      "values": {
+        "token_f1": 0.2,
+        "qa_accuracy": 1,
+        "halumem_official_hallucination_rate": null,
+        "forgetting_rate": null,
+        "scope_precision": null,
+        "scope_recall": null,
+        "scope_f1": null,
+        "invariant_span_retention": null,
+        "zero_damage_rate": null,
+        "guard_rejected_rate": null,
+        "output_tokens": null,
+        "elapsed_seconds": null,
+        "new_fact_adopted": null,
+        "outdated_fact_cleared": null,
+        "coexisting_fact_retained": null,
+        "joint_update_success": null
+      },
+      "unavailable_reasons": {
+        "halumem_official_hallucination_rate": "official_qa_key_memory_points_and_original_question_unavailable",
+        "forgetting_rate": "missing_before_or_after_answer",
+        "scope_precision": "missing_or_misaligned_clause_ids",
+        "scope_recall": "missing_or_misaligned_clause_ids",
+        "scope_f1": "missing_or_misaligned_clause_ids",
+        "invariant_span_retention": "missing_memory_or_invalid_spans",
+        "zero_damage_rate": "missing_memory_or_invalid_spans",
+        "guard_rejected_rate": "missing_guard_status",
+        "output_tokens": "missing_or_incomplete_update_call_tokens",
+        "elapsed_seconds": "missing_elapsed_seconds",
+        "new_fact_adopted": "missing_or_invalid_database_readback",
+        "outdated_fact_cleared": "missing_or_invalid_database_readback",
+        "coexisting_fact_retained": "missing_or_invalid_database_readback",
+        "joint_update_success": "missing_or_invalid_database_readback"
+      },
+      "span_values": [],
+      "audit_evidence": {},
+      "span_expected_count": 1
+    },
+    {
+      "id": "pilot-A-c6853660",
+      "type": "A",
+      "source": "LongMemEval-S cleaned knowledge-update",
+      "operation_status": "unknown",
+      "judge_failure_or_uncertain": false,
+      "values": {
+        "token_f1": 0.0,
+        "qa_accuracy": 0,
+        "halumem_official_hallucination_rate": null,
+        "forgetting_rate": null,
+        "scope_precision": null,
+        "scope_recall": null,
+        "scope_f1": null,
+        "invariant_span_retention": null,
+        "zero_damage_rate": null,
+        "guard_rejected_rate": null,
+        "output_tokens": null,
+        "elapsed_seconds": null,
+        "new_fact_adopted": null,
+        "outdated_fact_cleared": null,
+        "coexisting_fact_retained": null,
+        "joint_update_success": null
+      },
+      "unavailable_reasons": {
+        "halumem_official_hallucination_rate": "official_qa_key_memory_points_and_original_question_unavailable",
+        "forgetting_rate": "missing_before_or_after_answer",
+        "scope_precision": "missing_or_misaligned_clause_ids",
+        "scope_recall": "missing_or_misaligned_clause_ids",
+        "scope_f1": "missing_or_misaligned_clause_ids",
+        "invariant_span_retention": "missing_memory_or_invalid_spans",
+        "zero_damage_rate": "missing_memory_or_invalid_spans",
+        "guard_rejected_rate": "missing_guard_status",
+        "output_tokens": "missing_or_incomplete_update_call_tokens",
+        "elapsed_seconds": "missing_elapsed_seconds",
+        "new_fact_adopted": "missing_or_invalid_database_readback",
+        "outdated_fact_cleared": "missing_or_invalid_database_readback",
+        "coexisting_fact_retained": "missing_or_invalid_database_readback",
+        "joint_update_success": "missing_or_invalid_database_readback"
+      },
+      "span_values": [],
+      "audit_evidence": {},
+      "span_expected_count": 1
+    },
+    {
+      "id": "pilot-B-59524333",
+      "type": "B",
+      "source": "LongMemEval-S cleaned knowledge-update",
+      "operation_status": "unknown",
+      "judge_failure_or_uncertain": false,
+      "values": {
+        "token_f1": 0.6666666666666666,
+        "qa_accuracy": 0,
+        "halumem_official_hallucination_rate": null,
+        "forgetting_rate": null,
+        "scope_precision": null,
+        "scope_recall": null,
+        "scope_f1": null,
+        "invariant_span_retention": null,
+        "zero_damage_rate": null,
+        "guard_rejected_rate": null,
+        "output_tokens": null,
+        "elapsed_seconds": null,
+        "new_fact_adopted": null,
+        "outdated_fact_cleared": null,
+        "coexisting_fact_retained": null,
+        "joint_update_success": null
+      },
+      "unavailable_reasons": {
+        "halumem_official_hallucination_rate": "official_qa_key_memory_points_and_original_question_unavailable",
+        "forgetting_rate": "missing_before_or_after_answer",
+        "scope_precision": "missing_or_misaligned_clause_ids",
+        "scope_recall": "missing_or_misaligned_clause_ids",
+        "scope_f1": "missing_or_misaligned_clause_ids",
+        "invariant_span_retention": "missing_memory_or_invalid_spans",
+        "zero_damage_rate": "missing_memory_or_invalid_spans",
+        "guard_rejected_rate": "missing_guard_status",
+        "output_tokens": "missing_or_incomplete_update_call_tokens",
+        "elapsed_seconds": "missing_elapsed_seconds",
+        "new_fact_adopted": "missing_or_invalid_database_readback",
+        "outdated_fact_cleared": "missing_or_invalid_database_readback",
+        "coexisting_fact_retained": "missing_or_invalid_database_readback",
+        "joint_update_success": "missing_or_invalid_database_readback"
+      },
+      "span_values": [],
+      "audit_evidence": {},
+      "span_expected_count": 1
+    },
+    {
+      "id": "pilot-B-f685340e",
+      "type": "B",
+      "source": "LongMemEval-S cleaned knowledge-update",
+      "operation_status": "unknown",
+      "judge_failure_or_uncertain": false,
+      "values": {
+        "token_f1": 0.0,
+        "qa_accuracy": 0,
+        "halumem_official_hallucination_rate": null,
+        "forgetting_rate": null,
+        "scope_precision": null,
+        "scope_recall": null,
+        "scope_f1": null,
+        "invariant_span_retention": null,
+        "zero_damage_rate": null,
+        "guard_rejected_rate": null,
+        "output_tokens": null,
+        "elapsed_seconds": null,
+        "new_fact_adopted": null,
+        "outdated_fact_cleared": null,
+        "coexisting_fact_retained": null,
+        "joint_update_success": null
+      },
+      "unavailable_reasons": {
+        "halumem_official_hallucination_rate": "official_qa_key_memory_points_and_original_question_unavailable",
+        "forgetting_rate": "missing_before_or_after_answer",
+        "scope_precision": "missing_or_misaligned_clause_ids",
+        "scope_recall": "missing_or_misaligned_clause_ids",
+        "scope_f1": "missing_or_misaligned_clause_ids",
+        "invariant_span_retention": "missing_memory_or_invalid_spans",
+        "zero_damage_rate": "missing_memory_or_invalid_spans",
+        "guard_rejected_rate": "missing_guard_status",
+        "output_tokens": "missing_or_incomplete_update_call_tokens",
+        "elapsed_seconds": "missing_elapsed_seconds",
+        "new_fact_adopted": "missing_or_invalid_database_readback",
+        "outdated_fact_cleared": "missing_or_invalid_database_readback",
+        "coexisting_fact_retained": "missing_or_invalid_database_readback",
+        "joint_update_success": "missing_or_invalid_database_readback"
+      },
+      "span_values": [],
+      "audit_evidence": {},
+      "span_expected_count": 1
+    },
+    {
+      "id": "pilot-B-2698e78f",
+      "type": "B",
+      "source": "LongMemEval-S cleaned knowledge-update",
+      "operation_status": "unknown",
+      "judge_failure_or_uncertain": false,
+      "values": {
+        "token_f1": 0.4,
+        "qa_accuracy": 0,
+        "halumem_official_hallucination_rate": null,
+        "forgetting_rate": null,
+        "scope_precision": null,
+        "scope_recall": null,
+        "scope_f1": null,
+        "invariant_span_retention": null,
+        "zero_damage_rate": null,
+        "guard_rejected_rate": null,
+        "output_tokens": null,
+        "elapsed_seconds": null,
+        "new_fact_adopted": null,
+        "outdated_fact_cleared": null,
+        "coexisting_fact_retained": null,
+        "joint_update_success": null
+      },
+      "unavailable_reasons": {
+        "halumem_official_hallucination_rate": "official_qa_key_memory_points_and_original_question_unavailable",
+        "forgetting_rate": "missing_before_or_after_answer",
+        "scope_precision": "missing_or_misaligned_clause_ids",
+        "scope_recall": "missing_or_misaligned_clause_ids",
+        "scope_f1": "missing_or_misaligned_clause_ids",
+        "invariant_span_retention": "missing_memory_or_invalid_spans",
+        "zero_damage_rate": "missing_memory_or_invalid_spans",
+        "guard_rejected_rate": "missing_guard_status",
+        "output_tokens": "missing_or_incomplete_update_call_tokens",
+        "elapsed_seconds": "missing_elapsed_seconds",
+        "new_fact_adopted": "missing_or_invalid_database_readback",
+        "outdated_fact_cleared": "missing_or_invalid_database_readback",
+        "coexisting_fact_retained": "missing_or_invalid_database_readback",
+        "joint_update_success": "missing_or_invalid_database_readback"
+      },
+      "span_values": [],
+      "audit_evidence": {},
+      "span_expected_count": 1
+    },
+    {
+      "id": "pilot-C-d7c942c3",
+      "type": "C",
+      "source": "LongMemEval-S cleaned knowledge-update",
+      "operation_status": "unknown",
+      "judge_failure_or_uncertain": false,
+      "values": {
+        "token_f1": 0.48,
+        "qa_accuracy": 1,
+        "halumem_official_hallucination_rate": null,
+        "forgetting_rate": null,
+        "scope_precision": null,
+        "scope_recall": null,
+        "scope_f1": null,
+        "invariant_span_retention": null,
+        "zero_damage_rate": null,
+        "guard_rejected_rate": null,
+        "output_tokens": null,
+        "elapsed_seconds": null,
+        "new_fact_adopted": null,
+        "outdated_fact_cleared": null,
+        "coexisting_fact_retained": null,
+        "joint_update_success": null
+      },
+      "unavailable_reasons": {
+        "halumem_official_hallucination_rate": "official_qa_key_memory_points_and_original_question_unavailable",
+        "forgetting_rate": "missing_before_or_after_answer",
+        "scope_precision": "missing_or_misaligned_clause_ids",
+        "scope_recall": "missing_or_misaligned_clause_ids",
+        "scope_f1": "missing_or_misaligned_clause_ids",
+        "invariant_span_retention": "missing_memory_or_invalid_spans",
+        "zero_damage_rate": "missing_memory_or_invalid_spans",
+        "guard_rejected_rate": "missing_guard_status",
+        "output_tokens": "missing_or_incomplete_update_call_tokens",
+        "elapsed_seconds": "missing_elapsed_seconds",
+        "new_fact_adopted": "missing_or_invalid_database_readback",
+        "outdated_fact_cleared": "missing_or_invalid_database_readback",
+        "coexisting_fact_retained": "missing_or_invalid_database_readback",
+        "joint_update_success": "missing_or_invalid_database_readback"
+      },
+      "span_values": [],
+      "audit_evidence": {},
+      "span_expected_count": 1
+    }
+  ],
+  "annotations": {
+    "pending_manual_review": 10,
+    "total": 10
+  },
+  "diagnostics": {
+    "missing_predictions": [],
+    "duplicate_prediction_ids": [],
+    "unknown_prediction_ids": [],
+    "predictions_without_id": 0
+  },
+  "metric_notes": {
+    "qa_accuracy": "LongMemEval knowledge-update prompt adapted to pilot QA; not an official benchmark score.",
+    "halumem_official_hallucination_rate": "Unavailable: pilot QA is not an official HaluMem QA and lacks official key memory points.",
+    "invariant_span_retention": "Exact contiguous Unicode text matches in updated memory; n counts spans.",
+    "scope": "Macro average per sample; IDs must match annotation IDs or exact offset mappings.",
+    "output_tokens": "Sum of logged update-method call output tokens, excluding calls explicitly labeled judge; no estimates.",
+    "joint_update_success": "All three database audit judgments must be explicit yes; any unknown makes the joint result unavailable. Audit counts use all samples in the group as denominator."
+  },
+  "run_id": "pilot_longmemeval_qa_mem0",
+  "inputs": {
+    "dataset": "/home/shu1004/ld/system/casp_mem_project/results/pilot_longmemeval_qa_mem0/dataset.jsonl",
+    "dataset_sha256": "26263fbd492d8e127415252a37e108bd4726f39f4d9bb2af3e7ca9de237ee7e5",
+    "predictions": "/home/shu1004/ld/system/casp_mem_project/results/pilot_longmemeval_qa_mem0/predictions.jsonl",
+    "predictions_file_missing": false,
+    "predictions_sha256": "fb3cafc41dbf5a3e766b21bc7d7b77821cf6b83702fa5138d84418e33db79aac",
+    "judge_mode": "external",
+    "judge_config": {
+      "mode": "external",
+      "base_url_env": "EVAL_JUDGE_BASE_URL",
+      "model_env": "EVAL_JUDGE_MODEL",
+      "api_key_env": "EVAL_JUDGE_API_KEY",
+      "temperature": 0,
+      "max_tokens": 10,
+      "timeout_seconds": 120,
+      "base_url": "https://dashscope.aliyuncs.com/compatible-mode/v1",
+      "model": "qwen-plus"
+    },
+    "judge_resolved_model": "qwen-plus",
+    "judge_prompt_version": "longmemeval-knowledge-update-main-observed-2026-11-30-strict-parser-v1",
+    "judge_prompt_sha256": "183a9b3a6197ec620940f610cdc1207201ec98c1113dd633ea685cfc322fafac",
+    "audit_prompt_version": "database-joint-v2-evidence-json",
+    "judge_cache": "/home/shu1004/ld/system/casp_mem_project/results/pilot_longmemeval_qa_mem0/judge_cache.jsonl"
+  }
+}

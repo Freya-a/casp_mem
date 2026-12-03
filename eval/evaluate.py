@@ -16,7 +16,65 @@ from eval.official_judges.longmemeval import PROMPT, PROMPT_VERSION
 
 METRICS=('qa_accuracy','token_f1','halumem_official_hallucination_rate','forgetting_rate',
          'invariant_span_retention','zero_damage_rate','scope_precision','scope_recall','scope_f1',
-         'guard_rejected_rate','output_tokens','elapsed_seconds')
+         'guard_rejected_rate','output_tokens','elapsed_seconds', 'new_fact_adopted',
+         'outdated_fact_cleared','coexisting_fact_retained','joint_update_success')
+
+AUDIT_VERSION='database-joint-v2-evidence-json'
+AUDIT_CRITERIA={
+    'new_fact_adopted': 'Is the changed current fact, as specified by the new evidence and updated QA, semantically supported by the database? Ignore unrelated new evidence.',
+    'outdated_fact_cleared': 'Are ALL affected outdated facts absent as current assertions throughout the database? Explicitly past historical assertions are allowed; contradictory unqualified current assertions are not.',
+    'coexisting_fact_retained': 'Are ALL unaffected old facts semantically supported by the database? For type C, also check the affected derived relationship is consistent with the new fact, not the obsolete relationship.',
+}
+
+
+def _database_audit(sample, prediction, judge):
+    db=prediction.get('database_readback')
+    clauses=sample.get('old_clauses'); affected=sample.get('gold_affected_ids'); spans=sample.get('gold_invariant_spans')
+    if not isinstance(db,list) or any(not isinstance(x,dict) or not isinstance(x.get('memory'),str) for x in db):
+        return {}, 'missing_or_invalid_database_readback', {}
+    if not (isinstance(sample.get('old_memory'),str) and isinstance(sample.get('new_evidence'),str)
+            and isinstance(clauses,list) and isinstance(affected,list) and isinstance(spans,list)
+            and all(isinstance(x,dict) and isinstance(x.get('id'),str) and isinstance(x.get('text'),str) for x in clauses)
+            and all(isinstance(x,str) for x in affected) and set(affected)<=set(x['id'] for x in clauses)
+            and all(isinstance(x,dict) and isinstance(x.get('text'),str) for x in spans)):
+        return {}, 'missing_or_invalid_audit_annotation', {}
+    context={'scenario_type':sample['scenario_type'],'old_memory':sample['old_memory'],
+             'new_evidence':sample['new_evidence'],'updated_qa':sample.get('qa_updated'),
+             'affected_old_clauses':[x for x in clauses if x['id'] in affected],
+             'unaffected_old_clauses':[x for x in clauses if x['id'] not in affected],
+             'invariant_spans':spans,'database_memories':[x['memory'] for x in db]}
+    values={}; evidence={}
+    for name,question in AUDIT_CRITERIA.items():
+        prompt=('You are auditing a memory database. Only database_memories are database evidence; '
+                'old_memory and new_evidence specify what to check and are not themselves stored evidence. '
+                'Inspect every database memory. Give yes only when the complete readback explicitly supports the criterion; '
+                'never infer missing facts or mistake an old value for a new value. For clearing, inspect the complete '
+                'readback for any current outdated assertion and cite relevant stored text; a fact explicitly limited '
+                'to the past may remain. For unaffected coexisting facts, semantic support is sufficient: faithfully '
+                'preserve historical or qualified wording without requiring embellishment. For type C also check the '
+                'affected derived relationship. If incomplete or ambiguous, use verdict "uncertain".\n'
+                'First provide brief evidence quoting relevant exact database text (or explain no supporting text exists), '
+                'then a short reason, then your verdict. Return only a JSON object in this order: '
+                '{"evidence":"...","reason":"...","verdict":"yes" or "no" or "uncertain"}.\n'
+                +name.upper()+': '+question+'\nDATA: '+json.dumps(context,ensure_ascii=False))
+        result=judge.judge_audit(prompt,AUDIT_VERSION)
+        evidence[name]=result
+        values[name]=int(result['verdict']=='yes') if isinstance(result,dict) else None
+    return values, 'judge_failure_or_uncertain', evidence
+
+
+def _operation_status(pred):
+    if not isinstance(pred,dict): return 'unknown'
+    error=pred.get('error') if isinstance(pred.get('error'),str) else ''
+    result=pred.get('result'); events=result.get('results') if isinstance(result,dict) else None
+    if pred.get('guard_rejected') is True or error.lower().startswith('rejected:'):
+        return 'casp_gate_rejected'
+    if isinstance(events,list) and any(isinstance(e,dict) and e.get('event')=='RETAIN' and e.get('reason') for e in events):
+        return 'casp_gate_rejected'
+    if 'invalid mem0 action id' in error.lower(): return 'upstream_invalid_id'
+    if isinstance(events,list) and all(isinstance(e,dict) and isinstance(e.get('event'),str) for e in events):
+        return 'update_reported' if any(e['event']=='UPDATE' for e in events) else 'upstream_no_update'
+    return 'unknown'
 
 
 def scope_scores(pred, gold, valid_ids):
@@ -124,14 +182,14 @@ def evaluate(samples,predictions,judge):
     preds={_prediction_id(p):p for p in predictions if isinstance(p,dict) and _prediction_id(p) not in duplicates}
     results=[]
     for s in samples:
-        sid=s['id'];p=preds.get(sid);values={};reasons={}; span_values=[]
+        sid=s['id'];p=preds.get(sid);values={};reasons={}; span_values=[];audit_evidence={}
         def put(k,v,reason='missing_or_invalid'):
             values[k]=v
             if v is None: reasons[k]=reason
         if p is None:
             for key in METRICS: put(key,None,'duplicate_prediction' if sid in duplicates else 'missing_prediction')
         else:
-            qa=s.get('qa_updated') if isinstance(s.get('qa_updated'),dict) else {};answer=_answer(_first(p,('qa_updated','updated_answer','answer_updated','hypothesis')))
+            qa=s.get('qa_updated') if isinstance(s.get('qa_updated'),dict) else {};answer=_answer(_first(p,('qa_updated_pred','qa_updated','updated_answer','answer_updated','hypothesis')))
             question=qa.get('question'); reference=qa.get('answer')
             if isinstance(answer,str) and isinstance(question,str) and isinstance(reference,str):
                 put('token_f1',token_f1(answer,reference))
@@ -140,7 +198,7 @@ def evaluate(samples,predictions,judge):
             else:
                 put('qa_accuracy',None,'missing_updated_answer_or_annotation');put('token_f1',None,'missing_updated_answer_or_annotation')
             put('halumem_official_hallucination_rate',None,'official_qa_key_memory_points_and_original_question_unavailable')
-            inv=s.get('qa_invariant') if isinstance(s.get('qa_invariant'),dict) else {};before=_answer(_first(p,('qa_invariant_before','invariant_answer_before','answer_before')));after=_answer(_first(p,('qa_invariant_after','invariant_answer_after','answer_after')))
+            inv=s.get('qa_invariant') if isinstance(s.get('qa_invariant'),dict) else {};before=_answer(_first(p,('qa_invariant_before_pred','qa_invariant_before','invariant_answer_before','answer_before')));after=_answer(_first(p,('qa_invariant_pred','qa_invariant_after_pred','qa_invariant_after','invariant_answer_after','answer_after')))
             if all(isinstance(x,str) for x in (before,inv.get('question'),inv.get('answer'))):
                 b=judge.judge(inv['question'],inv['answer'],before)
                 if type(b) is not bool: put('forgetting_rate',None,'judge_failure')
@@ -170,12 +228,21 @@ def evaluate(samples,predictions,judge):
             put('output_tokens',_cost(p),'missing_or_incomplete_update_call_tokens')
             elapsed=_first(p,('elapsed_seconds','end_to_end_seconds','latency_seconds'))
             put('elapsed_seconds',elapsed if _number(elapsed) else None,'missing_elapsed_seconds')
+            audit, reason, audit_evidence=_database_audit(s,p,judge)
+            for key in AUDIT_CRITERIA: put(key,audit.get(key),reason)
+            parts=[audit.get(key) for key in AUDIT_CRITERIA]
+            put('joint_update_success',int(all(parts)) if all(x is not None for x in parts) else None,reason)
         annotated_spans=s.get('gold_invariant_spans')
-        results.append({'id':sid,'type':s['scenario_type'],'values':values,'unavailable_reasons':reasons,'span_values':span_values,
+        source=s.get('source'); source=source.get('dataset') if isinstance(source,dict) else source
+        source=source if isinstance(source,str) and source else None
+        results.append({'id':sid,'type':s['scenario_type'],'source':source,'operation_status':_operation_status(p),
+                        'judge_failure_or_uncertain':any(reasons.get(k)=='judge_failure_or_uncertain' for k in AUDIT_CRITERIA),
+                        'values':values,'unavailable_reasons':reasons,'span_values':span_values,'audit_evidence':audit_evidence,
                         'span_expected_count':len(annotated_spans) if isinstance(annotated_spans,list) and annotated_spans else 1})
     groups={}
-    for group in ('Overall','A','B','C'):
-        selected=[r for r in results if group=='Overall' or r['type']==group];out={}
+    sources=sorted({r['source'] for r in results if r['source'] is not None})
+    for group in ('Overall','A','B','C')+tuple('source:'+s for s in sources):
+        selected=[r for r in results if group=='Overall' or r['type']==group or (group.startswith('source:') and r['source']==group[7:])];out={}
         for key in METRICS:
             usable=[r['values'][key] for r in selected if r['values'][key] is not None]
             if key=='invariant_span_retention': usable=[x for r in selected for x in r['span_values']]
@@ -189,10 +256,14 @@ def evaluate(samples,predictions,judge):
                       'n_unavailable':sum(v for reason,v in missing.items() if reason!='ineligible_before_incorrect'),
                       'unavailable_reasons':dict(missing)}
             if key=='forgetting_rate':out[key]['n_ineligible_before_incorrect']=missing.get('ineligible_before_incorrect',0)
-        group_samples=[s for s in samples if group=='Overall' or s['scenario_type']==group]
+        selected_ids={r['id'] for r in selected};group_samples=[s for s in samples if s['id'] in selected_ids]
+        audit_counts={k:{'count':sum(r['operation_status']==k for r in selected),'denominator':len(selected)}
+                      for k in ('upstream_no_update','upstream_invalid_id','casp_gate_rejected','update_reported','unknown')}
+        audit_counts['upstream_no_update_or_invalid_id']={'count':sum(r['operation_status'] in ('upstream_no_update','upstream_invalid_id') for r in selected),'denominator':len(selected)}
+        audit_counts['judge_failure_or_uncertain']={'count':sum(r['judge_failure_or_uncertain'] for r in selected),'denominator':len(selected)}
         groups[group]={'sample_count':len(selected),
                        'pending_manual_review':sum(s.get('review_status') in ('待人工复核','pending_manual_review') for s in group_samples),
-                       'metrics':out}
+                       'metrics':out,'audit_counts':audit_counts}
     return {'schema_version':1,'groups':groups,'per_sample':results,
        'annotations':{'pending_manual_review':sum(s.get('review_status') in ('待人工复核','pending_manual_review') for s in samples),'total':len(samples)},
        'diagnostics':{'missing_predictions':[x for x in ids if x not in preds and x not in duplicates],
@@ -203,7 +274,8 @@ def evaluate(samples,predictions,judge):
         'halumem_official_hallucination_rate':'Unavailable: pilot QA is not an official HaluMem QA and lacks official key memory points.',
         'invariant_span_retention':'Exact contiguous Unicode text matches in updated memory; n counts spans.',
         'scope':'Macro average per sample; IDs must match annotation IDs or exact offset mappings.',
-        'output_tokens':'Sum of logged update-method call output tokens, excluding calls explicitly labeled judge; no estimates.'}}
+        'output_tokens':'Sum of logged update-method call output tokens, excluding calls explicitly labeled judge; no estimates.',
+        'joint_update_success':'All three database audit judgments must be explicit yes; any unknown makes the joint result unavailable. Audit counts use all samples in the group as denominator.'}}
 
 
 def _read_jsonl(path):
@@ -218,11 +290,19 @@ def main():
     parser.add_argument('--dataset',default=str(root/'dataset/memory_update_pilot/pilot.jsonl'))
     parser.add_argument('--config',default=str(root/'eval/config/eval.yaml'))
     parser.add_argument('--judge-mode',choices=['local','external'])
+    parser.add_argument('--predictions',help='Existing predictions JSONL path')
+    parser.add_argument('--judge-base-url')
+    parser.add_argument('--judge-api-key')
+    parser.add_argument('--judge-model')
     args=parser.parse_args()
     if Path(args.run_id).name != args.run_id or args.run_id in ('.','..'):parser.error('run-id must be a directory name')
     import yaml
-    cfg=yaml.safe_load(Path(args.config).read_text(encoding='utf-8'));mode=args.judge_mode or cfg['judge_mode'];judge_cfg=cfg['judges'][mode]
-    run=root/'results'/args.run_id;run.mkdir(parents=True,exist_ok=True);pred_path=run/'predictions.jsonl'
+    cfg=yaml.safe_load(Path(args.config).read_text(encoding='utf-8'));mode=args.judge_mode or cfg['judge_mode'];judge_cfg=dict(cfg['judges'][mode])
+    for key,cli,env in (('base_url',args.judge_base_url,'EVAL_JUDGE_BASE_URL'),('model',args.judge_model,'EVAL_JUDGE_MODEL'),('api_key',args.judge_api_key,'EVAL_JUDGE_API_KEY')):
+        value=cli if cli is not None else os.environ.get(env)
+        if value is not None: judge_cfg[key]=value
+    run=root/'results'/args.run_id;run.mkdir(parents=True,exist_ok=True);pred_path=Path(args.predictions) if args.predictions else run/'predictions.jsonl'
+    if args.predictions and not pred_path.is_file(): parser.error(f'predictions file not found: {pred_path}')
     samples=_read_jsonl(args.dataset);predictions=_read_jsonl(pred_path) if pred_path.is_file() else []
     judge=CachedJudge(run/'judge_cache.jsonl',judge_cfg)
     result=evaluate(samples,predictions,judge);result['run_id']=args.run_id
@@ -233,7 +313,7 @@ def main():
                       'predictions_sha256':hashlib.sha256(pred_path.read_bytes()).hexdigest() if pred_path.is_file() else None,
                       'judge_mode':mode,'judge_config':{k:v for k,v in judge_cfg.items() if k!='api_key'},
                       'judge_resolved_model':resolved_model or None,
-                      'judge_prompt_version':PROMPT_VERSION,'judge_prompt_sha256':hashlib.sha256(PROMPT.encode()).hexdigest(),
+                      'judge_prompt_version':PROMPT_VERSION,'judge_prompt_sha256':hashlib.sha256(PROMPT.encode()).hexdigest(), 'audit_prompt_version':AUDIT_VERSION,
                       'judge_cache':str(judge.path.resolve())}
     (run/'metrics.json').write_text(json.dumps(result,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
     print(json.dumps({'run_id':args.run_id,'samples':len(samples),'predictions':len(predictions),'missing_predictions':len(result['diagnostics']['missing_predictions']),'predictions_file_missing':not pred_path.is_file(),'output':str(run/'metrics.json')},ensure_ascii=False))

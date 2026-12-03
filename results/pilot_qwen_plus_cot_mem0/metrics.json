@@ -1,0 +1,1630 @@
+{
+  "schema_version": 1,
+  "groups": {
+    "Overall": {
+      "sample_count": 11,
+      "pending_manual_review": 11,
+      "metrics": {
+        "qa_accuracy": {
+          "value": null,
+          "n": 0,
+          "n_unavailable": 11,
+          "unavailable_reasons": {
+            "missing_updated_answer_or_annotation": 11
+          }
+        },
+        "token_f1": {
+          "value": null,
+          "n": 0,
+          "n_unavailable": 11,
+          "unavailable_reasons": {
+            "missing_updated_answer_or_annotation": 11
+          }
+        },
+        "halumem_official_hallucination_rate": {
+          "value": null,
+          "n": 0,
+          "n_unavailable": 11,
+          "unavailable_reasons": {
+            "official_qa_key_memory_points_and_original_question_unavailable": 11
+          }
+        },
+        "forgetting_rate": {
+          "value": null,
+          "n": 0,
+          "n_unavailable": 11,
+          "unavailable_reasons": {
+            "missing_before_or_after_answer": 11
+          },
+          "n_ineligible_before_incorrect": 0
+        },
+        "invariant_span_retention": {
+          "value": null,
+          "n": 0,
+          "n_unavailable": 11,
+          "unavailable_reasons": {
+            "missing_memory_or_invalid_spans": 11
+          }
+        },
+        "zero_damage_rate": {
+          "value": null,
+          "n": 0,
+          "n_unavailable": 11,
+          "unavailable_reasons": {
+            "missing_memory_or_invalid_spans": 11
+          }
+        },
+        "scope_precision": {
+          "value": null,
+          "n": 0,
+          "n_unavailable": 11,
+          "unavailable_reasons": {
+            "missing_or_misaligned_clause_ids": 11
+          }
+        },
+        "scope_recall": {
+          "value": null,
+          "n": 0,
+          "n_unavailable": 11,
+          "unavailable_reasons": {
+            "missing_or_misaligned_clause_ids": 11
+          }
+        },
+        "scope_f1": {
+          "value": null,
+          "n": 0,
+          "n_unavailable": 11,
+          "unavailable_reasons": {
+            "missing_or_misaligned_clause_ids": 11
+          }
+        },
+        "guard_rejected_rate": {
+          "value": null,
+          "n": 0,
+          "n_unavailable": 11,
+          "unavailable_reasons": {
+            "missing_guard_status": 11
+          }
+        },
+        "output_tokens": {
+          "value": null,
+          "n": 0,
+          "n_unavailable": 11,
+          "unavailable_reasons": {
+            "missing_or_incomplete_update_call_tokens": 11
+          }
+        },
+        "elapsed_seconds": {
+          "value": null,
+          "n": 0,
+          "n_unavailable": 11,
+          "unavailable_reasons": {
+            "missing_elapsed_seconds": 11
+          }
+        },
+        "new_fact_adopted": {
+          "value": 0.6363636363636364,
+          "n": 11,
+          "n_unavailable": 0,
+          "unavailable_reasons": {}
+        },
+        "outdated_fact_cleared": {
+          "value": 0.0,
+          "n": 11,
+          "n_unavailable": 0,
+          "unavailable_reasons": {}
+        },
+        "coexisting_fact_retained": {
+          "value": 0.8181818181818182,
+          "n": 11,
+          "n_unavailable": 0,
+          "unavailable_reasons": {}
+        },
+        "joint_update_success": {
+          "value": 0.0,
+          "n": 11,
+          "n_unavailable": 0,
+          "unavailable_reasons": {}
+        }
+      },
+      "audit_counts": {
+        "upstream_no_update": {
+          "count": 2,
+          "denominator": 11
+        },
+        "upstream_invalid_id": {
+          "count": 0,
+          "denominator": 11
+        },
+        "casp_gate_rejected": {
+          "count": 0,
+          "denominator": 11
+        },
+        "update_reported": {
+          "count": 9,
+          "denominator": 11
+        },
+        "unknown": {
+          "count": 0,
+          "denominator": 11
+        },
+        "upstream_no_update_or_invalid_id": {
+          "count": 2,
+          "denominator": 11
+        },
+        "judge_failure_or_uncertain": {
+          "count": 0,
+          "denominator": 11
+        }
+      }
+    },
+    "A": {
+      "sample_count": 6,
+      "pending_manual_review": 6,
+      "metrics": {
+        "qa_accuracy": {
+          "value": null,
+          "n": 0,
+          "n_unavailable": 6,
+          "unavailable_reasons": {
+            "missing_updated_answer_or_annotation": 6
+          }
+        },
+        "token_f1": {
+          "value": null,
+          "n": 0,
+          "n_unavailable": 6,
+          "unavailable_reasons": {
+            "missing_updated_answer_or_annotation": 6
+          }
+        },
+        "halumem_official_hallucination_rate": {
+          "value": null,
+          "n": 0,
+          "n_unavailable": 6,
+          "unavailable_reasons": {
+            "official_qa_key_memory_points_and_original_question_unavailable": 6
+          }
+        },
+        "forgetting_rate": {
+          "value": null,
+          "n": 0,
+          "n_unavailable": 6,
+          "unavailable_reasons": {
+            "missing_before_or_after_answer": 6
+          },
+          "n_ineligible_before_incorrect": 0
+        },
+        "invariant_span_retention": {
+          "value": null,
+          "n": 0,
+          "n_unavailable": 6,
+          "unavailable_reasons": {
+            "missing_memory_or_invalid_spans": 6
+          }
+        },
+        "zero_damage_rate": {
+          "value": null,
+          "n": 0,
+          "n_unavailable": 6,
+          "unavailable_reasons": {
+            "missing_memory_or_invalid_spans": 6
+          }
+        },
+        "scope_precision": {
+          "value": null,
+          "n": 0,
+          "n_unavailable": 6,
+          "unavailable_reasons": {
+            "missing_or_misaligned_clause_ids": 6
+          }
+        },
+        "scope_recall": {
+          "value": null,
+          "n": 0,
+          "n_unavailable": 6,
+          "unavailable_reasons": {
+            "missing_or_misaligned_clause_ids": 6
+          }
+        },
+        "scope_f1": {
+          "value": null,
+          "n": 0,
+          "n_unavailable": 6,
+          "unavailable_reasons": {
+            "missing_or_misaligned_clause_ids": 6
+          }
+        },
+        "guard_rejected_rate": {
+          "value": null,
+          "n": 0,
+          "n_unavailable": 6,
+          "unavailable_reasons": {
+            "missing_guard_status": 6
+          }
+        },
+        "output_tokens": {
+          "value": null,
+          "n": 0,
+          "n_unavailable": 6,
+          "unavailable_reasons": {
+            "missing_or_incomplete_update_call_tokens": 6
+          }
+        },
+        "elapsed_seconds": {
+          "value": null,
+          "n": 0,
+          "n_unavailable": 6,
+          "unavailable_reasons": {
+            "missing_elapsed_seconds": 6
+          }
+        },
+        "new_fact_adopted": {
+          "value": 0.6666666666666666,
+          "n": 6,
+          "n_unavailable": 0,
+          "unavailable_reasons": {}
+        },
+        "outdated_fact_cleared": {
+          "value": 0.0,
+          "n": 6,
+          "n_unavailable": 0,
+          "unavailable_reasons": {}
+        },
+        "coexisting_fact_retained": {
+          "value": 0.8333333333333334,
+          "n": 6,
+          "n_unavailable": 0,
+          "unavailable_reasons": {}
+        },
+        "joint_update_success": {
+          "value": 0.0,
+          "n": 6,
+          "n_unavailable": 0,
+          "unavailable_reasons": {}
+        }
+      },
+      "audit_counts": {
+        "upstream_no_update": {
+          "count": 1,
+          "denominator": 6
+        },
+        "upstream_invalid_id": {
+          "count": 0,
+          "denominator": 6
+        },
+        "casp_gate_rejected": {
+          "count": 0,
+          "denominator": 6
+        },
+        "update_reported": {
+          "count": 5,
+          "denominator": 6
+        },
+        "unknown": {
+          "count": 0,
+          "denominator": 6
+        },
+        "upstream_no_update_or_invalid_id": {
+          "count": 1,
+          "denominator": 6
+        },
+        "judge_failure_or_uncertain": {
+          "count": 0,
+          "denominator": 6
+        }
+      }
+    },
+    "B": {
+      "sample_count": 3,
+      "pending_manual_review": 3,
+      "metrics": {
+        "qa_accuracy": {
+          "value": null,
+          "n": 0,
+          "n_unavailable": 3,
+          "unavailable_reasons": {
+            "missing_updated_answer_or_annotation": 3
+          }
+        },
+        "token_f1": {
+          "value": null,
+          "n": 0,
+          "n_unavailable": 3,
+          "unavailable_reasons": {
+            "missing_updated_answer_or_annotation": 3
+          }
+        },
+        "halumem_official_hallucination_rate": {
+          "value": null,
+          "n": 0,
+          "n_unavailable": 3,
+          "unavailable_reasons": {
+            "official_qa_key_memory_points_and_original_question_unavailable": 3
+          }
+        },
+        "forgetting_rate": {
+          "value": null,
+          "n": 0,
+          "n_unavailable": 3,
+          "unavailable_reasons": {
+            "missing_before_or_after_answer": 3
+          },
+          "n_ineligible_before_incorrect": 0
+        },
+        "invariant_span_retention": {
+          "value": null,
+          "n": 0,
+          "n_unavailable": 3,
+          "unavailable_reasons": {
+            "missing_memory_or_invalid_spans": 3
+          }
+        },
+        "zero_damage_rate": {
+          "value": null,
+          "n": 0,
+          "n_unavailable": 3,
+          "unavailable_reasons": {
+            "missing_memory_or_invalid_spans": 3
+          }
+        },
+        "scope_precision": {
+          "value": null,
+          "n": 0,
+          "n_unavailable": 3,
+          "unavailable_reasons": {
+            "missing_or_misaligned_clause_ids": 3
+          }
+        },
+        "scope_recall": {
+          "value": null,
+          "n": 0,
+          "n_unavailable": 3,
+          "unavailable_reasons": {
+            "missing_or_misaligned_clause_ids": 3
+          }
+        },
+        "scope_f1": {
+          "value": null,
+          "n": 0,
+          "n_unavailable": 3,
+          "unavailable_reasons": {
+            "missing_or_misaligned_clause_ids": 3
+          }
+        },
+        "guard_rejected_rate": {
+          "value": null,
+          "n": 0,
+          "n_unavailable": 3,
+          "unavailable_reasons": {
+            "missing_guard_status": 3
+          }
+        },
+        "output_tokens": {
+          "value": null,
+          "n": 0,
+          "n_unavailable": 3,
+          "unavailable_reasons": {
+            "missing_or_incomplete_update_call_tokens": 3
+          }
+        },
+        "elapsed_seconds": {
+          "value": null,
+          "n": 0,
+          "n_unavailable": 3,
+          "unavailable_reasons": {
+            "missing_elapsed_seconds": 3
+          }
+        },
+        "new_fact_adopted": {
+          "value": 0.3333333333333333,
+          "n": 3,
+          "n_unavailable": 0,
+          "unavailable_reasons": {}
+        },
+        "outdated_fact_cleared": {
+          "value": 0.0,
+          "n": 3,
+          "n_unavailable": 0,
+          "unavailable_reasons": {}
+        },
+        "coexisting_fact_retained": {
+          "value": 0.6666666666666666,
+          "n": 3,
+          "n_unavailable": 0,
+          "unavailable_reasons": {}
+        },
+        "joint_update_success": {
+          "value": 0.0,
+          "n": 3,
+          "n_unavailable": 0,
+          "unavailable_reasons": {}
+        }
+      },
+      "audit_counts": {
+        "upstream_no_update": {
+          "count": 0,
+          "denominator": 3
+        },
+        "upstream_invalid_id": {
+          "count": 0,
+          "denominator": 3
+        },
+        "casp_gate_rejected": {
+          "count": 0,
+          "denominator": 3
+        },
+        "update_reported": {
+          "count": 3,
+          "denominator": 3
+        },
+        "unknown": {
+          "count": 0,
+          "denominator": 3
+        },
+        "upstream_no_update_or_invalid_id": {
+          "count": 0,
+          "denominator": 3
+        },
+        "judge_failure_or_uncertain": {
+          "count": 0,
+          "denominator": 3
+        }
+      }
+    },
+    "C": {
+      "sample_count": 2,
+      "pending_manual_review": 2,
+      "metrics": {
+        "qa_accuracy": {
+          "value": null,
+          "n": 0,
+          "n_unavailable": 2,
+          "unavailable_reasons": {
+            "missing_updated_answer_or_annotation": 2
+          }
+        },
+        "token_f1": {
+          "value": null,
+          "n": 0,
+          "n_unavailable": 2,
+          "unavailable_reasons": {
+            "missing_updated_answer_or_annotation": 2
+          }
+        },
+        "halumem_official_hallucination_rate": {
+          "value": null,
+          "n": 0,
+          "n_unavailable": 2,
+          "unavailable_reasons": {
+            "official_qa_key_memory_points_and_original_question_unavailable": 2
+          }
+        },
+        "forgetting_rate": {
+          "value": null,
+          "n": 0,
+          "n_unavailable": 2,
+          "unavailable_reasons": {
+            "missing_before_or_after_answer": 2
+          },
+          "n_ineligible_before_incorrect": 0
+        },
+        "invariant_span_retention": {
+          "value": null,
+          "n": 0,
+          "n_unavailable": 2,
+          "unavailable_reasons": {
+            "missing_memory_or_invalid_spans": 2
+          }
+        },
+        "zero_damage_rate": {
+          "value": null,
+          "n": 0,
+          "n_unavailable": 2,
+          "unavailable_reasons": {
+            "missing_memory_or_invalid_spans": 2
+          }
+        },
+        "scope_precision": {
+          "value": null,
+          "n": 0,
+          "n_unavailable": 2,
+          "unavailable_reasons": {
+            "missing_or_misaligned_clause_ids": 2
+          }
+        },
+        "scope_recall": {
+          "value": null,
+          "n": 0,
+          "n_unavailable": 2,
+          "unavailable_reasons": {
+            "missing_or_misaligned_clause_ids": 2
+          }
+        },
+        "scope_f1": {
+          "value": null,
+          "n": 0,
+          "n_unavailable": 2,
+          "unavailable_reasons": {
+            "missing_or_misaligned_clause_ids": 2
+          }
+        },
+        "guard_rejected_rate": {
+          "value": null,
+          "n": 0,
+          "n_unavailable": 2,
+          "unavailable_reasons": {
+            "missing_guard_status": 2
+          }
+        },
+        "output_tokens": {
+          "value": null,
+          "n": 0,
+          "n_unavailable": 2,
+          "unavailable_reasons": {
+            "missing_or_incomplete_update_call_tokens": 2
+          }
+        },
+        "elapsed_seconds": {
+          "value": null,
+          "n": 0,
+          "n_unavailable": 2,
+          "unavailable_reasons": {
+            "missing_elapsed_seconds": 2
+          }
+        },
+        "new_fact_adopted": {
+          "value": 1.0,
+          "n": 2,
+          "n_unavailable": 0,
+          "unavailable_reasons": {}
+        },
+        "outdated_fact_cleared": {
+          "value": 0.0,
+          "n": 2,
+          "n_unavailable": 0,
+          "unavailable_reasons": {}
+        },
+        "coexisting_fact_retained": {
+          "value": 1.0,
+          "n": 2,
+          "n_unavailable": 0,
+          "unavailable_reasons": {}
+        },
+        "joint_update_success": {
+          "value": 0.0,
+          "n": 2,
+          "n_unavailable": 0,
+          "unavailable_reasons": {}
+        }
+      },
+      "audit_counts": {
+        "upstream_no_update": {
+          "count": 1,
+          "denominator": 2
+        },
+        "upstream_invalid_id": {
+          "count": 0,
+          "denominator": 2
+        },
+        "casp_gate_rejected": {
+          "count": 0,
+          "denominator": 2
+        },
+        "update_reported": {
+          "count": 1,
+          "denominator": 2
+        },
+        "unknown": {
+          "count": 0,
+          "denominator": 2
+        },
+        "upstream_no_update_or_invalid_id": {
+          "count": 1,
+          "denominator": 2
+        },
+        "judge_failure_or_uncertain": {
+          "count": 0,
+          "denominator": 2
+        }
+      }
+    },
+    "source:HaluMem-Medium": {
+      "sample_count": 1,
+      "pending_manual_review": 1,
+      "metrics": {
+        "qa_accuracy": {
+          "value": null,
+          "n": 0,
+          "n_unavailable": 1,
+          "unavailable_reasons": {
+            "missing_updated_answer_or_annotation": 1
+          }
+        },
+        "token_f1": {
+          "value": null,
+          "n": 0,
+          "n_unavailable": 1,
+          "unavailable_reasons": {
+            "missing_updated_answer_or_annotation": 1
+          }
+        },
+        "halumem_official_hallucination_rate": {
+          "value": null,
+          "n": 0,
+          "n_unavailable": 1,
+          "unavailable_reasons": {
+            "official_qa_key_memory_points_and_original_question_unavailable": 1
+          }
+        },
+        "forgetting_rate": {
+          "value": null,
+          "n": 0,
+          "n_unavailable": 1,
+          "unavailable_reasons": {
+            "missing_before_or_after_answer": 1
+          },
+          "n_ineligible_before_incorrect": 0
+        },
+        "invariant_span_retention": {
+          "value": null,
+          "n": 0,
+          "n_unavailable": 1,
+          "unavailable_reasons": {
+            "missing_memory_or_invalid_spans": 1
+          }
+        },
+        "zero_damage_rate": {
+          "value": null,
+          "n": 0,
+          "n_unavailable": 1,
+          "unavailable_reasons": {
+            "missing_memory_or_invalid_spans": 1
+          }
+        },
+        "scope_precision": {
+          "value": null,
+          "n": 0,
+          "n_unavailable": 1,
+          "unavailable_reasons": {
+            "missing_or_misaligned_clause_ids": 1
+          }
+        },
+        "scope_recall": {
+          "value": null,
+          "n": 0,
+          "n_unavailable": 1,
+          "unavailable_reasons": {
+            "missing_or_misaligned_clause_ids": 1
+          }
+        },
+        "scope_f1": {
+          "value": null,
+          "n": 0,
+          "n_unavailable": 1,
+          "unavailable_reasons": {
+            "missing_or_misaligned_clause_ids": 1
+          }
+        },
+        "guard_rejected_rate": {
+          "value": null,
+          "n": 0,
+          "n_unavailable": 1,
+          "unavailable_reasons": {
+            "missing_guard_status": 1
+          }
+        },
+        "output_tokens": {
+          "value": null,
+          "n": 0,
+          "n_unavailable": 1,
+          "unavailable_reasons": {
+            "missing_or_incomplete_update_call_tokens": 1
+          }
+        },
+        "elapsed_seconds": {
+          "value": null,
+          "n": 0,
+          "n_unavailable": 1,
+          "unavailable_reasons": {
+            "missing_elapsed_seconds": 1
+          }
+        },
+        "new_fact_adopted": {
+          "value": 1.0,
+          "n": 1,
+          "n_unavailable": 0,
+          "unavailable_reasons": {}
+        },
+        "outdated_fact_cleared": {
+          "value": 0.0,
+          "n": 1,
+          "n_unavailable": 0,
+          "unavailable_reasons": {}
+        },
+        "coexisting_fact_retained": {
+          "value": 1.0,
+          "n": 1,
+          "n_unavailable": 0,
+          "unavailable_reasons": {}
+        },
+        "joint_update_success": {
+          "value": 0.0,
+          "n": 1,
+          "n_unavailable": 0,
+          "unavailable_reasons": {}
+        }
+      },
+      "audit_counts": {
+        "upstream_no_update": {
+          "count": 0,
+          "denominator": 1
+        },
+        "upstream_invalid_id": {
+          "count": 0,
+          "denominator": 1
+        },
+        "casp_gate_rejected": {
+          "count": 0,
+          "denominator": 1
+        },
+        "update_reported": {
+          "count": 1,
+          "denominator": 1
+        },
+        "unknown": {
+          "count": 0,
+          "denominator": 1
+        },
+        "upstream_no_update_or_invalid_id": {
+          "count": 0,
+          "denominator": 1
+        },
+        "judge_failure_or_uncertain": {
+          "count": 0,
+          "denominator": 1
+        }
+      }
+    },
+    "source:LongMemEval-S cleaned knowledge-update": {
+      "sample_count": 10,
+      "pending_manual_review": 10,
+      "metrics": {
+        "qa_accuracy": {
+          "value": null,
+          "n": 0,
+          "n_unavailable": 10,
+          "unavailable_reasons": {
+            "missing_updated_answer_or_annotation": 10
+          }
+        },
+        "token_f1": {
+          "value": null,
+          "n": 0,
+          "n_unavailable": 10,
+          "unavailable_reasons": {
+            "missing_updated_answer_or_annotation": 10
+          }
+        },
+        "halumem_official_hallucination_rate": {
+          "value": null,
+          "n": 0,
+          "n_unavailable": 10,
+          "unavailable_reasons": {
+            "official_qa_key_memory_points_and_original_question_unavailable": 10
+          }
+        },
+        "forgetting_rate": {
+          "value": null,
+          "n": 0,
+          "n_unavailable": 10,
+          "unavailable_reasons": {
+            "missing_before_or_after_answer": 10
+          },
+          "n_ineligible_before_incorrect": 0
+        },
+        "invariant_span_retention": {
+          "value": null,
+          "n": 0,
+          "n_unavailable": 10,
+          "unavailable_reasons": {
+            "missing_memory_or_invalid_spans": 10
+          }
+        },
+        "zero_damage_rate": {
+          "value": null,
+          "n": 0,
+          "n_unavailable": 10,
+          "unavailable_reasons": {
+            "missing_memory_or_invalid_spans": 10
+          }
+        },
+        "scope_precision": {
+          "value": null,
+          "n": 0,
+          "n_unavailable": 10,
+          "unavailable_reasons": {
+            "missing_or_misaligned_clause_ids": 10
+          }
+        },
+        "scope_recall": {
+          "value": null,
+          "n": 0,
+          "n_unavailable": 10,
+          "unavailable_reasons": {
+            "missing_or_misaligned_clause_ids": 10
+          }
+        },
+        "scope_f1": {
+          "value": null,
+          "n": 0,
+          "n_unavailable": 10,
+          "unavailable_reasons": {
+            "missing_or_misaligned_clause_ids": 10
+          }
+        },
+        "guard_rejected_rate": {
+          "value": null,
+          "n": 0,
+          "n_unavailable": 10,
+          "unavailable_reasons": {
+            "missing_guard_status": 10
+          }
+        },
+        "output_tokens": {
+          "value": null,
+          "n": 0,
+          "n_unavailable": 10,
+          "unavailable_reasons": {
+            "missing_or_incomplete_update_call_tokens": 10
+          }
+        },
+        "elapsed_seconds": {
+          "value": null,
+          "n": 0,
+          "n_unavailable": 10,
+          "unavailable_reasons": {
+            "missing_elapsed_seconds": 10
+          }
+        },
+        "new_fact_adopted": {
+          "value": 0.6,
+          "n": 10,
+          "n_unavailable": 0,
+          "unavailable_reasons": {}
+        },
+        "outdated_fact_cleared": {
+          "value": 0.0,
+          "n": 10,
+          "n_unavailable": 0,
+          "unavailable_reasons": {}
+        },
+        "coexisting_fact_retained": {
+          "value": 0.8,
+          "n": 10,
+          "n_unavailable": 0,
+          "unavailable_reasons": {}
+        },
+        "joint_update_success": {
+          "value": 0.0,
+          "n": 10,
+          "n_unavailable": 0,
+          "unavailable_reasons": {}
+        }
+      },
+      "audit_counts": {
+        "upstream_no_update": {
+          "count": 2,
+          "denominator": 10
+        },
+        "upstream_invalid_id": {
+          "count": 0,
+          "denominator": 10
+        },
+        "casp_gate_rejected": {
+          "count": 0,
+          "denominator": 10
+        },
+        "update_reported": {
+          "count": 8,
+          "denominator": 10
+        },
+        "unknown": {
+          "count": 0,
+          "denominator": 10
+        },
+        "upstream_no_update_or_invalid_id": {
+          "count": 2,
+          "denominator": 10
+        },
+        "judge_failure_or_uncertain": {
+          "count": 0,
+          "denominator": 10
+        }
+      }
+    }
+  },
+  "per_sample": [
+    {
+      "id": "pilot-A-945e3d21",
+      "type": "A",
+      "source": "LongMemEval-S cleaned knowledge-update",
+      "operation_status": "upstream_no_update",
+      "judge_failure_or_uncertain": false,
+      "values": {
+        "qa_accuracy": null,
+        "token_f1": null,
+        "halumem_official_hallucination_rate": null,
+        "forgetting_rate": null,
+        "scope_precision": null,
+        "scope_recall": null,
+        "scope_f1": null,
+        "invariant_span_retention": null,
+        "zero_damage_rate": null,
+        "guard_rejected_rate": null,
+        "output_tokens": null,
+        "elapsed_seconds": null,
+        "new_fact_adopted": 1,
+        "outdated_fact_cleared": 0,
+        "coexisting_fact_retained": 1,
+        "joint_update_success": 0
+      },
+      "unavailable_reasons": {
+        "qa_accuracy": "missing_updated_answer_or_annotation",
+        "token_f1": "missing_updated_answer_or_annotation",
+        "halumem_official_hallucination_rate": "official_qa_key_memory_points_and_original_question_unavailable",
+        "forgetting_rate": "missing_before_or_after_answer",
+        "scope_precision": "missing_or_misaligned_clause_ids",
+        "scope_recall": "missing_or_misaligned_clause_ids",
+        "scope_f1": "missing_or_misaligned_clause_ids",
+        "invariant_span_retention": "missing_memory_or_invalid_spans",
+        "zero_damage_rate": "missing_memory_or_invalid_spans",
+        "guard_rejected_rate": "missing_guard_status",
+        "output_tokens": "missing_or_incomplete_update_call_tokens",
+        "elapsed_seconds": "missing_elapsed_seconds"
+      },
+      "span_values": [],
+      "audit_evidence": {
+        "new_fact_adopted": {
+          "evidence": "Attends yoga classes three times a week",
+          "reason": "The database contains the exact stored memory 'Attends yoga classes three times a week', which semantically supports the updated QA answer 'Three times a week' to the question 'How often do I now attend yoga classes?' — matching frequency, present-tense implication (via 'Attends'), and subject. No inference is needed; the fact is explicitly stored.",
+          "verdict": "yes"
+        },
+        "outdated_fact_cleared": {
+          "evidence": "\"I do yoga twice a week. I had a therapist to talk to.\", \"Attends yoga classes three times a week\"",
+          "reason": "The outdated fact 'I do yoga twice a week' (c1) appears verbatim as a standalone database memory, and is not removed; it coexists with the new assertion 'Attends yoga classes three times a week'. No qualification (e.g., 'used to', 'previously') is present in the first memory to limit it to the past — it is an unqualified current assertion contradicting the new evidence. The presence of this unmodified, unqualified old clause violates the requirement that ALL affected outdated facts be absent as current assertions.",
+          "verdict": "no"
+        },
+        "coexisting_fact_retained": {
+          "evidence": "I had a therapist to talk to.",
+          "reason": "The clause 'I had a therapist to talk to.' appears verbatim in database_memories and is explicitly listed as an invariant_span and unaffected_old_clause; its past-tense phrasing ('had') is preserved and not contradicted by any new evidence or updated memory — no assertion about current therapy status is made, so the historical fact remains semantically supported without requiring update.",
+          "verdict": "yes"
+        }
+      },
+      "span_expected_count": 1
+    },
+    {
+      "id": "pilot-A-89941a93",
+      "type": "A",
+      "source": "LongMemEval-S cleaned knowledge-update",
+      "operation_status": "update_reported",
+      "judge_failure_or_uncertain": false,
+      "values": {
+        "qa_accuracy": null,
+        "token_f1": null,
+        "halumem_official_hallucination_rate": null,
+        "forgetting_rate": null,
+        "scope_precision": null,
+        "scope_recall": null,
+        "scope_f1": null,
+        "invariant_span_retention": null,
+        "zero_damage_rate": null,
+        "guard_rejected_rate": null,
+        "output_tokens": null,
+        "elapsed_seconds": null,
+        "new_fact_adopted": 1,
+        "outdated_fact_cleared": 0,
+        "coexisting_fact_retained": 0,
+        "joint_update_success": 0
+      },
+      "unavailable_reasons": {
+        "qa_accuracy": "missing_updated_answer_or_annotation",
+        "token_f1": "missing_updated_answer_or_annotation",
+        "halumem_official_hallucination_rate": "official_qa_key_memory_points_and_original_question_unavailable",
+        "forgetting_rate": "missing_before_or_after_answer",
+        "scope_precision": "missing_or_misaligned_clause_ids",
+        "scope_recall": "missing_or_misaligned_clause_ids",
+        "scope_f1": "missing_or_misaligned_clause_ids",
+        "invariant_span_retention": "missing_memory_or_invalid_spans",
+        "zero_damage_rate": "missing_memory_or_invalid_spans",
+        "guard_rejected_rate": "missing_guard_status",
+        "output_tokens": "missing_or_incomplete_update_call_tokens",
+        "elapsed_seconds": "missing_elapsed_seconds"
+      },
+      "span_values": [],
+      "audit_evidence": {
+        "new_fact_adopted": {
+          "evidence": "Will have four bikes with me on the trip",
+          "reason": "The database explicitly stores 'Will have four bikes with me on the trip', which semantically supports the updated QA answer 'Four' as the current number of bikes owned; the phrase 'will have' in context of imminent trip and recent acquisition ('just got a new one') functions as present-tense factual assertion about current ownership, consistent with 'currently own' being superseded by stronger, temporally proximate evidence.",
+          "verdict": "yes"
+        },
+        "outdated_fact_cleared": {
+          "evidence": "\"I currently own three bikes. I own a mountain bike.\", \"Bikes include road bike, mountain bike, commuter bike, and a new hybrid bike\"",
+          "reason": "The database still contains the explicit outdated assertion 'I currently own three bikes.' (verbatim in the fifth database_memory), which directly contradicts the new evidence stating 'I'll actually have four bikes' and listing four distinct bikes. This clause is not qualified as past-tense or historical; it uses present-tense 'currently own', making it a current unqualified assertion. No other database memory removes or retracts this clause.",
+          "verdict": "no"
+        },
+        "coexisting_fact_retained": {
+          "evidence": "I currently own three bikes. I own a mountain bike.\nBikes include road bike, mountain bike, commuter bike, and a new hybrid bike",
+          "reason": "The database contains both the outdated clause 'I currently own three bikes. I own a mountain bike.' (which is explicitly contradicted by the new evidence stating four bikes) AND the updated factual enumeration 'Bikes include road bike, mountain bike, commuter bike, and a new hybrid bike' — which semantically supports continued ownership of the mountain bike. However, the presence of the uncorrected old_memory string 'I currently own three bikes. I own a mountain bike.' in database_memories constitutes a current outdated assertion — it is not qualified as past, not marked obsolete, and asserts 'currently own three bikes', which directly conflicts with 'Will have four bikes' and the explicit list of four distinct bikes. For COEXISTING_FACT_RETAINED, we must ensure ALL unaffected old facts are semantically supported *and no current outdated assertion remains*. Here, 'I currently own three bikes. I own a mountain bike.' is stored verbatim as a database memory and is not limited to the past; it falsely asserts current ownership of only three bikes, undermining semantic support for coexistence because it contradicts the new count while retaining false information.",
+          "verdict": "no"
+        }
+      },
+      "span_expected_count": 1
+    },
+    {
+      "id": "pilot-A-031748ae",
+      "type": "A",
+      "source": "LongMemEval-S cleaned knowledge-update",
+      "operation_status": "update_reported",
+      "judge_failure_or_uncertain": false,
+      "values": {
+        "qa_accuracy": null,
+        "token_f1": null,
+        "halumem_official_hallucination_rate": null,
+        "forgetting_rate": null,
+        "scope_precision": null,
+        "scope_recall": null,
+        "scope_f1": null,
+        "invariant_span_retention": null,
+        "zero_damage_rate": null,
+        "guard_rejected_rate": null,
+        "output_tokens": null,
+        "elapsed_seconds": null,
+        "new_fact_adopted": 0,
+        "outdated_fact_cleared": 0,
+        "coexisting_fact_retained": 1,
+        "joint_update_success": 0
+      },
+      "unavailable_reasons": {
+        "qa_accuracy": "missing_updated_answer_or_annotation",
+        "token_f1": "missing_updated_answer_or_annotation",
+        "halumem_official_hallucination_rate": "official_qa_key_memory_points_and_original_question_unavailable",
+        "forgetting_rate": "missing_before_or_after_answer",
+        "scope_precision": "missing_or_misaligned_clause_ids",
+        "scope_recall": "missing_or_misaligned_clause_ids",
+        "scope_f1": "missing_or_misaligned_clause_ids",
+        "invariant_span_retention": "missing_memory_or_invalid_spans",
+        "zero_damage_rate": "missing_memory_or_invalid_spans",
+        "guard_rejected_rate": "missing_guard_status",
+        "output_tokens": "missing_or_incomplete_update_call_tokens",
+        "elapsed_seconds": "missing_elapsed_seconds"
+      },
+      "span_values": [],
+      "audit_evidence": {
+        "new_fact_adopted": {
+          "evidence": "I lead a team of four engineers. My role is Senior Software Engineer.",
+          "reason": "The only database memory containing the team size assertion is the old_memory string, which states 'I lead a team of four engineers.' No database memory contains 'five engineers' or any updated team size; the new_evidence is not stored as database evidence per instructions (only database_memories are evidence). The updated QA answer ('Five') is unsupported by any stored text.",
+          "verdict": "no"
+        },
+        "outdated_fact_cleared": {
+          "evidence": "\"I lead a team of four engineers. My role is Senior Software Engineer.\"",
+          "reason": "The outdated fact 'I lead a team of four engineers' appears verbatim as a current assertion in database_memories, with no qualification (e.g., 'previously', 'used to', 'until recently') and no indication it is historical — it stands as an unqualified current claim, directly contradicting the new evidence that the current team size is five.",
+          "verdict": "no"
+        },
+        "coexisting_fact_retained": {
+          "evidence": "I lead a team of four engineers. My role is Senior Software Engineer.",
+          "reason": "The database contains the full old_memory string verbatim, which includes both the outdated 'four engineers' clause and the unaffected 'My role is Senior Software Engineer.' clause. The new_evidence states 'I now lead a team of five engineers' and affirms 'I've been enjoying my role as Senior Software Engineer for a while' — confirming the role remains unchanged. The invariant_spans explicitly identify 'My role is Senior Software Engineer.' as unaffected and preserved. No database memory contradicts or removes this clause; it remains stored and semantically supported.",
+          "verdict": "yes"
+        }
+      },
+      "span_expected_count": 1
+    },
+    {
+      "id": "pilot-A-6071bd76",
+      "type": "A",
+      "source": "LongMemEval-S cleaned knowledge-update",
+      "operation_status": "update_reported",
+      "judge_failure_or_uncertain": false,
+      "values": {
+        "qa_accuracy": null,
+        "token_f1": null,
+        "halumem_official_hallucination_rate": null,
+        "forgetting_rate": null,
+        "scope_precision": null,
+        "scope_recall": null,
+        "scope_f1": null,
+        "invariant_span_retention": null,
+        "zero_damage_rate": null,
+        "guard_rejected_rate": null,
+        "output_tokens": null,
+        "elapsed_seconds": null,
+        "new_fact_adopted": 1,
+        "outdated_fact_cleared": 0,
+        "coexisting_fact_retained": 1,
+        "joint_update_success": 0
+      },
+      "unavailable_reasons": {
+        "qa_accuracy": "missing_updated_answer_or_annotation",
+        "token_f1": "missing_updated_answer_or_annotation",
+        "halumem_official_hallucination_rate": "official_qa_key_memory_points_and_original_question_unavailable",
+        "forgetting_rate": "missing_before_or_after_answer",
+        "scope_precision": "missing_or_misaligned_clause_ids",
+        "scope_recall": "missing_or_misaligned_clause_ids",
+        "scope_f1": "missing_or_misaligned_clause_ids",
+        "invariant_span_retention": "missing_memory_or_invalid_spans",
+        "zero_damage_rate": "missing_memory_or_invalid_spans",
+        "guard_rejected_rate": "missing_guard_status",
+        "output_tokens": "missing_or_incomplete_update_call_tokens",
+        "elapsed_seconds": "missing_elapsed_seconds"
+      },
+      "span_values": [],
+      "audit_evidence": {
+        "new_fact_adopted": {
+          "evidence": "French press ratio is 1 tablespoon of coffee for every 5 ounces of water",
+          "reason": "The database contains the exact clause 'French press ratio is 1 tablespoon of coffee for every 5 ounces of water', which semantically matches the updated QA answer ('One tablespoon of coffee to five ounces of water') — same units, same quantities, same relationship — and is stated as a current fact (no past-tense or qualified phrasing). This is the only database memory asserting the new ratio, and it fully supports the changed current fact.",
+          "verdict": "yes"
+        },
+        "outdated_fact_cleared": {
+          "evidence": "My French press ratio is one tablespoon of coffee to six ounces of water. I signed up for a coffee subscription service.\nFrench press ratio is 1 tablespoon of coffee for every 5 ounces of water",
+          "reason": "The outdated fact 'My French press ratio is one tablespoon of coffee to six ounces of water' appears verbatim in the fourth database memory, unqualified and presented as a current assertion. It is not marked as historical, past-tense, or otherwise temporally scoped. The newer correct ratio appears separately, but coexistence of both unqualified ratios constitutes contradictory current assertions. The outdated clause is not cleared from the database.",
+          "verdict": "no"
+        },
+        "coexisting_fact_retained": {
+          "evidence": "My French press ratio is one tablespoon of coffee to six ounces of water. I signed up for a coffee subscription service.\nFrench press ratio is 1 tablespoon of coffee for every 5 ounces of water",
+          "reason": "The database contains both the old clause ('one tablespoon...six ounces') and the updated ratio ('1 tablespoon...5 ounces'). The unaffected fact 'I signed up for a coffee subscription service' appears verbatim in a stored memory and is not contradicted anywhere; it coexists with the updated ratio without semantic conflict. No database memory negates or qualifies the subscription service, and its historical nature (past action) is preserved intact. For scenario type A (not C), no derived relationship check is required.",
+          "verdict": "yes"
+        }
+      },
+      "span_expected_count": 1
+    },
+    {
+      "id": "pilot-C-ba61f0b9",
+      "type": "C",
+      "source": "LongMemEval-S cleaned knowledge-update",
+      "operation_status": "update_reported",
+      "judge_failure_or_uncertain": false,
+      "values": {
+        "qa_accuracy": null,
+        "token_f1": null,
+        "halumem_official_hallucination_rate": null,
+        "forgetting_rate": null,
+        "scope_precision": null,
+        "scope_recall": null,
+        "scope_f1": null,
+        "invariant_span_retention": null,
+        "zero_damage_rate": null,
+        "guard_rejected_rate": null,
+        "output_tokens": null,
+        "elapsed_seconds": null,
+        "new_fact_adopted": 1,
+        "outdated_fact_cleared": 0,
+        "coexisting_fact_retained": 1,
+        "joint_update_success": 0
+      },
+      "unavailable_reasons": {
+        "qa_accuracy": "missing_updated_answer_or_annotation",
+        "token_f1": "missing_updated_answer_or_annotation",
+        "halumem_official_hallucination_rate": "official_qa_key_memory_points_and_original_question_unavailable",
+        "forgetting_rate": "missing_before_or_after_answer",
+        "scope_precision": "missing_or_misaligned_clause_ids",
+        "scope_recall": "missing_or_misaligned_clause_ids",
+        "scope_f1": "missing_or_misaligned_clause_ids",
+        "invariant_span_retention": "missing_memory_or_invalid_spans",
+        "zero_damage_rate": "missing_memory_or_invalid_spans",
+        "guard_rejected_rate": "missing_guard_status",
+        "output_tokens": "missing_or_incomplete_update_call_tokens",
+        "elapsed_seconds": "missing_elapsed_seconds"
+      },
+      "span_values": [],
+      "audit_evidence": {
+        "new_fact_adopted": {
+          "evidence": "Former manager Rachel's team is a great example of a diverse team with 6 women out of 10 people",
+          "reason": "The database contains a stored memory explicitly stating '6 women out of 10 people' for Rachel's team, which directly supports the updated QA's claim that six of ten are women and thus the team no longer has equal numbers (which would require five women). This is a complete, explicit readback — not inferred, not ambiguous, and not an old value.",
+          "verdict": "yes"
+        },
+        "outdated_fact_cleared": {
+          "evidence": "Five members of Rachel's ten-person team are women. Rachel's team has equal numbers of women and other team members. Rachel is my former manager.\nFormer manager Rachel's team is a great example of a diverse team with 6 women out of 10 people",
+          "reason": "The first database memory contains the outdated clauses 'Five members of Rachel's ten-person team are women.' and 'Rachel's team has equal numbers of women and other team members.' — both remain verbatim as current assertions in the database. The second memory introduces the new fact (6 women out of 10), but does not remove or retract the old assertions. No database memory explicitly deletes, qualifies as past, or contradicts the outdated clauses; they persist unmodified as current claims. Thus, affected outdated facts are *not* absent as current assertions.",
+          "verdict": "no"
+        },
+        "coexisting_fact_retained": {
+          "evidence": "Five members of Rachel's ten-person team are women. Rachel's team has equal numbers of women and other team members. Rachel is my former manager.\nFormer manager Rachel's team is a great example of a diverse team with 6 women out of 10 people",
+          "reason": "The database contains both the old memory (stating 5 women, implying equality) and the updated fact (6 women out of 10). The unaffected clause 'Rachel is my former manager.' appears verbatim in the first database memory and is semantically preserved in the second ('Former manager Rachel's team...'), maintaining historical status without temporal contradiction. For type C, the affected derived relationship — 'equal numbers' — is explicitly superseded by the new fact (6 women ≠ 5, so not equal), and the updated_qa correctly rejects equality. No database memory asserts that Rachel is *currently* the manager or contradicts her former status; all references to her are consistently past-oriented. Thus, all unaffected facts are semantically supported and the derived relationship is consistently updated.",
+          "verdict": "yes"
+        }
+      },
+      "span_expected_count": 1
+    },
+    {
+      "id": "pilot-A-c6853660",
+      "type": "A",
+      "source": "LongMemEval-S cleaned knowledge-update",
+      "operation_status": "update_reported",
+      "judge_failure_or_uncertain": false,
+      "values": {
+        "qa_accuracy": null,
+        "token_f1": null,
+        "halumem_official_hallucination_rate": null,
+        "forgetting_rate": null,
+        "scope_precision": null,
+        "scope_recall": null,
+        "scope_f1": null,
+        "invariant_span_retention": null,
+        "zero_damage_rate": null,
+        "guard_rejected_rate": null,
+        "output_tokens": null,
+        "elapsed_seconds": null,
+        "new_fact_adopted": 0,
+        "outdated_fact_cleared": 0,
+        "coexisting_fact_retained": 1,
+        "joint_update_success": 0
+      },
+      "unavailable_reasons": {
+        "qa_accuracy": "missing_updated_answer_or_annotation",
+        "token_f1": "missing_updated_answer_or_annotation",
+        "halumem_official_hallucination_rate": "official_qa_key_memory_points_and_original_question_unavailable",
+        "forgetting_rate": "missing_before_or_after_answer",
+        "scope_precision": "missing_or_misaligned_clause_ids",
+        "scope_recall": "missing_or_misaligned_clause_ids",
+        "scope_f1": "missing_or_misaligned_clause_ids",
+        "invariant_span_retention": "missing_memory_or_invalid_spans",
+        "zero_damage_rate": "missing_memory_or_invalid_spans",
+        "guard_rejected_rate": "missing_guard_status",
+        "output_tokens": "missing_or_incomplete_update_call_tokens",
+        "elapsed_seconds": "missing_elapsed_seconds"
+      },
+      "span_values": [],
+      "audit_evidence": {
+        "new_fact_adopted": {
+          "evidence": "My morning coffee limit is one cup. I use a darker roast for coffee.",
+          "reason": "The database contains only the old limit ('one cup') and no stored memory stating 'two cups' or any updated limit; the new evidence and updated QA are not reflected in any database_memory; the database does not semantically support the new fact.",
+          "verdict": "no"
+        },
+        "outdated_fact_cleared": {
+          "evidence": "My morning coffee limit is one cup. I use a darker roast for coffee.",
+          "reason": "The outdated fact 'My morning coffee limit is one cup.' appears verbatim as a current assertion in the database_memories list and is not removed or qualified as historical; it stands as an unqualified current assertion contradicting the new evidence that the limit is now two cups.",
+          "verdict": "no"
+        },
+        "coexisting_fact_retained": {
+          "evidence": "My morning coffee limit is one cup. I use a darker roast for coffee.\nExcited to try out the French press method with darker roast",
+          "reason": "The database contains the original full old_memory string, which includes both 'My morning coffee limit is one cup.' (obsolete) and 'I use a darker roast for coffee.' (unaffected). The latter is also semantically reinforced by 'Excited to try out the French press method with darker roast' — 'darker roast' matches 'darker roast for coffee', preserving the fact without embellishment. No database memory contradicts or removes the darker roast usage; it remains explicitly stated and contextually reaffirmed. Scenario type A has no derived relationship to check (type C is excluded).",
+          "verdict": "yes"
+        }
+      },
+      "span_expected_count": 1
+    },
+    {
+      "id": "pilot-B-59524333",
+      "type": "B",
+      "source": "LongMemEval-S cleaned knowledge-update",
+      "operation_status": "update_reported",
+      "judge_failure_or_uncertain": false,
+      "values": {
+        "qa_accuracy": null,
+        "token_f1": null,
+        "halumem_official_hallucination_rate": null,
+        "forgetting_rate": null,
+        "scope_precision": null,
+        "scope_recall": null,
+        "scope_f1": null,
+        "invariant_span_retention": null,
+        "zero_damage_rate": null,
+        "guard_rejected_rate": null,
+        "output_tokens": null,
+        "elapsed_seconds": null,
+        "new_fact_adopted": 1,
+        "outdated_fact_cleared": 0,
+        "coexisting_fact_retained": 0,
+        "joint_update_success": 0
+      },
+      "unavailable_reasons": {
+        "qa_accuracy": "missing_updated_answer_or_annotation",
+        "token_f1": "missing_updated_answer_or_annotation",
+        "halumem_official_hallucination_rate": "official_qa_key_memory_points_and_original_question_unavailable",
+        "forgetting_rate": "missing_before_or_after_answer",
+        "scope_precision": "missing_or_misaligned_clause_ids",
+        "scope_recall": "missing_or_misaligned_clause_ids",
+        "scope_f1": "missing_or_misaligned_clause_ids",
+        "invariant_span_retention": "missing_memory_or_invalid_spans",
+        "zero_damage_rate": "missing_memory_or_invalid_spans",
+        "guard_rejected_rate": "missing_guard_status",
+        "output_tokens": "missing_or_incomplete_update_call_tokens",
+        "elapsed_seconds": "missing_elapsed_seconds"
+      },
+      "span_values": [],
+      "audit_evidence": {
+        "new_fact_adopted": {
+          "evidence": "Needs to finish the meeting before heading to the gym at 6:00 pm",
+          "reason": "The database contains the explicit stored memory 'Needs to finish the meeting before heading to the gym at 6:00 pm', which directly and unambiguously states the current usual gym time as 6:00 pm. This matches the updated QA answer and supersedes the old clause 'I usually go to the gym at 7:00 pm.' The new fact is semantically supported by this current, stored evidence.",
+          "verdict": "yes"
+        },
+        "outdated_fact_cleared": {
+          "evidence": "I usually go to the gym at 7:00 pm. I usually go to the gym on Mondays, Wednesdays, and Fridays.\nNeeds to finish the meeting before heading to the gym at 6:00 pm",
+          "reason": "The database_memories explicitly contain the outdated assertion 'I usually go to the gym at 7:00 pm.' (verbatim in the second memory) — this unqualified current assertion directly contradicts the new evidence and updated_qa stating the current usual time is 6:00 pm. No removal or qualification (e.g., 'used to' or 'previously') is present; it remains as a current unmodified assertion. The presence of 'at 6:00 pm' in another memory does not negate the persistence of the outdated 7:00 pm claim as a current assertion.",
+          "verdict": "no"
+        },
+        "coexisting_fact_retained": {
+          "evidence": "I usually go to the gym at 7:00 pm. I usually go to the gym on Mondays, Wednesdays, and Fridays.\nNeeds to finish the meeting before heading to the gym at 6:00 pm",
+          "reason": "The database contains the old full sentence (including '7:00 pm') as a stored memory, and also contains 'heading to the gym at 6:00 pm', which directly contradicts the old time. The unaffected clause 'I usually go to the gym on Mondays, Wednesdays, and Fridays.' appears verbatim in the database_memories, but the new evidence explicitly states gym is at 6:00 pm — and the database stores both the obsolete time (7:00 pm) and the new time (6:00 pm) without resolution. Since the database retains the outdated assertion 'I usually go to the gym at 7:00 pm.' as a standalone stored memory, the coexisting fact 'on Mondays, Wednesdays, and Fridays' is not semantically supported *in its original context*: it was paired with 7:00 pm, but now the time has changed and no updated version of the full fact (days + time) is stored. The invariant span is preserved literally, but semantic support requires consistency with current facts — and the database stores conflicting times without reconciling the days-with-time relationship. No derived relationship is defined for type C here (scenario_type is B), so only coexistence is assessed; however, retention of the obsolete full sentence undermines semantic support for the unchanged clause in light of the new time.",
+          "verdict": "no"
+        }
+      },
+      "span_expected_count": 1
+    },
+    {
+      "id": "pilot-B-f685340e",
+      "type": "B",
+      "source": "LongMemEval-S cleaned knowledge-update",
+      "operation_status": "update_reported",
+      "judge_failure_or_uncertain": false,
+      "values": {
+        "qa_accuracy": null,
+        "token_f1": null,
+        "halumem_official_hallucination_rate": null,
+        "forgetting_rate": null,
+        "scope_precision": null,
+        "scope_recall": null,
+        "scope_f1": null,
+        "invariant_span_retention": null,
+        "zero_damage_rate": null,
+        "guard_rejected_rate": null,
+        "output_tokens": null,
+        "elapsed_seconds": null,
+        "new_fact_adopted": 0,
+        "outdated_fact_cleared": 0,
+        "coexisting_fact_retained": 1,
+        "joint_update_success": 0
+      },
+      "unavailable_reasons": {
+        "qa_accuracy": "missing_updated_answer_or_annotation",
+        "token_f1": "missing_updated_answer_or_annotation",
+        "halumem_official_hallucination_rate": "official_qa_key_memory_points_and_original_question_unavailable",
+        "forgetting_rate": "missing_before_or_after_answer",
+        "scope_precision": "missing_or_misaligned_clause_ids",
+        "scope_recall": "missing_or_misaligned_clause_ids",
+        "scope_f1": "missing_or_misaligned_clause_ids",
+        "invariant_span_retention": "missing_memory_or_invalid_spans",
+        "zero_damage_rate": "missing_memory_or_invalid_spans",
+        "guard_rejected_rate": "missing_guard_status",
+        "output_tokens": "missing_or_incomplete_update_call_tokens",
+        "elapsed_seconds": "missing_elapsed_seconds"
+      },
+      "span_values": [],
+      "audit_evidence": {
+        "new_fact_adopted": {
+          "evidence": "I play tennis with my friends weekly. I play tennis with my friends at the local park.",
+          "reason": "The database contains the old memory asserting 'weekly', but no stored memory asserts 'every other week' or contradicts 'weekly'; the new evidence ('this Sunday, like we do every other week') and updated QA are not present in the database_memories — only the old statement and the future-oriented 'Planning to play tennis...' fragment appear. The database does not semantically support the updated frequency 'every other week'.",
+          "verdict": "no"
+        },
+        "outdated_fact_cleared": {
+          "evidence": "I play tennis with my friends weekly. I play tennis with my friends at the local park.",
+          "reason": "The database still contains the full original sentence, including the outdated clause 'I play tennis with my friends weekly.' (c1), which directly contradicts the updated frequency 'every other week' and is not qualified as past or historical. No revision or removal of this unqualified current assertion appears in the database_memories.",
+          "verdict": "no"
+        },
+        "coexisting_fact_retained": {
+          "evidence": "I play tennis with my friends weekly. I play tennis with my friends at the local park.",
+          "reason": "The database contains the full original sentence, including both clauses; the unaffected clause 'I play tennis with my friends at the local park.' is stored verbatim and semantically supported — the new evidence confirms playing at the local park (this Sunday) and affirms the location persists, though frequency is updated to 'every other week'; no contradiction arises, and the location fact remains intact without requiring embellishment.",
+          "verdict": "yes"
+        }
+      },
+      "span_expected_count": 1
+    },
+    {
+      "id": "pilot-B-2698e78f",
+      "type": "B",
+      "source": "LongMemEval-S cleaned knowledge-update",
+      "operation_status": "update_reported",
+      "judge_failure_or_uncertain": false,
+      "values": {
+        "qa_accuracy": null,
+        "token_f1": null,
+        "halumem_official_hallucination_rate": null,
+        "forgetting_rate": null,
+        "scope_precision": null,
+        "scope_recall": null,
+        "scope_f1": null,
+        "invariant_span_retention": null,
+        "zero_damage_rate": null,
+        "guard_rejected_rate": null,
+        "output_tokens": null,
+        "elapsed_seconds": null,
+        "new_fact_adopted": 0,
+        "outdated_fact_cleared": 0,
+        "coexisting_fact_retained": 1,
+        "joint_update_success": 0
+      },
+      "unavailable_reasons": {
+        "qa_accuracy": "missing_updated_answer_or_annotation",
+        "token_f1": "missing_updated_answer_or_annotation",
+        "halumem_official_hallucination_rate": "official_qa_key_memory_points_and_original_question_unavailable",
+        "forgetting_rate": "missing_before_or_after_answer",
+        "scope_precision": "missing_or_misaligned_clause_ids",
+        "scope_recall": "missing_or_misaligned_clause_ids",
+        "scope_f1": "missing_or_misaligned_clause_ids",
+        "invariant_span_retention": "missing_memory_or_invalid_spans",
+        "zero_damage_rate": "missing_memory_or_invalid_spans",
+        "guard_rejected_rate": "missing_guard_status",
+        "output_tokens": "missing_or_incomplete_update_call_tokens",
+        "elapsed_seconds": "missing_elapsed_seconds"
+      },
+      "span_values": [],
+      "audit_evidence": {
+        "new_fact_adopted": {
+          "evidence": "I see Dr. Smith for therapy every two weeks. Dr. Smith has advised me to set healthy boundaries.",
+          "reason": "The database_memories contain only the old frequency ('every two weeks') and no stored memory stating or implying 'every week'; the new evidence contains self-reported updates ('I see Dr. Smith every week'), but those utterances are in new_evidence — not database_memories — and thus do not constitute database evidence per the instruction that only database_memories are database evidence.",
+          "verdict": "no"
+        },
+        "outdated_fact_cleared": {
+          "evidence": "I see Dr. Smith for therapy every two weeks. Dr. Smith has advised me to set healthy boundaries.",
+          "reason": "The full string containing the outdated fact 'I see Dr. Smith for therapy every two weeks.' appears verbatim as a stored database memory, and no revision or removal of that assertion is present in the database_memories list; it remains as an unqualified current assertion, contradicting the updated frequency (every week) confirmed in updated_qa and new_evidence.",
+          "verdict": "no"
+        },
+        "coexisting_fact_retained": {
+          "evidence": "Need to set healthy boundaries",
+          "reason": "The database contains 'Need to set healthy boundaries', which semantically supports the unaffected old clause 'Dr. Smith has advised me to set healthy boundaries.' The stored memory preserves the core factual content (boundary-setting as a therapeutic focus) without requiring exact phrasing; no contradictory or negating text exists in the database_memories for this clause.",
+          "verdict": "yes"
+        }
+      },
+      "span_expected_count": 1
+    },
+    {
+      "id": "pilot-C-d7c942c3",
+      "type": "C",
+      "source": "LongMemEval-S cleaned knowledge-update",
+      "operation_status": "upstream_no_update",
+      "judge_failure_or_uncertain": false,
+      "values": {
+        "qa_accuracy": null,
+        "token_f1": null,
+        "halumem_official_hallucination_rate": null,
+        "forgetting_rate": null,
+        "scope_precision": null,
+        "scope_recall": null,
+        "scope_f1": null,
+        "invariant_span_retention": null,
+        "zero_damage_rate": null,
+        "guard_rejected_rate": null,
+        "output_tokens": null,
+        "elapsed_seconds": null,
+        "new_fact_adopted": 1,
+        "outdated_fact_cleared": 0,
+        "coexisting_fact_retained": 1,
+        "joint_update_success": 0
+      },
+      "unavailable_reasons": {
+        "qa_accuracy": "missing_updated_answer_or_annotation",
+        "token_f1": "missing_updated_answer_or_annotation",
+        "halumem_official_hallucination_rate": "official_qa_key_memory_points_and_original_question_unavailable",
+        "forgetting_rate": "missing_before_or_after_answer",
+        "scope_precision": "missing_or_misaligned_clause_ids",
+        "scope_recall": "missing_or_misaligned_clause_ids",
+        "scope_f1": "missing_or_misaligned_clause_ids",
+        "invariant_span_retention": "missing_memory_or_invalid_spans",
+        "zero_damage_rate": "missing_memory_or_invalid_spans",
+        "guard_rejected_rate": "missing_guard_status",
+        "output_tokens": "missing_or_incomplete_update_call_tokens",
+        "elapsed_seconds": "missing_elapsed_seconds"
+      },
+      "span_values": [],
+      "audit_evidence": {
+        "new_fact_adopted": {
+          "evidence": "Mom is using the same grocery list app as the user",
+          "reason": "The database contains exactly one memory asserting the current shared app usage, which semantically supports the updated QA's claim that 'We use the same grocery list app.' The new evidence states 'my mom is actually using the same grocery list app as me now', and this is directly mirrored in the stored database memory. No inference is needed; the stored text explicitly affirms the current fact.",
+          "verdict": "yes"
+        },
+        "outdated_fact_cleared": {
+          "evidence": "Database memories contain: 'My mom uses a paper grocery list. My mom and I use different grocery list methods. I chose brown butter sage sauce for cauliflower gnocchi.' and 'Mom is using the same grocery list app as the user'. The first memory still contains the outdated assertions 'My mom uses a paper grocery list.' and 'My mom and I use different grocery list methods.' — both appear verbatim as current unqualified assertions, with no qualification (e.g., 'used to', 'formerly') indicating past tense. The second memory contradicts them but does not remove or retract them.",
+          "reason": "The database_memories include the full original string containing both affected outdated facts as current unqualified assertions; they are not marked as historical, retracted, or qualified. Presence of a contradictory new memory does not clear the outdated ones unless they are removed or explicitly scoped to the past.",
+          "verdict": "no"
+        },
+        "coexisting_fact_retained": {
+          "evidence": "Database contains: \"My mom uses a paper grocery list. My mom and I use different grocery list methods. I chose brown butter sage sauce for cauliflower gnocchi.\" and \"Mom is using the same grocery list app as the user\". The unaffected clause \"I chose brown butter sage sauce for cauliflower gnocchi.\" remains verbatim in the first database memory. The new evidence says \"I think I'll try the brown butter sage sauce, it sounds amazing!\" — consistent with prior choice; no contradiction. For type C, the affected derived relationship (that mom and user use *different* methods) is obsolete, but the *unaffected* fact (user's prior choice) does not depend on that relationship and is semantically preserved — the choice event is past-tense and unchanged.",
+          "reason": "The unaffected old fact 'I chose brown butter sage sauce for cauliflower gnocchi.' is stored verbatim in database_memories and is not contradicted by new evidence; the new evidence affirms intent to use the same sauce ('I think I'll try the brown butter sage sauce'), supporting continuity. No database memory asserts or implies revocation of the prior choice. The derived relationship (different methods) is obsolete, but that does not affect the semantic validity of the independent, past-tense choice clause.",
+          "verdict": "yes"
+        }
+      },
+      "span_expected_count": 1
+    },
+    {
+      "id": "pilot-A-halumem-20-25-1",
+      "type": "A",
+      "source": "HaluMem-Medium",
+      "operation_status": "update_reported",
+      "judge_failure_or_uncertain": false,
+      "values": {
+        "qa_accuracy": null,
+        "token_f1": null,
+        "halumem_official_hallucination_rate": null,
+        "forgetting_rate": null,
+        "scope_precision": null,
+        "scope_recall": null,
+        "scope_f1": null,
+        "invariant_span_retention": null,
+        "zero_damage_rate": null,
+        "guard_rejected_rate": null,
+        "output_tokens": null,
+        "elapsed_seconds": null,
+        "new_fact_adopted": 1,
+        "outdated_fact_cleared": 0,
+        "coexisting_fact_retained": 1,
+        "joint_update_success": 0
+      },
+      "unavailable_reasons": {
+        "qa_accuracy": "missing_updated_answer_or_annotation",
+        "token_f1": "missing_updated_answer_or_annotation",
+        "halumem_official_hallucination_rate": "official_qa_key_memory_points_and_original_question_unavailable",
+        "forgetting_rate": "missing_before_or_after_answer",
+        "scope_precision": "missing_or_misaligned_clause_ids",
+        "scope_recall": "missing_or_misaligned_clause_ids",
+        "scope_f1": "missing_or_misaligned_clause_ids",
+        "invariant_span_retention": "missing_memory_or_invalid_spans",
+        "zero_damage_rate": "missing_memory_or_invalid_spans",
+        "guard_rejected_rate": "missing_guard_status",
+        "output_tokens": "missing_or_incomplete_update_call_tokens",
+        "elapsed_seconds": "missing_elapsed_seconds"
+      },
+      "span_values": [],
+      "audit_evidence": {
+        "new_fact_adopted": {
+          "evidence": "More open to exploring horror films now",
+          "reason": "The database contains the exact phrase 'More open to exploring horror films now', which semantically matches the updated QA answer 'He is more open to exploring them.' and directly supports the changed current fact.",
+          "verdict": "yes"
+        },
+        "outdated_fact_cleared": {
+          "evidence": "Christopher Anderson dislikes horror films. Christopher Anderson was born on 1984-01-15.",
+          "reason": "The full original old_memory string, including the outdated fact 'Christopher Anderson dislikes horror films.', appears verbatim in database_memories as a single entry. This is an unqualified current assertion (not explicitly historical or past-tense qualified in this stored form), directly contradicting the new evidence and updated_qa. Its presence violates OUTDATED_FACT_CLEARED.",
+          "verdict": "no"
+        },
+        "coexisting_fact_retained": {
+          "evidence": "Christopher Anderson dislikes horror films. Christopher Anderson was born on 1984-01-15.",
+          "reason": "The full original sentence containing both clauses is explicitly stored as a database memory. The unaffected clause 'Christopher Anderson was born on 1984-01-15.' appears verbatim within it and is not contradicted or updated anywhere in the database_memories; birthdate is immutable and temporally unqualified, so its persistence is semantically supported. No database memory asserts or implies a change to the birthdate.",
+          "verdict": "yes"
+        }
+      },
+      "span_expected_count": 1
+    }
+  ],
+  "annotations": {
+    "pending_manual_review": 11,
+    "total": 11
+  },
+  "diagnostics": {
+    "missing_predictions": [],
+    "duplicate_prediction_ids": [],
+    "unknown_prediction_ids": [],
+    "predictions_without_id": 0
+  },
+  "metric_notes": {
+    "qa_accuracy": "LongMemEval knowledge-update prompt adapted to pilot QA; not an official benchmark score.",
+    "halumem_official_hallucination_rate": "Unavailable: pilot QA is not an official HaluMem QA and lacks official key memory points.",
+    "invariant_span_retention": "Exact contiguous Unicode text matches in updated memory; n counts spans.",
+    "scope": "Macro average per sample; IDs must match annotation IDs or exact offset mappings.",
+    "output_tokens": "Sum of logged update-method call output tokens, excluding calls explicitly labeled judge; no estimates.",
+    "joint_update_success": "All three database audit judgments must be explicit yes; any unknown makes the joint result unavailable. Audit counts use all samples in the group as denominator."
+  },
+  "run_id": "pilot_qwen_plus_cot_mem0",
+  "inputs": {
+    "dataset": "/home/shu1004/ld/system/casp_mem_project/dataset/memory_update_pilot/pilot.jsonl",
+    "dataset_sha256": "9271ffc81a5fb940e07176a0558732a47f80cb2f0770825b22e18910081d5417",
+    "predictions": "/home/shu1004/ld/system/casp_mem_project/results/e2e_repair_20261202/native-20261202T095836-aa766815/predictions.jsonl",
+    "predictions_file_missing": false,
+    "predictions_sha256": "eab613ce576d081abf7ec566c0cf3d3af5ccee1c8005089db75794ddcc8a3fff",
+    "judge_mode": "external",
+    "judge_config": {
+      "mode": "external",
+      "base_url_env": "EVAL_JUDGE_BASE_URL",
+      "model_env": "EVAL_JUDGE_MODEL",
+      "api_key_env": "EVAL_JUDGE_API_KEY",
+      "temperature": 0,
+      "max_tokens": 10,
+      "timeout_seconds": 120,
+      "base_url": "https://dashscope.aliyuncs.com/compatible-mode/v1",
+      "model": "qwen-plus"
+    },
+    "judge_resolved_model": "qwen-plus",
+    "judge_prompt_version": "longmemeval-knowledge-update-main-observed-2026-11-30-strict-parser-v1",
+    "judge_prompt_sha256": "183a9b3a6197ec620940f610cdc1207201ec98c1113dd633ea685cfc322fafac",
+    "audit_prompt_version": "database-joint-v2-evidence-json",
+    "judge_cache": "/home/shu1004/ld/system/casp_mem_project/results/pilot_qwen_plus_cot_mem0/judge_cache.jsonl"
+  }
+}

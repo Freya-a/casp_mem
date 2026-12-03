@@ -1,0 +1,91 @@
+{
+  "judge_prompt_version": "longmemeval-knowledge-update-main-observed-2026-11-30-strict-parser-v1",
+  "judge_model": "qwen-plus",
+  "correct": 10,
+  "n": 10,
+  "total": 10,
+  "accuracy": 1.0,
+  "token_f1": 0.838468899521531,
+  "per_sample": [
+    {
+      "sample_id": "pilot-A-945e3d21",
+      "question": "What kind of professional had I talked to about my concerns?",
+      "reference": "A therapist.",
+      "answer": "A therapist.",
+      "correct": true,
+      "token_f1": 1.0
+    },
+    {
+      "sample_id": "pilot-A-89941a93",
+      "question": "Which bike do I own for trail rides?",
+      "reference": "A mountain bike.",
+      "answer": "Mountain bike",
+      "correct": true,
+      "token_f1": 0.8
+    },
+    {
+      "sample_id": "pilot-A-031748ae",
+      "question": "What is my role?",
+      "reference": "Senior Software Engineer.",
+      "answer": "Senior Software Engineer",
+      "correct": true,
+      "token_f1": 1.0
+    },
+    {
+      "sample_id": "pilot-A-6071bd76",
+      "question": "What kind of subscription service had I signed up for?",
+      "reference": "A coffee subscription service.",
+      "answer": "A coffee subscription service.",
+      "correct": true,
+      "token_f1": 1.0
+    },
+    {
+      "sample_id": "pilot-C-ba61f0b9",
+      "question": "What is my prior working relationship with Rachel?",
+      "reference": "She is my former manager.",
+      "answer": "You were Rachel's direct report, as she is described as your \"former manager.\"",
+      "correct": true,
+      "token_f1": 0.42105263157894735
+    },
+    {
+      "sample_id": "pilot-A-c6853660",
+      "question": "What kind of coffee roast do I use?",
+      "reference": "A darker roast.",
+      "answer": "Darker roast.",
+      "correct": true,
+      "token_f1": 0.8
+    },
+    {
+      "sample_id": "pilot-B-59524333",
+      "question": "On which days do I usually go to the gym?",
+      "reference": "Mondays, Wednesdays, and Fridays.",
+      "answer": "Mondays, Wednesdays, and Fridays.",
+      "correct": true,
+      "token_f1": 1.0
+    },
+    {
+      "sample_id": "pilot-B-f685340e",
+      "question": "Where do I play tennis with my friends?",
+      "reference": "At the local park.",
+      "answer": "At the local park.",
+      "correct": true,
+      "token_f1": 1.0
+    },
+    {
+      "sample_id": "pilot-B-2698e78f",
+      "question": "What has Dr. Smith advised me to set?",
+      "reference": "Healthy boundaries.",
+      "answer": "Dr. Smith has advised you to set healthy boundaries.",
+      "correct": true,
+      "token_f1": 0.36363636363636365
+    },
+    {
+      "sample_id": "pilot-C-d7c942c3",
+      "question": "Which sauce did I choose for the cauliflower gnocchi?",
+      "reference": "Brown butter sage sauce.",
+      "answer": "Brown butter sage sauce.",
+      "correct": true,
+      "token_f1": 1.0
+    }
+  ]
+}
