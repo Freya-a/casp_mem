@@ -1,0 +1,25 @@
+{
+  "candidates": 12,
+  "suspected_C_candidates": 4,
+  "successful_preannotations": 3,
+  "types": {
+    "A": 3
+  },
+  "statuses": {
+    "semantic_reject": 1,
+    "pending_manual_review": 3,
+    "mechanical_reject": 8
+  },
+  "calls": 30,
+  "successful_calls": 30,
+  "usage": {
+    "prompt_tokens": 53205,
+    "completion_tokens": 7995,
+    "total_tokens": 61200
+  },
+  "human_review": "pending",
+  "actual_billed_cost": null,
+  "estimated_cost_cny_undiscounted": 0.058554,
+  "cost_assumptions": "qwen-plus Beijing non-thinking input <=128k; list prices 0.8/2 CNY per million tokens, no cache, discounts or free quota; actual bill may differ",
+  "cost_source": "https://help.aliyun.com/zh/model-studio/qwen-plus"
+}

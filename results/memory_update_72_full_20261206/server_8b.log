@@ -1,0 +1,59 @@
+Loading model
+Loading weights:   0%|          | 0/399 [00:00<?, ?it/s]Loading weights:  26%|██▌       | 104/399 [00:00<00:00, 1022.01it/s]Loading weights: 100%|██████████| 399/399 [00:00<00:00, 3032.23it/s]
+READY 127.0.0.1:18888
+127.0.0.1 - - [06/Dec/2026 17:16:57] "GET /v1/models HTTP/1.1" 200 -
+127.0.0.1 - - [06/Dec/2026 17:17:12] "POST /v1/chat/completions HTTP/1.1" 200 -
+127.0.0.1 - - [06/Dec/2026 17:17:15] "POST /v1/chat/completions HTTP/1.1" 200 -
+127.0.0.1 - - [06/Dec/2026 17:17:28] "POST /v1/chat/completions HTTP/1.1" 200 -
+127.0.0.1 - - [06/Dec/2026 17:17:36] "POST /v1/chat/completions HTTP/1.1" 200 -
+127.0.0.1 - - [06/Dec/2026 17:17:42] "POST /v1/chat/completions HTTP/1.1" 200 -
+127.0.0.1 - - [06/Dec/2026 17:18:21] "POST /v1/chat/completions HTTP/1.1" 200 -
+127.0.0.1 - - [06/Dec/2026 17:19:03] "POST /v1/chat/completions HTTP/1.1" 200 -
+127.0.0.1 - - [06/Dec/2026 17:19:04] "POST /v1/chat/completions HTTP/1.1" 200 -
+127.0.0.1 - - [06/Dec/2026 17:19:07] "POST /v1/chat/completions HTTP/1.1" 200 -
+127.0.0.1 - - [06/Dec/2026 17:19:28] "POST /v1/chat/completions HTTP/1.1" 200 -
+127.0.0.1 - - [06/Dec/2026 17:19:30] "POST /v1/chat/completions HTTP/1.1" 200 -
+127.0.0.1 - - [06/Dec/2026 17:19:31] "POST /v1/chat/completions HTTP/1.1" 200 -
+127.0.0.1 - - [06/Dec/2026 17:19:32] "POST /v1/chat/completions HTTP/1.1" 200 -
+127.0.0.1 - - [06/Dec/2026 17:19:34] "POST /v1/chat/completions HTTP/1.1" 200 -
+127.0.0.1 - - [06/Dec/2026 17:19:36] "POST /v1/chat/completions HTTP/1.1" 200 -
+127.0.0.1 - - [06/Dec/2026 17:19:49] "POST /v1/chat/completions HTTP/1.1" 200 -
+127.0.0.1 - - [06/Dec/2026 17:19:59] "POST /v1/chat/completions HTTP/1.1" 200 -
+127.0.0.1 - - [06/Dec/2026 17:20:00] "POST /v1/chat/completions HTTP/1.1" 200 -
+127.0.0.1 - - [06/Dec/2026 17:20:01] "POST /v1/chat/completions HTTP/1.1" 200 -
+127.0.0.1 - - [06/Dec/2026 17:20:03] "POST /v1/chat/completions HTTP/1.1" 200 -
+127.0.0.1 - - [06/Dec/2026 17:20:05] "POST /v1/chat/completions HTTP/1.1" 200 -
+127.0.0.1 - - [06/Dec/2026 17:20:06] "POST /v1/chat/completions HTTP/1.1" 200 -
+127.0.0.1 - - [06/Dec/2026 17:20:15] "POST /v1/chat/completions HTTP/1.1" 200 -
+127.0.0.1 - - [06/Dec/2026 17:20:19] "POST /v1/chat/completions HTTP/1.1" 200 -
+127.0.0.1 - - [06/Dec/2026 17:20:30] "POST /v1/chat/completions HTTP/1.1" 200 -
+127.0.0.1 - - [06/Dec/2026 17:20:46] "POST /v1/chat/completions HTTP/1.1" 200 -
+127.0.0.1 - - [06/Dec/2026 17:20:58] "POST /v1/chat/completions HTTP/1.1" 200 -
+127.0.0.1 - - [06/Dec/2026 17:20:59] "POST /v1/chat/completions HTTP/1.1" 200 -
+127.0.0.1 - - [06/Dec/2026 17:21:02] "POST /v1/chat/completions HTTP/1.1" 200 -
+127.0.0.1 - - [06/Dec/2026 17:21:05] "POST /v1/chat/completions HTTP/1.1" 200 -
+127.0.0.1 - - [06/Dec/2026 17:21:06] "POST /v1/chat/completions HTTP/1.1" 200 -
+127.0.0.1 - - [06/Dec/2026 17:21:06] "POST /v1/chat/completions HTTP/1.1" 200 -
+127.0.0.1 - - [06/Dec/2026 17:21:08] "POST /v1/chat/completions HTTP/1.1" 200 -
+127.0.0.1 - - [06/Dec/2026 17:21:10] "POST /v1/chat/completions HTTP/1.1" 200 -
+127.0.0.1 - - [06/Dec/2026 17:21:23] "POST /v1/chat/completions HTTP/1.1" 200 -
+127.0.0.1 - - [06/Dec/2026 17:21:27] "POST /v1/chat/completions HTTP/1.1" 200 -
+127.0.0.1 - - [06/Dec/2026 17:21:53] "POST /v1/chat/completions HTTP/1.1" 200 -
+127.0.0.1 - - [06/Dec/2026 17:21:56] "POST /v1/chat/completions HTTP/1.1" 200 -
+127.0.0.1 - - [06/Dec/2026 17:22:37] "POST /v1/chat/completions HTTP/1.1" 200 -
+127.0.0.1 - - [06/Dec/2026 17:22:43] "POST /v1/chat/completions HTTP/1.1" 200 -
+127.0.0.1 - - [06/Dec/2026 17:22:45] "POST /v1/chat/completions HTTP/1.1" 200 -
+127.0.0.1 - - [06/Dec/2026 17:22:46] "POST /v1/chat/completions HTTP/1.1" 200 -
+127.0.0.1 - - [06/Dec/2026 17:22:47] "POST /v1/chat/completions HTTP/1.1" 200 -
+127.0.0.1 - - [06/Dec/2026 17:22:48] "POST /v1/chat/completions HTTP/1.1" 200 -
+127.0.0.1 - - [06/Dec/2026 17:22:49] "POST /v1/chat/completions HTTP/1.1" 200 -
+127.0.0.1 - - [06/Dec/2026 17:22:57] "POST /v1/chat/completions HTTP/1.1" 200 -
+127.0.0.1 - - [06/Dec/2026 17:23:02] "POST /v1/chat/completions HTTP/1.1" 200 -
+127.0.0.1 - - [06/Dec/2026 17:24:20] "POST /v1/chat/completions HTTP/1.1" 200 -
+127.0.0.1 - - [06/Dec/2026 17:24:22] "POST /v1/chat/completions HTTP/1.1" 200 -
+127.0.0.1 - - [06/Dec/2026 17:24:23] "POST /v1/chat/completions HTTP/1.1" 200 -
+127.0.0.1 - - [06/Dec/2026 17:24:24] "POST /v1/chat/completions HTTP/1.1" 200 -
+127.0.0.1 - - [06/Dec/2026 17:24:25] "POST /v1/chat/completions HTTP/1.1" 200 -
+127.0.0.1 - - [06/Dec/2026 17:24:27] "POST /v1/chat/completions HTTP/1.1" 200 -
+127.0.0.1 - - [06/Dec/2026 17:24:41] "POST /v1/chat/completions HTTP/1.1" 200 -
+127.0.0.1 - - [06/Dec/2026 17:24:48] "POST /v1/chat/completions HTTP/1.1" 200 -

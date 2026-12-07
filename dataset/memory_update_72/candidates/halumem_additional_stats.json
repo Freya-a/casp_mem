@@ -1,0 +1,29 @@
+{
+  "source_file": "dataset/HaluMem-Medium/HaluMem-Medium.jsonl",
+  "source_sha256": "486fbc130a5c8781a2af27ffa508a1d7855245137aa449c193ac4d29c45634e7",
+  "previous_candidates": 587,
+  "additional_candidates": 855,
+  "per_user": {
+    "1": 42,
+    "2": 37,
+    "3": 36,
+    "4": 40,
+    "5": 35,
+    "6": 43,
+    "7": 38,
+    "8": 50,
+    "9": 33,
+    "10": 53,
+    "11": 29,
+    "12": 56,
+    "13": 55,
+    "14": 57,
+    "15": 34,
+    "16": 48,
+    "17": 44,
+    "18": 43,
+    "19": 46,
+    "20": 36
+  },
+  "note": "Recall only. Is-update, original memories, user dialogue, and exact official evidence match do NOT prove a local replacement."
+}

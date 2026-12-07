@@ -1,0 +1,28 @@
+{
+  "source_sha256": "486fbc130a5c8781a2af27ffa508a1d7855245137aa449c193ac4d29c45634e7",
+  "additional_candidates": 131,
+  "per_user": {
+    "1": 5,
+    "2": 11,
+    "3": 4,
+    "4": 10,
+    "5": 8,
+    "6": 4,
+    "7": 11,
+    "8": 9,
+    "9": 6,
+    "10": 9,
+    "11": 5,
+    "12": 8,
+    "13": 5,
+    "14": 4,
+    "15": 4,
+    "16": 5,
+    "17": 13,
+    "18": 4,
+    "19": 2,
+    "20": 4
+  },
+  "threshold": "at least four shared meaningful tokens and token F1 >= 0.70",
+  "note": "Lexical association is not truth; official question, complete evidence and its relation to the update must pass independent semantic audit."
+}

@@ -1,0 +1,21 @@
+{
+  "quarantined_after_machine_pass": {
+    "lme-c7dc5443": "latest leakage-free C QA failed independent audit; prior derived QA reveals updated score",
+    "halu-01-058-000": "liking herbal tea can coexist with attraction to other beverages",
+    "halu-18-033-000": "liking independent cats can coexist with preference for interactive breeds"
+  },
+  "initially_blocked": {
+    "lme-89941a93": [
+      "independent_source_audit_failed_or_uncertain"
+    ],
+    "lme-59524333": [
+      "independent_source_audit_failed_or_uncertain"
+    ]
+  },
+  "clarified_answer_audit": {
+    "verdict": "yes",
+    "reason": "All old clauses are atomic declarative facts explicitly supported by the old source: c1 ('Five members...are women') is directly stated in turn 2; c2 ('equal numbers...') is logically entailed by c1 (5 women out of 10 implies equality); c3 ('Rachel is my former manager') is directly stated in turn 2. The new user utterance changes c1 (from 5 to 6 women) and thus invalidates c2 (no longer equal — now 6 vs. 4), satisfying C: one directly sourced affected fact (c1) and one derived relation that becomes false (c2). c3 remains invariant and is still supported. The updated QA ('How do the numbers...?') is answerable from the new evidence (6 women, 4 others → two more women) without unsupported inference. No time/duration/frequency/weekday/attitude/preference claims are present, so no B-type changes needed. A contains neither B nor C — correct classification. All conditions satisfied.",
+    "issues": []
+  },
+  "note": "These are provisional reviewer flags; retained rows are still pending user review."
+}

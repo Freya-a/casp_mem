@@ -1,0 +1,212 @@
+{"phase": "waiting_for_existing_workers", "pid": 192237, "updated_at_utc": "2026-12-04T03:10:40Z", "workers": [161317, 183887]}
+{"phase": "batch_semantic_stage.py", "pid": 192237, "updated_at_utc": "2026-12-04T03:12:50Z"}
+{"phase": "batch_refill.py", "pid": 192237, "updated_at_utc": "2026-12-04T03:12:51Z"}
+REFILL halu-08-059-006 api_error preannotation: HTTPError HTTP 400
+REFILL halu-09-010-000 api_error preannotation: HTTPError HTTP 400
+REFILL halu-06-052-002 api_error preannotation: HTTPError HTTP 400
+REFILL halu-03-003-001 api_error preannotation: HTTPError HTTP 400
+REFILL halu-01-016-000 api_error preannotation: HTTPError HTTP 400
+REFILL halu-13-004-000 api_error preannotation: HTTPError HTTP 400
+REFILL halu-10-032-007 api_error preannotation: HTTPError HTTP 400
+REFILL halu-02-021-004 api_error preannotation: HTTPError HTTP 400
+REFILL halu-05-015-008 api_error preannotation: HTTPError HTTP 400
+REFILL halu-16-014-001 api_error preannotation: HTTPError HTTP 400
+REFILL halu-15-045-003 api_error preannotation: HTTPError HTTP 400
+REFILL halu-17-022-000 api_error preannotation: HTTPError HTTP 400
+REFILL halu-18-049-003 api_error preannotation: HTTPError HTTP 400
+REFILL halu-19-060-000 api_error preannotation: HTTPError HTTP 400
+REFILL halu-12-019-003 api_error preannotation: HTTPError HTTP 400
+API error, stopping refill
+MERGED single_stage {'calls.jsonl': 92, 'extra_decisions.jsonl': 77, 'strict_decisions.jsonl': 6, 'qa_alignment.jsonl': 1, 'old_fact_decisions.jsonl': 0}
+MERGED semantic_stage {'calls.jsonl': 191, 'decisions.jsonl': 131, 'strict_decisions.jsonl': 21, 'qa_alignment.jsonl': 5, 'old_fact_decisions.jsonl': 4, 'halu_official_decisions.jsonl': 4}
+MERGED atomic_stage {'calls.jsonl': 22, 'atomic_repairs.jsonl': 4, 'decisions.jsonl': 2, 'strict_decisions.jsonl': 3, 'qa_alignment.jsonl': 2, 'old_fact_decisions.jsonl': 2, 'halu_official_decisions.jsonl': 2}
+{"phase": "batch_post_reclassify.py", "pid": 192237, "updated_at_utc": "2026-12-04T03:12:56Z"}
+POST_RECLASSIFY halu-17-069-000 quarantined
+POST_RECLASSIFY halu-03-036-000 quarantined
+POST_RECLASSIFY halu-11-027-001 quarantined
+POST_RECLASSIFY halu-19-042-000 quarantined
+POST_RECLASSIFY lme-08e075c7 api_error
+POST_RECLASSIFY_ATTEMPTED 5
+{"phase": "batch_refill.py", "pid": 192237, "updated_at_utc": "2026-12-04T03:13:02Z"}
+REFILL halu-20-048-000 api_error preannotation: HTTPError HTTP 400
+REFILL halu-04-050-000 api_error preannotation: HTTPError HTTP 400
+API error, stopping refill
+{"phase": "batch_finalize.py", "pid": 192237, "updated_at_utc": "2026-12-04T03:13:05Z"}
+{
+  "target": {
+    "LongMemEval": 60,
+    "HaluMem-Medium": 60
+  },
+  "target_met": false,
+  "build_status": "incomplete_machine_screened_pending_manual_review",
+  "groups": {
+    "LongMemEval": {
+      "total": 36,
+      "types": {
+        "A": 16,
+        "B": 18,
+        "C": 2
+      }
+    },
+    "HaluMem-Medium": {
+      "total": 36,
+      "types": {
+        "A": 28,
+        "B": 8,
+        "C": 0
+      }
+    },
+    "overall": {
+      "total": 72,
+      "types": {
+        "A": 44,
+        "B": 26,
+        "C": 2
+      }
+    }
+  },
+  "source_shortfall": {
+    "LongMemEval": 24,
+    "HaluMem-Medium": 24
+  },
+  "C_count": 2,
+  "C_reference_40_shortfall_not_quota": 38,
+  "halumem_users": 15,
+  "halumem_per_user": {
+    "1b846c59-456e-9550-dffd-4d23f1eca81f": 3,
+    "2e36c193-a605-8cc7-70ff-80b2336d4980": 3,
+    "2f1f897e-d67f-dbc5-6a7b-b7634a9e294f": 1,
+    "2f4b4206-20bc-19a5-a5ed-4d110f91f4db": 3,
+    "42f702e3-750c-1acc-9101-051f1f75991e": 2,
+    "5c005ed8-0d18-99f8-a20e-6a776a7ea30a": 4,
+    "6106afc1-6ad6-c821-3f0f-b491e3e0b833": 2,
+    "6b005479-e3b6-02fc-e52d-3a41eb0cf288": 2,
+    "91b283d7-7236-3b83-abeb-f0a159564f45": 3,
+    "9ca7c5ff-487c-ba5d-04f6-05f27d35ba2a": 4,
+    "bde53a03-5db5-ec95-ed7a-37b16b358336": 1,
+    "d850d98b-ba45-3fd5-e3fa-2104b6724e10": 2,
+    "d96baf54-00e3-afee-239c-1f3ef9054095": 2,
+    "ed9b924b-6bc0-67f9-67a1-a36401dd1782": 1,
+    "ffccb278-6ad3-7c1b-e682-44543d5a12cb": 3
+  },
+  "pilot_included": 8,
+  "trial_included": 10,
+  "quarantined": 1830,
+  "reserved_passing": 0,
+  "api_errors": 4,
+  "decisions": 1906,
+  "strict_audits": 286,
+  "api_calls": 3512,
+  "successful_calls": 3493,
+  "usage": {
+    "prompt_tokens": 5487943,
+    "completion_tokens": 770625,
+    "total_tokens": 6258568
+  },
+  "estimated_cost_cny_undiscounted": 5.931604,
+  "cost_source": "https://help.aliyun.com/zh/model-studio/qwen-plus",
+  "cost_note": "Beijing qwen-plus non-thinking <=128k list price; excludes cache/discount/free quota; actual billed cost unknown",
+  "review_status": "pending_manual_review",
+  "source_sha256": {
+    "dataset/LongMemEval/longmemeval_s_knowledge_update.json": "1dcb1253b357b1fd9609ef5a17b228bcd14f8cee9e8317a7cd4c23d5c0a5c60d",
+    "dataset/HaluMem-Medium/HaluMem-Medium.jsonl": "486fbc130a5c8781a2af27ffa508a1d7855245137aa449c193ac4d29c45634e7",
+    "dataset/memory_update_pilot/pilot.jsonl": "9271ffc81a5fb940e07176a0558732a47f80cb2f0770825b22e18910081d5417",
+    "dataset/LongMemEval/longmemeval_s_cleaned.json": "d6f21ea9d60a0d56f34a05b609c79c88a451d2ae03597821ea3d5a9678c3a442"
+  },
+  "additional_candidate_discovery": {
+    "source_file": "dataset/LongMemEval/longmemeval_s_cleaned.json",
+    "source_sha256": "d6f21ea9d60a0d56f34a05b609c79c88a451d2ae03597821ea3d5a9678c3a442",
+    "original_records": 500,
+    "additional_machine_recall": 223,
+    "exact_duplicate_session_pairs_removed": 5,
+    "by_question_type": {
+      "multi-session": 121,
+      "temporal-reasoning": 102
+    },
+    "note": "Not semantically verified. Answer sessions are discovery only; each suggested update must pass evidence and consistency checks."
+  },
+  "quarantine_by_reason": {
+    "final_validation_failure": 24,
+    "manual_scope_or_preference_hold": 8,
+    "qa_alignment_quarantined": 59,
+    "old_fact_entailment_quarantined": 11,
+    "strict_audit_quarantined": 98,
+    "halumem_official_qa_alignment_quarantined": 9,
+    "duplicate_halu_user_session": 1,
+    "model_rejected_or_uncertain": 1250,
+    "invalid_model_output_or_source_pointer": 17,
+    "mechanical_or_preference_screen": 241,
+    "consistency_or_leak_or_coexistence": 85,
+    "invariant_qa_unsupported_or_uncertain": 27
+  },
+  "longmemeval_single_session_stats": {
+    "source_file": "dataset/LongMemEval/longmemeval_s_cleaned.json",
+    "source_sha256": "d6f21ea9d60a0d56f34a05b609c79c88a451d2ae03597821ea3d5a9678c3a442",
+    "machine_recall": 77,
+    "by_question_type": {
+      "single-session-assistant": 16,
+      "single-session-user": 41,
+      "single-session-preference": 12,
+      "temporal-reasoning": 8
+    },
+    "note": "Old and new are sequential user turns in the same source session; every claimed conflict still requires semantic proof."
+  },
+  "halumem_additional_stats": {
+    "source_file": "dataset/HaluMem-Medium/HaluMem-Medium.jsonl",
+    "source_sha256": "486fbc130a5c8781a2af27ffa508a1d7855245137aa449c193ac4d29c45634e7",
+    "previous_candidates": 587,
+    "additional_candidates": 855,
+    "per_user": {
+      "1": 42,
+      "2": 37,
+      "3": 36,
+      "4": 40,
+      "5": 35,
+      "6": 43,
+      "7": 38,
+      "8": 50,
+      "9": 33,
+      "10": 53,
+      "11": 29,
+      "12": 56,
+      "13": 55,
+      "14": 57,
+      "15": 34,
+      "16": 48,
+      "17": 44,
+      "18": 43,
+      "19": 46,
+      "20": 36
+    },
+    "note": "Recall only. Is-update, original memories, user dialogue, and exact official evidence match do NOT prove a local replacement."
+  },
+  "halumem_similar_evidence_stats": {
+    "source_sha256": "486fbc130a5c8781a2af27ffa508a1d7855245137aa449c193ac4d29c45634e7",
+    "additional_candidates": 131,
+    "per_user": {
+      "1": 5,
+      "2": 11,
+      "3": 4,
+      "4": 10,
+      "5": 8,
+      "6": 4,
+      "7": 11,
+      "8": 9,
+      "9": 6,
+      "10": 9,
+      "11": 5,
+      "12": 8,
+      "13": 5,
+      "14": 4,
+      "15": 4,
+      "16": 5,
+      "17": 13,
+      "18": 4,
+      "19": 2,
+      "20": 4
+    },
+    "threshold": "at least four shared meaningful tokens and token F1 >= 0.70",
+    "note": "Lexical association is not truth; official question, complete evidence and its relation to the update must pass independent semantic audit."
+  }
+}
+{"phase": "complete", "pid": 192237, "updated_at_utc": "2026-12-04T03:13:12Z", "target_met": false, "groups": {"LongMemEval": {"total": 36, "types": {"A": 16, "B": 18, "C": 2}}, "HaluMem-Medium": {"total": 36, "types": {"A": 28, "B": 8, "C": 0}}, "overall": {"total": 72, "types": {"A": 44, "B": 26, "C": 2}}}, "quarantined": 1830, "estimated_cost_cny_undiscounted": 5.931604}

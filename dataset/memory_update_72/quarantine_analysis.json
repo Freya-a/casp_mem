@@ -1,0 +1,214 @@
+{
+  "quarantine_total": 1830,
+  "reasons_by_source": {
+    "HaluMem-Medium": {
+      "model_rejected_or_uncertain": 1012,
+      "mechanical_or_preference_screen": 228,
+      "strict_audit_quarantined": 73,
+      "consistency_or_leak_or_coexistence": 64,
+      "qa_alignment_quarantined": 39,
+      "final_validation_failure": 24,
+      "invariant_qa_unsupported_or_uncertain": 20,
+      "invalid_model_output_or_source_pointer": 17,
+      "halumem_official_qa_alignment_quarantined": 9,
+      "old_fact_entailment_quarantined": 6,
+      "manual_scope_or_preference_hold": 4,
+      "duplicate_halu_user_session": 1
+    },
+    "LongMemEval": {
+      "model_rejected_or_uncertain": 238,
+      "strict_audit_quarantined": 25,
+      "consistency_or_leak_or_coexistence": 21,
+      "qa_alignment_quarantined": 20,
+      "mechanical_or_preference_screen": 13,
+      "invariant_qa_unsupported_or_uncertain": 7,
+      "old_fact_entailment_quarantined": 5,
+      "manual_scope_or_preference_hold": 4
+    }
+  },
+  "subreasons_nonexclusive": {
+    "final_validation_failure": {
+      "potential_coexisting_preferences": 18,
+      "overloaded_compound_clause": 8,
+      "time_sensitive_age_invariant": 6,
+      "question_mentions_internal_source_metadata": 4,
+      "money_amount_mislabeled_B": 3
+    },
+    "manual_scope_or_preference_hold": {},
+    "qa_alignment_quarantined": {
+      "question_neutral_not_yes": 33,
+      "targets_changed_fact_not_yes": 18,
+      "official_qa_not_same_update": 16,
+      "answer_matches_new_not_yes": 13
+    },
+    "old_fact_entailment_quarantined": {
+      "unsupported_c1": 5,
+      "invalid_source_quote_c2": 4,
+      "unsupported_c2": 3
+    },
+    "strict_audit_quarantined": {
+      "unverifiable_invariant_quote": 79,
+      "verdict_not_yes": 21,
+      "not_confirmed_mutually_exclusive": 17,
+      "unverifiable_old_fact_quote": 8,
+      "type_mismatch": 7,
+      "strict_verdict_not_yes": 5,
+      "old_fact_may_still_hold": 5,
+      "preference_coexistence_possible": 5,
+      "question_not_confirmed_neutral": 3,
+      "strict_classification_mismatch": 1,
+      "new_value_exposed_in_question": 1,
+      "unverifiable_new_fact_quote": 1
+    },
+    "halumem_official_qa_alignment_quarantined": {},
+    "duplicate_halu_user_session": {},
+    "model_rejected_or_uncertain": {},
+    "invalid_model_output_or_source_pointer": {},
+    "mechanical_or_preference_screen": {
+      "potentially_coexisting_preferences": 215,
+      "time_frequency_attitude_requires_B": 47,
+      "overloaded_compound_clause": 35,
+      "frequency_time_attitude_requires_B": 33,
+      "updated_question_leaks_answer": 12,
+      "time_sensitive_age_invariant": 10,
+      "invalid_qa_updated": 6,
+      "question_mentions_internal_source_metadata": 1,
+      "invalid_qa_invariant": 1
+    },
+    "consistency_or_leak_or_coexistence": {},
+    "invariant_qa_unsupported_or_uncertain": {}
+  },
+  "missing_halu_users": [
+    {
+      "user_line": 2,
+      "uuid": "8ece194a-885c-8e0c-359e-93a97220252c",
+      "quarantined": 87,
+      "reasons": {
+        "qa_alignment_quarantined": 1,
+        "final_validation_failure": 1,
+        "old_fact_entailment_quarantined": 1,
+        "model_rejected_or_uncertain": 66,
+        "consistency_or_leak_or_coexistence": 5,
+        "halumem_official_qa_alignment_quarantined": 1,
+        "mechanical_or_preference_screen": 6,
+        "strict_audit_quarantined": 3,
+        "invariant_qa_unsupported_or_uncertain": 3
+      },
+      "priority_review_ids": [
+        "halu-02-005-000",
+        "halu-02-018-000",
+        "halu-02-072-000"
+      ]
+    },
+    {
+      "user_line": 8,
+      "uuid": "dd27d8ab-7d2d-acbe-de11-9bc249ea3829",
+      "quarantined": 85,
+      "reasons": {
+        "qa_alignment_quarantined": 2,
+        "halumem_official_qa_alignment_quarantined": 1,
+        "final_validation_failure": 2,
+        "strict_audit_quarantined": 5,
+        "consistency_or_leak_or_coexistence": 2,
+        "model_rejected_or_uncertain": 63,
+        "invalid_model_output_or_source_pointer": 1,
+        "mechanical_or_preference_screen": 9
+      },
+      "priority_review_ids": [
+        "halu-08-004-001",
+        "halu-08-025-004",
+        "halu-08-025-001",
+        "halu-08-025-002",
+        "halu-08-037-003",
+        "halu-08-059-003"
+      ]
+    },
+    {
+      "user_line": 13,
+      "uuid": "4fd09df4-d0df-ff7e-bb39-5f4faedfac2c",
+      "quarantined": 79,
+      "reasons": {
+        "qa_alignment_quarantined": 3,
+        "final_validation_failure": 1,
+        "old_fact_entailment_quarantined": 2,
+        "model_rejected_or_uncertain": 48,
+        "mechanical_or_preference_screen": 13,
+        "invariant_qa_unsupported_or_uncertain": 3,
+        "strict_audit_quarantined": 6,
+        "consistency_or_leak_or_coexistence": 3
+      },
+      "priority_review_ids": [
+        "halu-13-023-000",
+        "halu-13-023-003",
+        "halu-13-034-000",
+        "halu-13-034-003",
+        "halu-13-034-006"
+      ]
+    },
+    {
+      "user_line": 16,
+      "uuid": "52e6d9cd-f63e-4065-cbaf-a20347590e07",
+      "quarantined": 71,
+      "reasons": {
+        "final_validation_failure": 1,
+        "qa_alignment_quarantined": 4,
+        "model_rejected_or_uncertain": 51,
+        "mechanical_or_preference_screen": 14,
+        "consistency_or_leak_or_coexistence": 1
+      },
+      "priority_review_ids": [
+        "halu-16-015-000",
+        "halu-16-023-000"
+      ]
+    },
+    {
+      "user_line": 17,
+      "uuid": "348492a7-cfe4-ee1d-73c3-c276d6ba8277",
+      "quarantined": 92,
+      "reasons": {
+        "final_validation_failure": 1,
+        "qa_alignment_quarantined": 3,
+        "model_rejected_or_uncertain": 61,
+        "consistency_or_leak_or_coexistence": 6,
+        "mechanical_or_preference_screen": 17,
+        "strict_audit_quarantined": 1,
+        "invariant_qa_unsupported_or_uncertain": 3
+      },
+      "priority_review_ids": [
+        "halu-17-055-000",
+        "halu-17-031-000"
+      ]
+    }
+  ],
+  "priority_review": {
+    "count": 80,
+    "by_reason": {
+      "qa_neutrality_only": 11,
+      "strict_invariant_quote_only": 64,
+      "classification_or_metadata_only": 5
+    },
+    "by_source": {
+      "HaluMem-Medium": 73,
+      "LongMemEval": 7
+    },
+    "note": "Review leads only: no estimate of eventual acceptance. Later gates may be missing; overlapping user sessions, invalid local truth, source issues and conflicts must be checked manually."
+  },
+  "api_errors": [
+    {
+      "id": "halu-04-050-000",
+      "reason": "preannotation: HTTPError HTTP 400"
+    },
+    {
+      "id": "halu-08-059-006",
+      "reason": "preannotation: HTTPError HTTP 400"
+    },
+    {
+      "id": "halu-20-048-000",
+      "reason": "preannotation: HTTPError HTTP 400"
+    },
+    {
+      "id": "lme-08e075c7",
+      "reason": "consistency: HTTPError HTTP 400"
+    }
+  ]
+}

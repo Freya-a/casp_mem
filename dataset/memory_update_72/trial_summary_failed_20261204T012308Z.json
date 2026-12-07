@@ -1,0 +1,22 @@
+{
+  "attempted": 1,
+  "mechanical_pass": 0,
+  "statuses": {
+    "mechanical_pass": 0,
+    "mechanical_reject": 0,
+    "model_rejected": 0,
+    "error": 1
+  },
+  "collection_errors": [],
+  "usage": {
+    "prompt_tokens": null,
+    "completion_tokens": null,
+    "total_tokens": null
+  },
+  "responses_with_usage": 0,
+  "requested_model": "qwen-plus",
+  "returned_models": [],
+  "estimated_cost_usd": null,
+  "cost_note": "API does not provide billed cost; token usage recorded. Rate depends on account, region, model version, cache, and discounts; check billing.",
+  "review_status": "pending_manual_review"
+}

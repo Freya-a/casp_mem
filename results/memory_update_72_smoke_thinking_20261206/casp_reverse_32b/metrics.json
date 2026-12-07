@@ -1,0 +1,1194 @@
+{
+  "schema_version": 1,
+  "groups": {
+    "Overall": {
+      "sample_count": 2,
+      "pending_manual_review": 2,
+      "metrics": {
+        "qa_accuracy": {
+          "value": 0.0,
+          "n": 2,
+          "n_unavailable": 0,
+          "unavailable_reasons": {}
+        },
+        "token_f1": {
+          "value": 0.0,
+          "n": 2,
+          "n_unavailable": 0,
+          "unavailable_reasons": {}
+        },
+        "longmemeval_official_qa_accuracy": {
+          "value": 0.0,
+          "n": 1,
+          "n_unavailable": 0,
+          "unavailable_reasons": {
+            "not_applicable_source": 1
+          }
+        },
+        "halumem_official_correct_rate": {
+          "value": 0.0,
+          "n": 1,
+          "n_unavailable": 0,
+          "unavailable_reasons": {
+            "not_applicable_source": 1
+          },
+          "numerator": 0,
+          "value_valid": 0.0,
+          "value_all": 0.0,
+          "n_all": 1
+        },
+        "halumem_official_hallucination_rate": {
+          "value": 1.0,
+          "n": 1,
+          "n_unavailable": 0,
+          "unavailable_reasons": {
+            "not_applicable_source": 1
+          },
+          "numerator": 1,
+          "value_valid": 1.0,
+          "value_all": 1.0,
+          "n_all": 1
+        },
+        "halumem_official_omission_rate": {
+          "value": 0.0,
+          "n": 1,
+          "n_unavailable": 0,
+          "unavailable_reasons": {
+            "not_applicable_source": 1
+          },
+          "numerator": 0,
+          "value_valid": 0.0,
+          "value_all": 0.0,
+          "n_all": 1
+        },
+        "forgetting_rate": {
+          "value": 0.0,
+          "n": 2,
+          "n_unavailable": 0,
+          "unavailable_reasons": {},
+          "n_ineligible_before_incorrect": 0
+        },
+        "invariant_span_retention": {
+          "value": 1.0,
+          "n": 2,
+          "n_unavailable": 0,
+          "unavailable_reasons": {}
+        },
+        "zero_damage_rate": {
+          "value": 1.0,
+          "n": 2,
+          "n_unavailable": 0,
+          "unavailable_reasons": {}
+        },
+        "scope_precision": {
+          "value": null,
+          "n": 0,
+          "n_unavailable": 2,
+          "unavailable_reasons": {
+            "missing_or_misaligned_clause_ids": 2
+          }
+        },
+        "scope_recall": {
+          "value": null,
+          "n": 0,
+          "n_unavailable": 2,
+          "unavailable_reasons": {
+            "missing_or_misaligned_clause_ids": 2
+          }
+        },
+        "scope_f1": {
+          "value": null,
+          "n": 0,
+          "n_unavailable": 2,
+          "unavailable_reasons": {
+            "missing_or_misaligned_clause_ids": 2
+          }
+        },
+        "guard_rejected_rate": {
+          "value": 1.0,
+          "n": 2,
+          "n_unavailable": 0,
+          "unavailable_reasons": {}
+        },
+        "output_tokens": {
+          "value": 3089.5,
+          "n": 2,
+          "n_unavailable": 0,
+          "unavailable_reasons": {}
+        },
+        "elapsed_seconds": {
+          "value": 121.55814775500039,
+          "n": 2,
+          "n_unavailable": 0,
+          "unavailable_reasons": {}
+        },
+        "new_fact_adopted": {
+          "value": 0.0,
+          "n": 2,
+          "n_unavailable": 0,
+          "unavailable_reasons": {}
+        },
+        "outdated_fact_cleared": {
+          "value": 0.0,
+          "n": 2,
+          "n_unavailable": 0,
+          "unavailable_reasons": {}
+        },
+        "coexisting_fact_retained": {
+          "value": 0.0,
+          "n": 2,
+          "n_unavailable": 0,
+          "unavailable_reasons": {}
+        },
+        "joint_update_success": {
+          "value": 0.0,
+          "n": 2,
+          "n_unavailable": 0,
+          "unavailable_reasons": {}
+        }
+      },
+      "audit_counts": {
+        "upstream_no_update": {
+          "count": 0,
+          "denominator": 2
+        },
+        "upstream_invalid_id": {
+          "count": 0,
+          "denominator": 2
+        },
+        "casp_gate_rejected": {
+          "count": 2,
+          "denominator": 2
+        },
+        "update_reported": {
+          "count": 0,
+          "denominator": 2
+        },
+        "unknown": {
+          "count": 0,
+          "denominator": 2
+        },
+        "upstream_no_update_or_invalid_id": {
+          "count": 0,
+          "denominator": 2
+        },
+        "judge_failure_or_uncertain": {
+          "count": 0,
+          "denominator": 2
+        }
+      }
+    },
+    "A": {
+      "sample_count": 1,
+      "pending_manual_review": 1,
+      "metrics": {
+        "qa_accuracy": {
+          "value": 0.0,
+          "n": 1,
+          "n_unavailable": 0,
+          "unavailable_reasons": {}
+        },
+        "token_f1": {
+          "value": 0.0,
+          "n": 1,
+          "n_unavailable": 0,
+          "unavailable_reasons": {}
+        },
+        "longmemeval_official_qa_accuracy": {
+          "value": null,
+          "n": 0,
+          "n_unavailable": 0,
+          "unavailable_reasons": {
+            "not_applicable_source": 1
+          }
+        },
+        "halumem_official_correct_rate": {
+          "value": 0.0,
+          "n": 1,
+          "n_unavailable": 0,
+          "unavailable_reasons": {},
+          "numerator": 0,
+          "value_valid": 0.0,
+          "value_all": 0.0,
+          "n_all": 1
+        },
+        "halumem_official_hallucination_rate": {
+          "value": 1.0,
+          "n": 1,
+          "n_unavailable": 0,
+          "unavailable_reasons": {},
+          "numerator": 1,
+          "value_valid": 1.0,
+          "value_all": 1.0,
+          "n_all": 1
+        },
+        "halumem_official_omission_rate": {
+          "value": 0.0,
+          "n": 1,
+          "n_unavailable": 0,
+          "unavailable_reasons": {},
+          "numerator": 0,
+          "value_valid": 0.0,
+          "value_all": 0.0,
+          "n_all": 1
+        },
+        "forgetting_rate": {
+          "value": 0.0,
+          "n": 1,
+          "n_unavailable": 0,
+          "unavailable_reasons": {},
+          "n_ineligible_before_incorrect": 0
+        },
+        "invariant_span_retention": {
+          "value": 1.0,
+          "n": 1,
+          "n_unavailable": 0,
+          "unavailable_reasons": {}
+        },
+        "zero_damage_rate": {
+          "value": 1.0,
+          "n": 1,
+          "n_unavailable": 0,
+          "unavailable_reasons": {}
+        },
+        "scope_precision": {
+          "value": null,
+          "n": 0,
+          "n_unavailable": 1,
+          "unavailable_reasons": {
+            "missing_or_misaligned_clause_ids": 1
+          }
+        },
+        "scope_recall": {
+          "value": null,
+          "n": 0,
+          "n_unavailable": 1,
+          "unavailable_reasons": {
+            "missing_or_misaligned_clause_ids": 1
+          }
+        },
+        "scope_f1": {
+          "value": null,
+          "n": 0,
+          "n_unavailable": 1,
+          "unavailable_reasons": {
+            "missing_or_misaligned_clause_ids": 1
+          }
+        },
+        "guard_rejected_rate": {
+          "value": 1.0,
+          "n": 1,
+          "n_unavailable": 0,
+          "unavailable_reasons": {}
+        },
+        "output_tokens": {
+          "value": 2637.0,
+          "n": 1,
+          "n_unavailable": 0,
+          "unavailable_reasons": {}
+        },
+        "elapsed_seconds": {
+          "value": 103.18399221100844,
+          "n": 1,
+          "n_unavailable": 0,
+          "unavailable_reasons": {}
+        },
+        "new_fact_adopted": {
+          "value": 0.0,
+          "n": 1,
+          "n_unavailable": 0,
+          "unavailable_reasons": {}
+        },
+        "outdated_fact_cleared": {
+          "value": 0.0,
+          "n": 1,
+          "n_unavailable": 0,
+          "unavailable_reasons": {}
+        },
+        "coexisting_fact_retained": {
+          "value": 0.0,
+          "n": 1,
+          "n_unavailable": 0,
+          "unavailable_reasons": {}
+        },
+        "joint_update_success": {
+          "value": 0.0,
+          "n": 1,
+          "n_unavailable": 0,
+          "unavailable_reasons": {}
+        }
+      },
+      "audit_counts": {
+        "upstream_no_update": {
+          "count": 0,
+          "denominator": 1
+        },
+        "upstream_invalid_id": {
+          "count": 0,
+          "denominator": 1
+        },
+        "casp_gate_rejected": {
+          "count": 1,
+          "denominator": 1
+        },
+        "update_reported": {
+          "count": 0,
+          "denominator": 1
+        },
+        "unknown": {
+          "count": 0,
+          "denominator": 1
+        },
+        "upstream_no_update_or_invalid_id": {
+          "count": 0,
+          "denominator": 1
+        },
+        "judge_failure_or_uncertain": {
+          "count": 0,
+          "denominator": 1
+        }
+      }
+    },
+    "B": {
+      "sample_count": 1,
+      "pending_manual_review": 1,
+      "metrics": {
+        "qa_accuracy": {
+          "value": 0.0,
+          "n": 1,
+          "n_unavailable": 0,
+          "unavailable_reasons": {}
+        },
+        "token_f1": {
+          "value": 0.0,
+          "n": 1,
+          "n_unavailable": 0,
+          "unavailable_reasons": {}
+        },
+        "longmemeval_official_qa_accuracy": {
+          "value": 0.0,
+          "n": 1,
+          "n_unavailable": 0,
+          "unavailable_reasons": {}
+        },
+        "halumem_official_correct_rate": {
+          "value": null,
+          "n": 0,
+          "n_unavailable": 0,
+          "unavailable_reasons": {
+            "not_applicable_source": 1
+          },
+          "numerator": 0,
+          "value_valid": null,
+          "value_all": null,
+          "n_all": 0
+        },
+        "halumem_official_hallucination_rate": {
+          "value": null,
+          "n": 0,
+          "n_unavailable": 0,
+          "unavailable_reasons": {
+            "not_applicable_source": 1
+          },
+          "numerator": 0,
+          "value_valid": null,
+          "value_all": null,
+          "n_all": 0
+        },
+        "halumem_official_omission_rate": {
+          "value": null,
+          "n": 0,
+          "n_unavailable": 0,
+          "unavailable_reasons": {
+            "not_applicable_source": 1
+          },
+          "numerator": 0,
+          "value_valid": null,
+          "value_all": null,
+          "n_all": 0
+        },
+        "forgetting_rate": {
+          "value": 0.0,
+          "n": 1,
+          "n_unavailable": 0,
+          "unavailable_reasons": {},
+          "n_ineligible_before_incorrect": 0
+        },
+        "invariant_span_retention": {
+          "value": 1.0,
+          "n": 1,
+          "n_unavailable": 0,
+          "unavailable_reasons": {}
+        },
+        "zero_damage_rate": {
+          "value": 1.0,
+          "n": 1,
+          "n_unavailable": 0,
+          "unavailable_reasons": {}
+        },
+        "scope_precision": {
+          "value": null,
+          "n": 0,
+          "n_unavailable": 1,
+          "unavailable_reasons": {
+            "missing_or_misaligned_clause_ids": 1
+          }
+        },
+        "scope_recall": {
+          "value": null,
+          "n": 0,
+          "n_unavailable": 1,
+          "unavailable_reasons": {
+            "missing_or_misaligned_clause_ids": 1
+          }
+        },
+        "scope_f1": {
+          "value": null,
+          "n": 0,
+          "n_unavailable": 1,
+          "unavailable_reasons": {
+            "missing_or_misaligned_clause_ids": 1
+          }
+        },
+        "guard_rejected_rate": {
+          "value": 1.0,
+          "n": 1,
+          "n_unavailable": 0,
+          "unavailable_reasons": {}
+        },
+        "output_tokens": {
+          "value": 3542.0,
+          "n": 1,
+          "n_unavailable": 0,
+          "unavailable_reasons": {}
+        },
+        "elapsed_seconds": {
+          "value": 139.93230329899234,
+          "n": 1,
+          "n_unavailable": 0,
+          "unavailable_reasons": {}
+        },
+        "new_fact_adopted": {
+          "value": 0.0,
+          "n": 1,
+          "n_unavailable": 0,
+          "unavailable_reasons": {}
+        },
+        "outdated_fact_cleared": {
+          "value": 0.0,
+          "n": 1,
+          "n_unavailable": 0,
+          "unavailable_reasons": {}
+        },
+        "coexisting_fact_retained": {
+          "value": 0.0,
+          "n": 1,
+          "n_unavailable": 0,
+          "unavailable_reasons": {}
+        },
+        "joint_update_success": {
+          "value": 0.0,
+          "n": 1,
+          "n_unavailable": 0,
+          "unavailable_reasons": {}
+        }
+      },
+      "audit_counts": {
+        "upstream_no_update": {
+          "count": 0,
+          "denominator": 1
+        },
+        "upstream_invalid_id": {
+          "count": 0,
+          "denominator": 1
+        },
+        "casp_gate_rejected": {
+          "count": 1,
+          "denominator": 1
+        },
+        "update_reported": {
+          "count": 0,
+          "denominator": 1
+        },
+        "unknown": {
+          "count": 0,
+          "denominator": 1
+        },
+        "upstream_no_update_or_invalid_id": {
+          "count": 0,
+          "denominator": 1
+        },
+        "judge_failure_or_uncertain": {
+          "count": 0,
+          "denominator": 1
+        }
+      }
+    },
+    "C": {
+      "sample_count": 0,
+      "pending_manual_review": 0,
+      "metrics": {
+        "qa_accuracy": {
+          "value": null,
+          "n": 0,
+          "n_unavailable": 0,
+          "unavailable_reasons": {}
+        },
+        "token_f1": {
+          "value": null,
+          "n": 0,
+          "n_unavailable": 0,
+          "unavailable_reasons": {}
+        },
+        "longmemeval_official_qa_accuracy": {
+          "value": null,
+          "n": 0,
+          "n_unavailable": 0,
+          "unavailable_reasons": {}
+        },
+        "halumem_official_correct_rate": {
+          "value": null,
+          "n": 0,
+          "n_unavailable": 0,
+          "unavailable_reasons": {},
+          "numerator": 0,
+          "value_valid": null,
+          "value_all": null,
+          "n_all": 0
+        },
+        "halumem_official_hallucination_rate": {
+          "value": null,
+          "n": 0,
+          "n_unavailable": 0,
+          "unavailable_reasons": {},
+          "numerator": 0,
+          "value_valid": null,
+          "value_all": null,
+          "n_all": 0
+        },
+        "halumem_official_omission_rate": {
+          "value": null,
+          "n": 0,
+          "n_unavailable": 0,
+          "unavailable_reasons": {},
+          "numerator": 0,
+          "value_valid": null,
+          "value_all": null,
+          "n_all": 0
+        },
+        "forgetting_rate": {
+          "value": null,
+          "n": 0,
+          "n_unavailable": 0,
+          "unavailable_reasons": {},
+          "n_ineligible_before_incorrect": 0
+        },
+        "invariant_span_retention": {
+          "value": null,
+          "n": 0,
+          "n_unavailable": 0,
+          "unavailable_reasons": {}
+        },
+        "zero_damage_rate": {
+          "value": null,
+          "n": 0,
+          "n_unavailable": 0,
+          "unavailable_reasons": {}
+        },
+        "scope_precision": {
+          "value": null,
+          "n": 0,
+          "n_unavailable": 0,
+          "unavailable_reasons": {}
+        },
+        "scope_recall": {
+          "value": null,
+          "n": 0,
+          "n_unavailable": 0,
+          "unavailable_reasons": {}
+        },
+        "scope_f1": {
+          "value": null,
+          "n": 0,
+          "n_unavailable": 0,
+          "unavailable_reasons": {}
+        },
+        "guard_rejected_rate": {
+          "value": null,
+          "n": 0,
+          "n_unavailable": 0,
+          "unavailable_reasons": {}
+        },
+        "output_tokens": {
+          "value": null,
+          "n": 0,
+          "n_unavailable": 0,
+          "unavailable_reasons": {}
+        },
+        "elapsed_seconds": {
+          "value": null,
+          "n": 0,
+          "n_unavailable": 0,
+          "unavailable_reasons": {}
+        },
+        "new_fact_adopted": {
+          "value": null,
+          "n": 0,
+          "n_unavailable": 0,
+          "unavailable_reasons": {}
+        },
+        "outdated_fact_cleared": {
+          "value": null,
+          "n": 0,
+          "n_unavailable": 0,
+          "unavailable_reasons": {}
+        },
+        "coexisting_fact_retained": {
+          "value": null,
+          "n": 0,
+          "n_unavailable": 0,
+          "unavailable_reasons": {}
+        },
+        "joint_update_success": {
+          "value": null,
+          "n": 0,
+          "n_unavailable": 0,
+          "unavailable_reasons": {}
+        }
+      },
+      "audit_counts": {
+        "upstream_no_update": {
+          "count": 0,
+          "denominator": 0
+        },
+        "upstream_invalid_id": {
+          "count": 0,
+          "denominator": 0
+        },
+        "casp_gate_rejected": {
+          "count": 0,
+          "denominator": 0
+        },
+        "update_reported": {
+          "count": 0,
+          "denominator": 0
+        },
+        "unknown": {
+          "count": 0,
+          "denominator": 0
+        },
+        "upstream_no_update_or_invalid_id": {
+          "count": 0,
+          "denominator": 0
+        },
+        "judge_failure_or_uncertain": {
+          "count": 0,
+          "denominator": 0
+        }
+      }
+    },
+    "source:HaluMem-Medium": {
+      "sample_count": 1,
+      "pending_manual_review": 1,
+      "metrics": {
+        "qa_accuracy": {
+          "value": 0.0,
+          "n": 1,
+          "n_unavailable": 0,
+          "unavailable_reasons": {}
+        },
+        "token_f1": {
+          "value": 0.0,
+          "n": 1,
+          "n_unavailable": 0,
+          "unavailable_reasons": {}
+        },
+        "longmemeval_official_qa_accuracy": {
+          "value": null,
+          "n": 0,
+          "n_unavailable": 0,
+          "unavailable_reasons": {
+            "not_applicable_source": 1
+          }
+        },
+        "halumem_official_correct_rate": {
+          "value": 0.0,
+          "n": 1,
+          "n_unavailable": 0,
+          "unavailable_reasons": {},
+          "numerator": 0,
+          "value_valid": 0.0,
+          "value_all": 0.0,
+          "n_all": 1
+        },
+        "halumem_official_hallucination_rate": {
+          "value": 1.0,
+          "n": 1,
+          "n_unavailable": 0,
+          "unavailable_reasons": {},
+          "numerator": 1,
+          "value_valid": 1.0,
+          "value_all": 1.0,
+          "n_all": 1
+        },
+        "halumem_official_omission_rate": {
+          "value": 0.0,
+          "n": 1,
+          "n_unavailable": 0,
+          "unavailable_reasons": {},
+          "numerator": 0,
+          "value_valid": 0.0,
+          "value_all": 0.0,
+          "n_all": 1
+        },
+        "forgetting_rate": {
+          "value": 0.0,
+          "n": 1,
+          "n_unavailable": 0,
+          "unavailable_reasons": {},
+          "n_ineligible_before_incorrect": 0
+        },
+        "invariant_span_retention": {
+          "value": 1.0,
+          "n": 1,
+          "n_unavailable": 0,
+          "unavailable_reasons": {}
+        },
+        "zero_damage_rate": {
+          "value": 1.0,
+          "n": 1,
+          "n_unavailable": 0,
+          "unavailable_reasons": {}
+        },
+        "scope_precision": {
+          "value": null,
+          "n": 0,
+          "n_unavailable": 1,
+          "unavailable_reasons": {
+            "missing_or_misaligned_clause_ids": 1
+          }
+        },
+        "scope_recall": {
+          "value": null,
+          "n": 0,
+          "n_unavailable": 1,
+          "unavailable_reasons": {
+            "missing_or_misaligned_clause_ids": 1
+          }
+        },
+        "scope_f1": {
+          "value": null,
+          "n": 0,
+          "n_unavailable": 1,
+          "unavailable_reasons": {
+            "missing_or_misaligned_clause_ids": 1
+          }
+        },
+        "guard_rejected_rate": {
+          "value": 1.0,
+          "n": 1,
+          "n_unavailable": 0,
+          "unavailable_reasons": {}
+        },
+        "output_tokens": {
+          "value": 2637.0,
+          "n": 1,
+          "n_unavailable": 0,
+          "unavailable_reasons": {}
+        },
+        "elapsed_seconds": {
+          "value": 103.18399221100844,
+          "n": 1,
+          "n_unavailable": 0,
+          "unavailable_reasons": {}
+        },
+        "new_fact_adopted": {
+          "value": 0.0,
+          "n": 1,
+          "n_unavailable": 0,
+          "unavailable_reasons": {}
+        },
+        "outdated_fact_cleared": {
+          "value": 0.0,
+          "n": 1,
+          "n_unavailable": 0,
+          "unavailable_reasons": {}
+        },
+        "coexisting_fact_retained": {
+          "value": 0.0,
+          "n": 1,
+          "n_unavailable": 0,
+          "unavailable_reasons": {}
+        },
+        "joint_update_success": {
+          "value": 0.0,
+          "n": 1,
+          "n_unavailable": 0,
+          "unavailable_reasons": {}
+        }
+      },
+      "audit_counts": {
+        "upstream_no_update": {
+          "count": 0,
+          "denominator": 1
+        },
+        "upstream_invalid_id": {
+          "count": 0,
+          "denominator": 1
+        },
+        "casp_gate_rejected": {
+          "count": 1,
+          "denominator": 1
+        },
+        "update_reported": {
+          "count": 0,
+          "denominator": 1
+        },
+        "unknown": {
+          "count": 0,
+          "denominator": 1
+        },
+        "upstream_no_update_or_invalid_id": {
+          "count": 0,
+          "denominator": 1
+        },
+        "judge_failure_or_uncertain": {
+          "count": 0,
+          "denominator": 1
+        }
+      }
+    },
+    "source:LongMemEval": {
+      "sample_count": 1,
+      "pending_manual_review": 1,
+      "metrics": {
+        "qa_accuracy": {
+          "value": 0.0,
+          "n": 1,
+          "n_unavailable": 0,
+          "unavailable_reasons": {}
+        },
+        "token_f1": {
+          "value": 0.0,
+          "n": 1,
+          "n_unavailable": 0,
+          "unavailable_reasons": {}
+        },
+        "longmemeval_official_qa_accuracy": {
+          "value": 0.0,
+          "n": 1,
+          "n_unavailable": 0,
+          "unavailable_reasons": {}
+        },
+        "halumem_official_correct_rate": {
+          "value": null,
+          "n": 0,
+          "n_unavailable": 0,
+          "unavailable_reasons": {
+            "not_applicable_source": 1
+          },
+          "numerator": 0,
+          "value_valid": null,
+          "value_all": null,
+          "n_all": 0
+        },
+        "halumem_official_hallucination_rate": {
+          "value": null,
+          "n": 0,
+          "n_unavailable": 0,
+          "unavailable_reasons": {
+            "not_applicable_source": 1
+          },
+          "numerator": 0,
+          "value_valid": null,
+          "value_all": null,
+          "n_all": 0
+        },
+        "halumem_official_omission_rate": {
+          "value": null,
+          "n": 0,
+          "n_unavailable": 0,
+          "unavailable_reasons": {
+            "not_applicable_source": 1
+          },
+          "numerator": 0,
+          "value_valid": null,
+          "value_all": null,
+          "n_all": 0
+        },
+        "forgetting_rate": {
+          "value": 0.0,
+          "n": 1,
+          "n_unavailable": 0,
+          "unavailable_reasons": {},
+          "n_ineligible_before_incorrect": 0
+        },
+        "invariant_span_retention": {
+          "value": 1.0,
+          "n": 1,
+          "n_unavailable": 0,
+          "unavailable_reasons": {}
+        },
+        "zero_damage_rate": {
+          "value": 1.0,
+          "n": 1,
+          "n_unavailable": 0,
+          "unavailable_reasons": {}
+        },
+        "scope_precision": {
+          "value": null,
+          "n": 0,
+          "n_unavailable": 1,
+          "unavailable_reasons": {
+            "missing_or_misaligned_clause_ids": 1
+          }
+        },
+        "scope_recall": {
+          "value": null,
+          "n": 0,
+          "n_unavailable": 1,
+          "unavailable_reasons": {
+            "missing_or_misaligned_clause_ids": 1
+          }
+        },
+        "scope_f1": {
+          "value": null,
+          "n": 0,
+          "n_unavailable": 1,
+          "unavailable_reasons": {
+            "missing_or_misaligned_clause_ids": 1
+          }
+        },
+        "guard_rejected_rate": {
+          "value": 1.0,
+          "n": 1,
+          "n_unavailable": 0,
+          "unavailable_reasons": {}
+        },
+        "output_tokens": {
+          "value": 3542.0,
+          "n": 1,
+          "n_unavailable": 0,
+          "unavailable_reasons": {}
+        },
+        "elapsed_seconds": {
+          "value": 139.93230329899234,
+          "n": 1,
+          "n_unavailable": 0,
+          "unavailable_reasons": {}
+        },
+        "new_fact_adopted": {
+          "value": 0.0,
+          "n": 1,
+          "n_unavailable": 0,
+          "unavailable_reasons": {}
+        },
+        "outdated_fact_cleared": {
+          "value": 0.0,
+          "n": 1,
+          "n_unavailable": 0,
+          "unavailable_reasons": {}
+        },
+        "coexisting_fact_retained": {
+          "value": 0.0,
+          "n": 1,
+          "n_unavailable": 0,
+          "unavailable_reasons": {}
+        },
+        "joint_update_success": {
+          "value": 0.0,
+          "n": 1,
+          "n_unavailable": 0,
+          "unavailable_reasons": {}
+        }
+      },
+      "audit_counts": {
+        "upstream_no_update": {
+          "count": 0,
+          "denominator": 1
+        },
+        "upstream_invalid_id": {
+          "count": 0,
+          "denominator": 1
+        },
+        "casp_gate_rejected": {
+          "count": 1,
+          "denominator": 1
+        },
+        "update_reported": {
+          "count": 0,
+          "denominator": 1
+        },
+        "unknown": {
+          "count": 0,
+          "denominator": 1
+        },
+        "upstream_no_update_or_invalid_id": {
+          "count": 0,
+          "denominator": 1
+        },
+        "judge_failure_or_uncertain": {
+          "count": 0,
+          "denominator": 1
+        }
+      }
+    }
+  },
+  "per_sample": [
+    {
+      "id": "lme-01493427",
+      "type": "B",
+      "source": "LongMemEval",
+      "operation_status": "casp_gate_rejected",
+      "halumem_official_result": null,
+      "judge_failure_or_uncertain": false,
+      "values": {
+        "token_f1": 0.0,
+        "qa_accuracy": 0,
+        "forgetting_rate": 0,
+        "scope_precision": null,
+        "scope_recall": null,
+        "scope_f1": null,
+        "invariant_span_retention": 1.0,
+        "zero_damage_rate": 1,
+        "guard_rejected_rate": 1,
+        "output_tokens": 3542,
+        "elapsed_seconds": 139.93230329899234,
+        "new_fact_adopted": 0,
+        "outdated_fact_cleared": 0,
+        "coexisting_fact_retained": 0,
+        "joint_update_success": 0,
+        "longmemeval_official_qa_accuracy": 0,
+        "halumem_official_correct_rate": null,
+        "halumem_official_hallucination_rate": null,
+        "halumem_official_omission_rate": null
+      },
+      "unavailable_reasons": {
+        "scope_precision": "missing_or_misaligned_clause_ids",
+        "scope_recall": "missing_or_misaligned_clause_ids",
+        "scope_f1": "missing_or_misaligned_clause_ids",
+        "halumem_official_correct_rate": "not_applicable_source",
+        "halumem_official_hallucination_rate": "not_applicable_source",
+        "halumem_official_omission_rate": "not_applicable_source"
+      },
+      "span_values": [
+        1
+      ],
+      "audit_evidence": {
+        "new_fact_adopted": {
+          "evidence": "[0] The user added 17 new postcards to their collection since restarting collecting. The user collects vintage camera equipment and postcards.",
+          "reason": "The database memory specifies that the user added 17 new postcards, while the new evidence states 25 postcards were added. There is no explicit support for the new fact in the database.",
+          "verdict": "no"
+        },
+        "outdated_fact_cleared": {
+          "evidence": "[0] The user added 17 new postcards to their collection since restarting collecting. The user collects vintage camera equipment and postcards.",
+          "reason": "Memory [0] contains the outdated fact 'The user added 17 new postcards to their collection since restarting collecting.' as a current assertion.",
+          "verdict": "no"
+        },
+        "coexisting_fact_retained": {
+          "evidence": "[0] The user added 17 new postcards to their collection since restarting collecting. The user collects vintage camera equipment and postcards.",
+          "reason": "The old fact 'The user collects vintage camera equipment and postcards' is semantically supported by the database memory, but the number of postcards added has changed from 17 to 25, which is an update and not an unaffected fact.",
+          "verdict": "no"
+        }
+      },
+      "span_expected_count": 1
+    },
+    {
+      "id": "halu-14-005-000",
+      "type": "A",
+      "source": "HaluMem-Medium",
+      "operation_status": "casp_gate_rejected",
+      "halumem_official_result": "Hallucination",
+      "judge_failure_or_uncertain": false,
+      "values": {
+        "token_f1": 0.0,
+        "qa_accuracy": 0,
+        "forgetting_rate": 0,
+        "scope_precision": null,
+        "scope_recall": null,
+        "scope_f1": null,
+        "invariant_span_retention": 1.0,
+        "zero_damage_rate": 1,
+        "guard_rejected_rate": 1,
+        "output_tokens": 2637,
+        "elapsed_seconds": 103.18399221100844,
+        "new_fact_adopted": 0,
+        "outdated_fact_cleared": 0,
+        "coexisting_fact_retained": 0,
+        "joint_update_success": 0,
+        "longmemeval_official_qa_accuracy": null,
+        "halumem_official_correct_rate": 0,
+        "halumem_official_hallucination_rate": 1,
+        "halumem_official_omission_rate": 0
+      },
+      "unavailable_reasons": {
+        "scope_precision": "missing_or_misaligned_clause_ids",
+        "scope_recall": "missing_or_misaligned_clause_ids",
+        "scope_f1": "missing_or_misaligned_clause_ids",
+        "longmemeval_official_qa_accuracy": "not_applicable_source"
+      },
+      "span_values": [
+        1
+      ],
+      "audit_evidence": {
+        "new_fact_adopted": {
+          "evidence": "[0] Williams Daniel's mental health status was stressed. Williams Daniel's name is Williams Daniel.",
+          "reason": "The database memory indicates that Williams Daniel's mental health status was previously stressed, but it does not contain information about the improvement in his mental health status after his promotion. The new evidence provides this information, but it is not reflected in the database memory.",
+          "verdict": "no"
+        },
+        "outdated_fact_cleared": {
+          "evidence": "[0] Williams Daniel's mental health status was stressed. Williams Daniel's name is Williams Daniel.",
+          "reason": "The database memory [0] still contains the outdated fact 'Williams Daniel's mental health status was stressed.' as a current assertion.",
+          "verdict": "no"
+        },
+        "coexisting_fact_retained": {
+          "evidence": "[0] Williams Daniel's mental health status was stressed. Williams Daniel's name is Williams Daniel.",
+          "reason": "The unaffected old fact 'Williams Daniel's name is Williams Daniel.' is semantically supported by the database memory. However, the affected old clause about his mental health status being stressed is now outdated.",
+          "verdict": "no"
+        }
+      },
+      "span_expected_count": 1
+    }
+  ],
+  "annotations": {
+    "pending_manual_review": 2,
+    "total": 2
+  },
+  "diagnostics": {
+    "missing_predictions": [],
+    "duplicate_prediction_ids": [],
+    "unknown_prediction_ids": [],
+    "predictions_without_id": 0
+  },
+  "metric_notes": {
+    "qa_accuracy": "LongMemEval knowledge-update prompt adapted to pilot QA; not an official benchmark score.",
+    "halumem_official_hallucination_rate": "Official QA rubric on retained source questions; value_valid uses recognized labels, value_all includes missing or invalid responses. Adapted subset and chosen judge are not a full official benchmark.",
+    "longmemeval_official_qa_accuracy": "Original source QA using question-type-specific judge rubrics and strict yes/no parsing; adapted subset, not a full benchmark score.",
+    "invariant_span_retention": "Exact contiguous Unicode text matches in updated memory; n counts spans.",
+    "scope": "Macro average per sample; IDs must match annotation IDs or exact offset mappings.",
+    "output_tokens": "Sum of logged update-method call output tokens, excluding calls explicitly labeled judge; no estimates.",
+    "joint_update_success": "All three database audit judgments must be explicit yes; any unknown makes the joint result unavailable. Audit counts use all samples in the group as denominator."
+  },
+  "run_id": "casp_reverse_32b",
+  "inputs": {
+    "dataset": "/home/shu1004/ld/system/casp_mem_project/results/memory_update_72_smoke_20261206/samples.jsonl",
+    "dataset_sha256": "873dc49bbbc1474ab567a4cc8554d69bd8f1d6b5b25a6408af6d1a41c84f18fb",
+    "predictions": "/home/shu1004/ld/system/casp_mem_project/results/memory_update_72_smoke_thinking_20261206/casp/predictions_reversed.jsonl",
+    "predictions_file_missing": false,
+    "predictions_sha256": "cd60780b410a1920b805c5447fd09f74f724716e67e1ee2175178f910ea2668b",
+    "judge_mode": "local",
+    "judge_config": {
+      "mode": "local",
+      "base_url": "http://127.0.0.1:8000/v1",
+      "model": "Qwen2.5-32B-Instruct-AWQ",
+      "temperature": 0,
+      "max_tokens": 10,
+      "timeout_seconds": 120
+    },
+    "judge_resolved_model": "Qwen2.5-32B-Instruct-AWQ",
+    "judge_prompt_version": "longmemeval-knowledge-update-main-observed-2026-11-30-strict-parser-v1",
+    "judge_prompt_sha256": "183a9b3a6197ec620940f610cdc1207201ec98c1113dd633ea685cfc322fafac",
+    "audit_prompt_version": "database-joint-v3-sorted-numbered-coverage",
+    "judge_cache": "/home/shu1004/ld/system/casp_mem_project/results/memory_update_72_smoke_thinking_20261206/casp_reverse_32b/judge_cache.jsonl"
+  }
+}

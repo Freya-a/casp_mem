@@ -21,8 +21,54 @@ def m(metrics, group, key):
     return metrics['groups'][group]['metrics'][key]
 
 
-def audit_response(verdict):
-    return json.dumps({'evidence':'database text','reason':'checked the readback','verdict':verdict})
+def audit_response(verdict,prompt=None):
+    evidence='database text'
+    if prompt and 'OUTDATED_FACT_CLEARED:' in prompt:
+        data=json.loads(prompt.rsplit('\nDATA: ',1)[1])
+        evidence='; '.join(data['database_memories']) or 'no memories'
+    return json.dumps({'evidence':evidence,'reason':'checked the readback','verdict':verdict})
+
+
+def test_database_audit_sorts_and_numbers_each_memory_for_all_orders():
+    from eval.evaluate import _database_audit
+    class Judge:
+        def __init__(self):self.prompts=[]
+        def judge_audit(self,prompt,version):
+            self.prompts.append(prompt)
+            return {'evidence':'[0] checked; [1] checked','reason':'inspected','verdict':'no'}
+    records=[{'memory':'z old'},{'memory':'a new'}]
+    first,second=Judge(),Judge()
+    _database_audit(dict(sample(),new_evidence='New fact.'),{'database_readback':records},first)
+    _database_audit(dict(sample(),new_evidence='New fact.'),{'database_readback':list(reversed(records))},second)
+    assert first.prompts==second.prompts
+    data=json.loads(first.prompts[1].split('\nDATA: ',1)[1])
+    assert data['database_memories']==['[0] a new','[1] z old']
+    assert 'every numbered' in first.prompts[1].lower()
+
+
+def test_database_audit_does_not_accept_clearing_without_all_numbered_entries():
+    from eval.evaluate import _database_audit
+    class Judge:
+        def judge_audit(self,prompt,version):return {'evidence':'[0] checked','reason':'checked','verdict':'yes'}
+    values,_,_=_database_audit(dict(sample(),new_evidence='New fact.'),{'database_readback':[{'memory':'old'},{'memory':'new'}]},Judge())
+    assert values['outdated_fact_cleared'] is None
+
+
+def test_incomplete_numbered_audit_is_retried_instead_of_cached(tmp_path):
+    from eval.evaluate import _database_audit
+    calls=[]
+    def transport(prompt):
+        if 'OUTDATED_FACT_CLEARED:' in prompt:
+            calls.append(prompt)
+            evidence='[0] checked' if len(calls)==1 else '[0] checked; [1] checked'
+        else:evidence='checked'
+        return json.dumps({'evidence':evidence,'reason':'checked','verdict':'yes'})
+    judge=CachedJudge(tmp_path/'cache',{'mode':'mock'},transport)
+    sample_row=dict(sample(),new_evidence='New fact.')
+    pred={'database_readback':[{'memory':'old'},{'memory':'new'}]}
+    assert _database_audit(sample_row,pred,judge)[0]['outdated_fact_cleared'] is None
+    assert _database_audit(sample_row,pred,judge)[0]['outdated_fact_cleared']==1
+    assert len(calls)==2
 
 
 def test_scores_missing_guard_and_efficiency(tmp_path):
@@ -185,6 +231,33 @@ def test_openai_compatible_local_request(tmp_path):
         server.shutdown();server.server_close();thread.join()
 
 
+def test_evaluate_external_judge_requests_are_greedy_even_if_config_enables_sampling(tmp_path, monkeypatch):
+    from eval.evaluate import main
+    from http.server import BaseHTTPRequestHandler, HTTPServer
+    import sys, threading
+    requests=[]
+    class Handler(BaseHTTPRequestHandler):
+        def do_POST(self):
+            requests.append(json.loads(self.rfile.read(int(self.headers['Content-Length']))))
+            self.send_response(200);self.send_header('Content-Type','application/json');self.end_headers()
+            self.wfile.write(b'{"choices":[{"message":{"content":"yes"}}]}')
+        def log_message(self,*args): pass
+    server=HTTPServer(('127.0.0.1',0),Handler)
+    thread=threading.Thread(target=server.serve_forever,daemon=True);thread.start()
+    try:
+        annotations=tmp_path/'data.jsonl';annotations.write_text(json.dumps(sample())+'\n')
+        predictions=tmp_path/'predictions.jsonl';predictions.write_text(json.dumps({'id':'s1','qa_updated_pred':'new'})+'\n')
+        config=tmp_path/'config.yaml';config.write_text('judge_mode: external\njudges:\n  external:\n    mode: external\n    temperature: 0.8\n')
+        for key in ('EVAL_JUDGE_BASE_URL','EVAL_JUDGE_MODEL','EVAL_JUDGE_API_KEY'):monkeypatch.delenv(key,raising=False)
+        monkeypatch.setattr(sys,'argv',['evaluate','--run-id','test','--dataset',str(annotations),'--predictions',str(predictions),'--config',str(config),'--output-dir',str(tmp_path/'out'),'--judge-base-url',f'http://127.0.0.1:{server.server_port}/v1','--judge-model','Qwen2.5-32B-Instruct-AWQ','--judge-api-key','local-only'])
+        main()
+        assert requests and all(request['temperature']==0.0 for request in requests)
+        metrics=json.loads((tmp_path/'out/metrics.json').read_text())
+        assert metrics['inputs']['judge_config']['temperature']==0.0
+    finally:
+        server.shutdown();server.server_close();thread.join()
+
+
 def test_missing_annotation_fields_are_reported_unavailable(tmp_path):
     s=sample();s['qa_updated']=None;s['qa_invariant']=None;s['old_clauses']=None;s['gold_affected_ids']=None;s['old_memory']=None
     judge=CachedJudge(tmp_path/'cache',{'mode':'mock','model':'test'},lambda p:'yes')
@@ -209,7 +282,7 @@ def test_database_audit_reads_every_memory_and_preserves_unknown(tmp_path):
     def transport(prompt):
         seen.append(prompt)
         if 'OUTDATED_FACT_CLEARED' in prompt: return 'maybe'
-        return audit_response('yes')
+        return audit_response('yes',prompt)
     s=sample(typ='C'); s['new_evidence']='Change me to something new.'; s['source']={'dataset':'example'}
     p={'sample_id':'s1','status':'success','result':{'results':[{'event':'UPDATE'}]},
        'database_readback':[{'memory':'First memory'}, {'memory':'Second memory'}]}
@@ -232,7 +305,7 @@ def test_database_audit_joint_failure_and_upstream_categories(tmp_path):
     predictions=[{'id':'a','status':'success','result':{'results':[{'event':'ADD'}]},'database_readback':[{'memory':'a'}]},
                  {'id':'b','status':'failed','error':"invalid Mem0 action id '2'",'database_readback':[{'memory':'b'}]},
                  {'id':'c','status':'failed','error':'Rejected: conflicting span unchanged','database_readback':[{'memory':'c'}]}]
-    judge=CachedJudge(tmp_path/'cache.jsonl',{'mode':'mock','model':'test'},lambda p:audit_response('no' if 'OUTDATED_FACT_CLEARED' in p else 'yes'))
+    judge=CachedJudge(tmp_path/'cache.jsonl',{'mode':'mock','model':'test'},lambda p:audit_response('no' if 'OUTDATED_FACT_CLEARED' in p else 'yes',p))
     result=evaluate(samples,predictions,judge)
     counts=result['groups']['Overall']['audit_counts']
     assert counts['upstream_no_update_or_invalid_id']=={'count':2,'denominator':3}
@@ -241,6 +314,14 @@ def test_database_audit_joint_failure_and_upstream_categories(tmp_path):
     assert counts['casp_gate_rejected']=={'count':1,'denominator':3}
     assert m(result,'Overall','joint_update_success')['value']==0
     assert m(result,'Overall','joint_update_success')['n']==3
+
+
+def test_logged_mem0_missing_action_id_is_counted_as_invalid_id():
+    from eval.evaluate import _operation_status
+    error="Mem0 logged an update error: Error processing memory action: {'id': '3', 'text': 'new', 'event': 'UPDATE'}, Error: '3'"
+    assert _operation_status({'status':'failed','error':error})=='upstream_invalid_id'
+    other="Mem0 logged an update error: Error processing memory action: {'id': '3', 'event': 'UPDATE'}, Error: 'unrelated'"
+    assert _operation_status({'status':'failed','error':other})=='unknown'
 
 
 def test_judge_overrides_and_prediction_path_cli(tmp_path, monkeypatch, capsys):
@@ -270,7 +351,7 @@ def test_report_includes_audit_counts_with_denominators(tmp_path):
     import csv
     s=dict(sample(),new_evidence='new')
     p={'id':'s1','status':'success','result':{'results':[{'event':'ADD'}]},'database_readback':[{'memory':'new'}]}
-    judge=CachedJudge(tmp_path/'cache',{'mode':'mock','model':'x'},lambda p:audit_response('yes'))
+    judge=CachedJudge(tmp_path/'cache',{'mode':'mock','model':'x'},lambda p:audit_response('yes',p))
     metrics=evaluate([s],[p],judge); path=tmp_path/'metrics.json'; path.write_text(json.dumps(metrics))
     generate_reports([path],tmp_path/'out.csv',tmp_path/'out.md')
     with (tmp_path/'out.csv').open() as f: rows=list(csv.DictReader(f))
@@ -283,7 +364,7 @@ def test_actual_pilot_database_shapes_and_statuses(tmp_path):
     root=Path(__file__).parents[1]
     samples=[json.loads(x) for x in (root/'dataset/memory_update_pilot/pilot.jsonl').read_text().splitlines()]
     predictions=[json.loads(x) for x in (root/'results/e2e_repair_round2_20261202/combined/predictions.jsonl').read_text().splitlines()]
-    judge=CachedJudge(tmp_path/'cache',{'mode':'mock','model':'x'},lambda p:audit_response('yes'))
+    judge=CachedJudge(tmp_path/'cache',{'mode':'mock','model':'x'},lambda p:audit_response('yes',p))
     result=evaluate(samples,predictions,judge)
     counts=result['groups']['Overall']['audit_counts']
     assert result['groups']['Overall']['sample_count']==11
@@ -300,7 +381,7 @@ def test_qa_prediction_aliases_and_audit_retries_are_cached(tmp_path):
         calls.append(prompt)
         if 'OUTDATED_FACT_CLEARED' in prompt and sum('OUTDATED_FACT_CLEARED' in p for p in calls)==1:
             return 'uncertain'
-        return audit_response('yes') if 'database_memories' in prompt else 'yes'
+        return audit_response('yes',prompt) if 'database_memories' in prompt else 'yes'
     s=dict(sample(),new_evidence='new')
     p={'id':'s1','qa_updated_pred':'new','qa_invariant_before_pred':'yes','qa_invariant_pred':'yes',
        'database_readback':[{'memory':'changed'},{'memory':'Keep me.'}]}
@@ -332,7 +413,7 @@ def test_structured_audit_requires_evidence_reason_and_retries_invalid_cache(tmp
 def test_audit_records_evidence_for_each_criterion(tmp_path):
     s=dict(sample(),new_evidence='new')
     p={'id':'s1','database_readback':[{'memory':'new and Keep me.'}]}
-    judge=CachedJudge(tmp_path/'cache',{'mode':'mock','model':'test'},lambda p:json.dumps({'evidence':'new and Keep me.','reason':'supported','verdict':'yes'}))
+    judge=CachedJudge(tmp_path/'cache',{'mode':'mock','model':'test'},lambda p:json.dumps({'evidence':('[0] ' if 'OUTDATED_FACT_CLEARED:' in p else '')+'new and Keep me.','reason':'supported','verdict':'yes'}))
     row=evaluate([s],[p],judge)['per_sample'][0]
     assert row['values']['joint_update_success']==1
     assert row['audit_evidence']['new_fact_adopted']['evidence']=='new and Keep me.'

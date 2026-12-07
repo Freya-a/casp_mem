@@ -8,6 +8,7 @@ from urllib.parse import urlsplit
 import ipaddress
 
 from eval.official_judges.longmemeval import PROMPT, PROMPT_VERSION
+from eval.official_judges import halumem
 
 class CachedJudge:
     def __init__(self, cache_path, config, transport=None):
@@ -23,6 +24,8 @@ class CachedJudge:
                         row = json.loads(line.decode('utf-8'))
                         if isinstance(row,dict) and row.get('status') == 'ok' and type(row.get('value')) is bool:
                             self.completed[row['key']] = row.get('audit',row['value'])
+                        elif isinstance(row,dict) and row.get('status') == 'ok' and row.get('kind') == 'halumem_official' and row.get('value') in halumem.LABELS:
+                            self.completed[row['key']] = row['value']
                     except (ValueError, KeyError, TypeError, UnicodeDecodeError):
                         continue
 
@@ -61,6 +64,34 @@ class CachedJudge:
     def judge_audit(self, prompt, prompt_version):
         return self._judge(prompt,prompt_version,structured=True)
 
+    def judge_halu(self, question, answer, points, response):
+        try:
+            prompt = halumem.make_prompt(question, answer, points, response)
+        except (OSError, ValueError, TypeError, SyntaxError):
+            return None
+        cfg = {k:v for k,v in self.config.items() if k != 'api_key'}
+        for k in ('base_url','model'):
+            if not cfg.get(k) and cfg.get(k+'_env'):
+                cfg['resolved_'+k]=os.environ.get(cfg[k+'_env'],'')
+        key=hashlib.sha256(json.dumps({'prompt_version':halumem.VERSION,'prompt':prompt,'config':cfg,'max_tokens':cfg.get('halu_max_tokens',1536)},sort_keys=True,ensure_ascii=False).encode()).hexdigest()
+        if key in self.completed:return self.completed[key]
+        try:
+            raw=self._request(prompt,cfg.get('halu_max_tokens',1536)) if self.transport==self._request else self.transport(prompt)
+            value=halumem.parse(raw)
+            if value is None:raise ValueError('invalid HaluMem judge response')
+            self.completed[key]=value
+            row={'key':key,'status':'ok','kind':'halumem_official','value':value,'prompt_version':halumem.VERSION,'raw':raw}
+        except Exception as exc:
+            value=None
+            row={'key':key,'status':'error','kind':'halumem_official','error_type':type(exc).__name__,'prompt_version':halumem.VERSION}
+        with self.path.open('a+b') as f:
+            f.seek(0,os.SEEK_END)
+            if f.tell():
+                f.seek(-1,os.SEEK_END)
+                if f.read(1)!=b'\n': f.write(b'\n')
+            f.write((json.dumps(row,ensure_ascii=False)+'\n').encode('utf-8'));f.flush();os.fsync(f.fileno())
+        return value
+
     def _judge(self, prompt, prompt_version, structured):
         # Never persist a secret; resolved endpoint and model must distinguish cache entries.
         cfg = {k:v for k,v in self.config.items() if k != 'api_key'}
@@ -82,6 +113,10 @@ class CachedJudge:
                 obj=json.loads(payload)
                 if not isinstance(obj,dict) or not all(isinstance(obj.get(k),str) and obj[k].strip() for k in ('evidence','reason','verdict')) or obj['verdict'] not in ('yes','no'):
                     raise ValueError('judge response requires evidence, reason and yes/no verdict')
+                if 'OUTDATED_FACT_CLEARED:' in prompt:
+                    context=json.loads(prompt.rsplit('\nDATA: ',1)[1])
+                    if not all(f'[{i}]' in obj['evidence'] for i in range(len(context['database_memories']))):
+                        raise ValueError('audit evidence does not cover every numbered memory')
                 value={k:obj[k].strip() for k in ('evidence','reason','verdict')}
                 row={'key':key,'status':'ok','value':value['verdict']=='yes','audit':value,'prompt_version':prompt_version,'raw':raw}
             else:

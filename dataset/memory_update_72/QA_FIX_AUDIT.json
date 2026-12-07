@@ -1,0 +1,60 @@
+{
+  "dataset": "benchmark.jsonl",
+  "rows": 72,
+  "before_sha256": "f090491239861387ffb897dcdf074bfde2d04a87462141fea14b16788f53e9e6",
+  "after_sha256": "f56ff09eabbfcd2fcb4541ee7593b1c3c07c76cfec242e18ef3d57ca066055bf",
+  "changed_count": 5,
+  "changes": [
+    {
+      "id": "halu-14-005-000",
+      "field": "qa_invariant.question",
+      "before": "What is Williams Daniel's full name?",
+      "after": "What is the user's full name?",
+      "answer": "Williams Daniel",
+      "supporting_spans": [
+        "Williams Daniel's name is Williams Daniel."
+      ]
+    },
+    {
+      "id": "halu-09-024-000",
+      "field": "qa_invariant.question",
+      "before": "What is Jennifer Martin's name?",
+      "after": "What is the user's full name?",
+      "answer": "Jennifer Martin",
+      "supporting_spans": [
+        "Jennifer Martin's name is Jennifer Martin."
+      ]
+    },
+    {
+      "id": "halu-14-044-000",
+      "field": "qa_invariant.question",
+      "before": "What is Williams Daniel's full name?",
+      "after": "What is the user's full name?",
+      "answer": "Williams Daniel",
+      "supporting_spans": [
+        "Williams Daniel's name is Williams Daniel."
+      ]
+    },
+    {
+      "id": "halu-06-034-000",
+      "field": "qa_invariant.question",
+      "before": "What is Williams Donna's full name?",
+      "after": "What is the user's full name?",
+      "answer": "Williams Donna",
+      "supporting_spans": [
+        "Williams Donna's name is Williams Donna."
+      ]
+    },
+    {
+      "id": "halu-04-053-000",
+      "field": "qa_invariant.question",
+      "before": "What is Sarah Garcia's name?",
+      "after": "What is the user's full name?",
+      "answer": "Sarah Garcia",
+      "supporting_spans": [
+        "Sarah Garcia's name is Sarah Garcia."
+      ]
+    }
+  ],
+  "verification": "Every changed answer is contained in an unaffected gold_invariant_span, whose offsets match old_memory; all other data fields remain unchanged."
+}

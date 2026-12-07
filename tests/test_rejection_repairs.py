@@ -181,6 +181,7 @@ def test_invalid_action_id_is_repaired_before_any_batch_write(tmp_path):
             if self.calls == 1: return '{"facts":["new"]}'
             if self.calls == 2: return '{"memory":[{"event":"ADD","text":"new"},{"event":"UPDATE","id":"3","text":"new"}]}'
             assert writes == []
+            assert 'valid_ids = ["0"]' in kwargs['messages'][0]['content']
             return '{"memory":[{"event":"UPDATE","id":"0","text":"new"}]}'
     memory = SimpleNamespace(llm=LLM(), config=SimpleNamespace(custom_fact_extraction_prompt=None, custom_update_memory_prompt=None),
         embedding_model=SimpleNamespace(embed=lambda *a: [0]), search=lambda *a, **k: {'results': [{'id': 'real', 'memory': 'old', 'score': 1}]},

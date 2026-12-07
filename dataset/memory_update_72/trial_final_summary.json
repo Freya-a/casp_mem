@@ -1,0 +1,35 @@
+{
+  "candidates": 12,
+  "initial_calls": 12,
+  "repair_calls": 11,
+  "regeneration_calls": 10,
+  "mechanical_pass": 11,
+  "status_by_id": {
+    "lme-6a1eabeb": "mechanical_pass",
+    "lme-830ce83f": "mechanical_pass",
+    "lme-6aeb4375": "mechanical_pass",
+    "lme-852ce960": "mechanical_pass",
+    "lme-71315a70": "mechanical_pass",
+    "lme-ce6d2d27": "mechanical_pass",
+    "halu-03-003-000": "mechanical_pass",
+    "halu-04-003-000": "mechanical_pass",
+    "halu-01-004-000": "mechanical_pass",
+    "halu-06-003-000": "mechanical_reject",
+    "halu-07-003-000": "mechanical_pass",
+    "halu-20-003-000": "mechanical_pass"
+  },
+  "usage": {
+    "prompt_tokens": 74710,
+    "completion_tokens": 14099,
+    "total_tokens": 88809
+  },
+  "cost_actual": null,
+  "review_status": "pending_manual_review",
+  "cost_estimate_cny": {
+    "amount": 0.087966,
+    "input_per_million_cny": 0.8,
+    "output_per_million_cny": 2,
+    "assumptions": "Beijing qwen-plus non-thinking <=128k; no cache discount, free quota, promotions or package; all 33 responses included; not actual billing",
+    "pricing_source": "https://help.aliyun.com/zh/model-studio/qwen-plus"
+  }
+}

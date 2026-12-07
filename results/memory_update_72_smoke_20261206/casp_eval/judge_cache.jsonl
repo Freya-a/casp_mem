@@ -1,0 +1,10 @@
+{"key": "16fe1886afb253408c880cb622f2722ee5bc92f8660071d2304d5e87f04eedc5", "status": "error", "error_type": "HTTPError", "prompt_version": "longmemeval-knowledge-update-main-observed-2026-11-30-strict-parser-v1"}
+{"key": "ba6584a0d61a6028c57c2941d05817e111b4d52cc8e8094d07f346b7aedf47e0", "status": "error", "error_type": "HTTPError", "prompt_version": "database-joint-v2-evidence-json"}
+{"key": "ac1eda9c8ea87c0070bd10ddb847416e376aa755f77146a09cf45ca7f313fe7e", "status": "error", "error_type": "HTTPError", "prompt_version": "database-joint-v2-evidence-json"}
+{"key": "e7aba6e3377e2281b0236efb9133138a365a096dd463fe0d7a2ed08f3bc29e25", "status": "error", "error_type": "HTTPError", "prompt_version": "database-joint-v2-evidence-json"}
+{"key": "91fd37ce4e2c39d0ec186fe9d2569fb0ead41a0df04d0e590978f75dca18595c", "status": "error", "error_type": "HTTPError", "prompt_version": "longmemeval-knowledge-update-main-observed-2026-11-30-strict-parser-v1"}
+{"key": "ba367e6434bd6b93c4e6f601bdb3121d0889604862a993f478d442c648aa3c05", "status": "error", "error_type": "HTTPError", "prompt_version": "longmemeval-knowledge-update-main-observed-2026-11-30-strict-parser-v1"}
+{"key": "c05ee104761c9f180bd037dc80123a4cdabeb76a957198c02d978a47e4a86a4e", "status": "error", "error_type": "HTTPError", "prompt_version": "database-joint-v2-evidence-json"}
+{"key": "095a7f4ae9fecb9243cc61d33b6f25e86ccdeab58dbdd4cd5d9937753690426f", "status": "error", "error_type": "HTTPError", "prompt_version": "database-joint-v2-evidence-json"}
+{"key": "07fab59bea10d4ab0d467c1d2a69ab4f06993596c462f035987a4f00fe8bf00f", "status": "error", "error_type": "HTTPError", "prompt_version": "database-joint-v2-evidence-json"}
+{"key": "d67c61612fa987d2c331b3534e23f9627ab4a40bc96daf3b80ce74ae926145ea", "status": "error", "kind": "halumem_official", "error_type": "HTTPError", "prompt_version": "halumem-718f16ff-official-qa-json-v1"}

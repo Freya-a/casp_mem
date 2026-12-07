@@ -186,7 +186,8 @@ class Mem0Adapter:
             except ValueError as exc:
                 repair = (prompt + '\nThe previous action list was rejected before any writes: ' + str(exc)
                           + '\nPrevious response: ' + response
-                          + '\nRegenerate the complete memory action JSON. UPDATE and DELETE must use only existing IDs from the input. Do not invent an ID.')
+                          + '\nvalid_ids = ' + json.dumps(list(id_map))
+                          + '\nRegenerate the complete memory action JSON. For UPDATE and DELETE choose the id only from valid_ids. Never use example IDs or invent an ID. If valid_ids is empty, do not UPDATE or DELETE.')
                 response = m.llm.generate_response(messages=[{'role':'user','content':repair}], response_format={'type':'json_object'})
                 actions = json.loads(remove_code_blocks(response))['memory']
                 validate_actions(actions)

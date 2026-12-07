@@ -1,0 +1,337 @@
+#!/usr/bin/env python3
+"""Run isolated memory-update experiments and save evaluator-compatible predictions.
+
+No service is started by this script. Each attempt gets a new user ID. The
+output directory is bound to method, config and input hashes and may be resumed.
+"""
+import argparse
+import ast
+import collections
+import fcntl
+import hashlib
+import json
+import logging
+import os
+import re
+from pathlib import Path
+import sys
+import time
+import uuid
+from dataclasses import asdict, is_dataclass
+
+ROOT=Path(__file__).resolve().parents[1]
+if str(ROOT) not in sys.path:sys.path.insert(0,str(ROOT))
+
+
+class UpdateFailure(RuntimeError):
+    def __init__(self,message,model_calls,completed_actions=None):
+        super().__init__(message)
+        self.model_calls=model_calls
+        self.completed_actions=completed_actions
+
+
+def jsonable(obj):
+    if is_dataclass(obj):return asdict(obj)
+    if isinstance(obj,set):return sorted(obj)
+    return str(obj)
+
+
+def token_total(calls):
+    if not isinstance(calls,list):return None
+    total=0
+    for item in calls:
+        n=item.get('output_tokens') if isinstance(item,dict) else None
+        if type(n) is not int or n<0:return None
+        total+=n
+    return total
+
+
+def invalid_action_id(error):
+    if 'invalid Mem0 action id' in error:return True
+    for match in re.finditer(r'Error processing memory action: (\{.*?\}), Error: (\'[^\']*\'|"[^"]*")',error):
+        try: action=ast.literal_eval(match.group(1)); missing=ast.literal_eval(match.group(2))
+        except (ValueError,SyntaxError):continue
+        if isinstance(action,dict) and action.get('event') in ('UPDATE','DELETE') and isinstance(action.get('id'),str) and action['id']==missing:return True
+    return False
+
+
+def scope_from_result(sample,result,seed_id):
+    """Map recorded CASP patch IDs via real segment offsets; no gold scope used."""
+    if not isinstance(result,dict) or not isinstance(result.get('results'),list):return None,'missing_actions'
+    updates=[x for x in result['results'] if isinstance(x,dict) and x.get('event')=='UPDATE']
+    if len(updates)!=1 or updates[0].get('id')!=seed_id:return None,'no_unique_seed_update'
+    patches=updates[0].get('patches')
+    if not isinstance(patches,list) or not patches:return None,'no_recorded_patches'
+    from casp_mem.segmentation.segmenter import segment
+    spans={s.id:s for s in segment(sample['old_memory'])};ids=[]
+    clauses=sample.get('old_clauses')
+    if not isinstance(clauses,list):return None,'invalid_old_clauses'
+    for patch in patches:
+        idx=patch.get('span_id') if isinstance(patch,dict) else None
+        if type(idx) is not int or idx not in spans:return None,'invalid_patch_span'
+        s=spans[idx]
+        # Segment boundaries include separating whitespace; discard only that
+        # whitespace, then require an otherwise exact annotated interval/text.
+        text=sample['old_memory'];start=s.start;end=s.end
+        while start<end and text[start].isspace():start+=1
+        while end>start and text[end-1].isspace():end-=1
+        matches=[c.get('id') for c in clauses if isinstance(c,dict) and c.get('start_char')==start and c.get('end_char_exclusive')==end and c.get('text')==text[start:end]]
+        if len(matches)!=1 or not isinstance(matches[0],str):return None,'non_exact_span_alignment'
+        ids.append(matches[0])
+    if len(ids)!=len(set(ids)):return None,'duplicate_scope'
+    return ids,None
+
+
+def run_sample(sample,method,backend,user_id):
+    """Run a single attempt; failed attempts retain partial evidence for auditing."""
+    record={'sample_id':sample['id'],'method':method,'user_id':user_id,'status':'failed',
+            'guard_rejected':None,'pred_affected_ids':None,'total_output_tokens':None}
+    phase='seed'
+    try:
+        def ask(question):
+            if not isinstance(question,str) or not question.strip():raise ValueError('empty question')
+            hits=backend.search(question,user_id)
+            if not isinstance(hits,list):raise ValueError('invalid retrieval result')
+            answer=backend.answer(question,hits)
+            if not isinstance(answer,str) or not answer.strip():raise ValueError('empty answer')
+            return answer
+        backend.seed(sample['old_memory'],user_id)
+        initial=backend.read(user_id)
+        if not isinstance(initial,list) or len(initial)!=1 or initial[0].get('memory')!=sample['old_memory'] or not initial[0].get('id'):
+            raise ValueError('initial database readback does not match old_memory')
+        seed_id=initial[0]['id'];record['initial_database_readback']=initial
+        phase='qa_invariant_before'
+        question=sample['qa_invariant']['question']
+        record['qa_invariant_before_pred']=ask(question)
+        phase='update'
+        snapshot=backend.snapshot(user_id) if hasattr(backend,'snapshot') else None
+        update_failed=False
+        start=time.perf_counter()
+        try:outcome=backend.update(sample['new_evidence'],user_id)
+        except UpdateFailure as exc:
+            record['model_calls']=exc.model_calls
+            record['total_output_tokens']=token_total(exc.model_calls)
+            if exc.completed_actions is not None:record['completed_actions']=exc.completed_actions
+            if not invalid_action_id(str(exc)):raise
+            record.update(failed_phase='update',error_type=type(exc).__name__,error=str(exc))
+            outcome=None;update_failed=True
+        finally:
+            elapsed=time.perf_counter()-start;record['elapsed_seconds']=elapsed;record['latency_ms']=elapsed*1000
+        if outcome is not None:
+            if not isinstance(outcome,dict):raise ValueError('invalid update outcome')
+            record['result']=outcome.get('result');record['model_calls']=outcome.get('model_calls')
+            record['total_output_tokens']=token_total(record['model_calls'])
+            if outcome.get('error'):record['error']=outcome['error']
+            if method=='casp':
+                guard=outcome.get('guard_rejected')
+                record['guard_rejected']=guard if type(guard) is bool else None
+                record['pred_affected_ids'],record['scope_unavailable_reason']=scope_from_result(sample,record['result'],seed_id)
+                if guard:
+                    update_failed=True
+                    record.update(failed_phase='update',error_type='GuardRejected',error=outcome.get('error') or 'Guard rejected update')
+        if update_failed:
+            if snapshot is None:raise RuntimeError('cannot restore update: snapshot unavailable')
+            backend.restore(user_id,snapshot)
+            record['rollback_applied']=True
+        phase='readback'
+        db=backend.read(user_id)
+        if not isinstance(db,list) or any(not isinstance(x,dict) or not isinstance(x.get('memory'),str) for x in db):raise ValueError('invalid database readback')
+        record['database_readback']=db
+        record['updated_memory']='\n'.join(x['memory'] for x in db)
+        for name,field in (('qa_updated','qa_updated_pred'),('qa_invariant','qa_invariant_after_pred')):
+            phase=field;question=sample[name]['question'];record[field]=ask(question)
+        official=sample.get('source',{}).get('official_qa')
+        if isinstance(official,dict) and isinstance(official.get('question'),str):
+            phase='official_qa_pred';question=official['question'];record[phase]=ask(question)
+        if not update_failed:record['status']='success'
+    except Exception as exc:
+        record.update(failed_phase=phase,error_type=type(exc).__name__,error=str(exc))
+        if phase=='update':
+            try:record['database_readback']=backend.read(user_id)
+            except Exception as read_exc:record.update(readback_error_type=type(read_exc).__name__,readback_error=str(read_exc))
+    return record
+
+
+def _atomic(path,value):
+    path=Path(path);tmp=path.with_name(path.name+'.tmp-'+uuid.uuid4().hex)
+    with tmp.open('w',encoding='utf8') as f:f.write(value);f.flush();os.fsync(f.fileno())
+    os.replace(tmp,path)
+
+
+def _read(path):
+    with Path(path).open(encoding='utf8') as f:return [json.loads(line) for line in f if line.strip()]
+
+
+def run_dataset(samples,method,outdir,backend,spec):
+    """Checkpoint by sample, retrying failures only, with per-attempt user isolation."""
+    outdir=Path(outdir);outdir.mkdir(parents=True,exist_ok=True)
+    ids=[x.get('id') for x in samples]
+    if any(not isinstance(x,str) or not x for x in ids) or len(ids)!=len(set(ids)):raise ValueError('sample IDs must be unique nonempty strings')
+    with (outdir/'.run.lock').open('a') as lock:
+        try:fcntl.flock(lock,fcntl.LOCK_EX|fcntl.LOCK_NB)
+        except BlockingIOError:raise RuntimeError('output directory is already in use')
+        manifest=outdir/'manifest.json'
+        if manifest.exists():
+            if json.loads(manifest.read_text())!=spec:raise ValueError('run manifest differs from current inputs or method')
+        else:_atomic(manifest,json.dumps(spec,ensure_ascii=False,sort_keys=True,indent=2)+'\n')
+        sample_dir=outdir/'samples';sample_dir.mkdir(exist_ok=True)
+        def record_path(sid):return sample_dir/(hashlib.sha256(sid.encode()).hexdigest()+'.json')
+        def snapshot():
+            records=[json.loads(record_path(sid).read_text()) for sid in ids if record_path(sid).exists()]
+            _atomic(outdir/'predictions.jsonl',''.join(json.dumps(x,ensure_ascii=False,default=jsonable)+'\n' for x in records))
+        snapshot()
+        pending=[s for s in samples if not record_path(s['id']).exists() or json.loads(record_path(s['id']).read_text()).get('status')!='success']
+        if pending and callable(backend):backend=backend()
+        for sample in samples:
+            path=record_path(sample['id'])
+            if path.exists():
+                previous=json.loads(path.read_text())
+                if previous.get('sample_id')!=sample['id']:raise ValueError('sample checkpoint ID mismatch')
+                if previous.get('status')=='success':continue
+            user_id='bench-'+uuid.uuid4().hex
+            record=run_sample(sample,method,backend,user_id)
+            with (outdir/'attempts.jsonl').open('a',encoding='utf8') as f:
+                f.write(json.dumps(record,ensure_ascii=False,default=jsonable)+'\n');f.flush();os.fsync(f.fileno())
+            _atomic(path,json.dumps(record,ensure_ascii=False,default=jsonable)+'\n');snapshot()
+            print(json.dumps({'sample_id':sample['id'],'status':record['status'],'failed_phase':record.get('failed_phase')},ensure_ascii=False),flush=True)
+        snapshot()
+        return _read(outdir/'predictions.jsonl')
+
+
+def configure_casp_client(adapter):
+    llm=adapter.pipeline.llm
+    llm.client=llm.client.with_options(timeout=900)
+
+
+class RealBackend:
+    """Mem0/CASP implementation; all communication occurs only on execution."""
+    def __init__(self,method,cfg,outdir):
+        from copy import deepcopy
+        from scripts.run_casp_update import build,import_mem0
+        cfg=deepcopy(cfg);cfg['baseline']=method=='mem0';self.method=method
+        models=cfg['models'];name=models['llm_served_name']
+        if 'qwen3-4b' in name.lower().replace('_','-'):raise ValueError('Qwen3-4B service is prohibited for this task')
+        os.environ.update(NO_PROXY='127.0.0.1,localhost',no_proxy='127.0.0.1,localhost',HF_HUB_OFFLINE='1',TRANSFORMERS_OFFLINE='1',MEM0_TELEMETRY='false',OMP_NUM_THREADS='4',TOKENIZERS_PARALLELISM='false')
+        outdir=Path(outdir);outdir.mkdir(parents=True,exist_ok=True)
+        mem0=import_mem0(cfg,outdir/'mem0_internal')
+        import mem0.memory.main as main
+        main.mem0_dir=str(outdir/'mem0_internal')
+        obj=build(cfg,outdir,mem0);self.memory=obj if method=='mem0' else obj.memory;self.adapter=None if method=='mem0' else obj
+        if self.adapter:configure_casp_client(self.adapter)
+        self.llm=self.memory.llm.client;self.model=name;self._usage=None
+        clients=[self.memory.llm.client]
+        if self.adapter:clients.append(self.adapter.pipeline.llm.client)
+        seen=set()
+        for client in clients:
+            if id(client) in seen:continue
+            seen.add(id(client));self.instrument(client)
+    def instrument(self,client):
+        create=client.chat.completions.create
+        def counted(*args,**kwargs):
+            try:response=create(*args,**kwargs)
+            except Exception:
+                if self._usage is not None:self._usage.append({'output_tokens':None,'status':'error'})
+                raise
+            usage=getattr(response,'usage',None)
+            n=getattr(usage,'completion_tokens',None) if usage is not None else None
+            choice=response.choices[0] if getattr(response,'choices',None) else None
+            truncated=choice is None or getattr(choice,'finish_reason',None)!='stop'
+            if self._usage is not None:
+                item={'output_tokens':n if type(n) is int and n>=0 else None}
+                content=getattr(getattr(choice,'message',None),'content',None)
+                if isinstance(content,str):item['raw_response']=content
+                if truncated:item['status']='truncated'
+                self._usage.append(item)
+            if truncated:raise ValueError('model response truncated or incomplete')
+            return response
+        client.chat.completions.create=counted
+    def seed(self,old,user_id):self.memory.add(old,user_id=user_id,infer=False)
+    def snapshot(self,user_id):
+        from qdrant_client import models
+        store=self.memory.vector_store
+        def collect(client,collection):
+            points=[];offset=None
+            condition=models.Filter(must=[models.FieldCondition(key='user_id',match=models.MatchValue(value=user_id))])
+            while True:
+                page,offset=client.scroll(collection_name=collection,scroll_filter=condition,limit=256,offset=offset,with_payload=True,with_vectors=True)
+                points.extend(page)
+                if offset is None:return points
+        snapshots=[(store.client,store.collection_name,collect(store.client,store.collection_name))]
+        if self.adapter and self.adapter.multi_anchor:
+            anchors=self.adapter.anchors
+            snapshots.append((anchors.client,anchors.collection,collect(anchors.client,anchors.collection)))
+        return snapshots
+    def restore(self,user_id,snapshot):
+        from qdrant_client import models
+        for client,collection,points in snapshot:
+            condition=models.Filter(must=[models.FieldCondition(key='user_id',match=models.MatchValue(value=user_id))])
+            client.delete(collection_name=collection,points_selector=models.FilterSelector(filter=condition),wait=True)
+            if points:
+                client.upsert(collection_name=collection,points=[models.PointStruct(id=p.id,vector=p.vector,payload=p.payload) for p in points],wait=True)
+    def read(self,user_id):return self.memory.get_all(user_id=user_id)['results']
+    def search(self,question,user_id):
+        return self.adapter.search(question,user_id=user_id) if self.adapter else self.memory.search(question,user_id=user_id)['results']
+    def answer(self,question,hits):
+        if not isinstance(hits,list):raise ValueError('invalid retrieved hits')
+        memories=[x['memory'] for x in hits if isinstance(x,dict) and isinstance(x.get('memory'),str)]
+        prompt=('Retrieved memory records (JSON array):\n'+json.dumps(memories,ensure_ascii=False)+'\n\nQuestion: '+question)
+        response=self.llm.chat.completions.create(model=self.model,temperature=0,max_tokens=256,
+            messages=[{'role':'system','content':'Answer using only retrieved memory records. If unknown or conflicting, say so. Give a concise answer.'},{'role':'user','content':prompt}])
+        choice=response.choices[0];answer=choice.message.content
+        if choice.finish_reason!='stop' or not isinstance(answer,str) or not answer.strip():raise ValueError('missing or truncated QA answer')
+        return answer.strip()
+    def update(self,evidence,user_id):
+        from casp_mem.pipeline import Rejected
+        from casp_mem.integration.mem0_adapter import PartialBatchError
+        class ErrorCapture(logging.Handler):
+            def __init__(self):super().__init__(logging.ERROR);self.errors=[]
+            def emit(self,record):self.errors.append(record.getMessage())
+        handler=ErrorCapture();logger=logging.getLogger('mem0');logger.addHandler(handler)
+        self._usage=[]
+        try:
+            result=self.adapter.add(evidence,user_id=user_id) if self.adapter else self.memory.add(evidence,user_id=user_id)
+            if handler.errors:
+                completed=result.get('results') if isinstance(result,dict) else None
+                raise UpdateFailure('Mem0 logged an update error: '+'; '.join(handler.errors),list(self._usage),completed_actions=completed)
+            if not isinstance(result,dict) or not isinstance(result.get('results'),list):
+                raise UpdateFailure('invalid update result',list(self._usage))
+            events=result.get('results',[]) if isinstance(result,dict) else []
+            guarded=any(isinstance(x,dict) and x.get('event')=='RETAIN' and x.get('reason') for x in events) if isinstance(events,list) else False
+            return {'result':result,'model_calls':list(self._usage),'guard_rejected':bool(guarded) if self.adapter else None}
+        except Rejected as exc:
+            if not self.adapter:raise
+            return {'result':None,'model_calls':list(self._usage),'guard_rejected':True,'error':'Rejected: '+str(exc)}
+        except PartialBatchError as exc:
+            if self.adapter and isinstance(exc.cause,Rejected):
+                return {'result':{'results':exc.completed},'model_calls':list(self._usage),'guard_rejected':True,'error':'Rejected: '+str(exc)}
+            raise UpdateFailure(str(exc),list(self._usage),completed_actions=exc.completed) from exc
+        except UpdateFailure:raise
+        except Exception as exc:raise UpdateFailure(str(exc),list(self._usage)) from exc
+        finally:self._usage=None;logger.removeHandler(handler)
+
+
+METHODS={'casp':RealBackend,'mem0':RealBackend}
+
+
+def main():
+    parser=argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--method',required=True,choices=sorted(METHODS))
+    parser.add_argument('--dataset',required=True,type=Path)
+    parser.add_argument('--config',default=str(ROOT/'config/casp_mem.yaml'),type=Path)
+    parser.add_argument('--output-dir',required=True,type=Path)
+    args=parser.parse_args()
+    from casp_mem.config import load_config
+    cfg=load_config(args.config);data=args.dataset.read_bytes();samples=_read(args.dataset)
+    spec={'schema_version':1,'method':args.method,'dataset_sha256':hashlib.sha256(data).hexdigest(),
+          'config_sha256':hashlib.sha256(json.dumps(cfg,ensure_ascii=False,sort_keys=True).encode()).hexdigest(),
+          'runner_sha256':hashlib.sha256(Path(__file__).read_bytes()).hexdigest(),
+          'adapter_sha256':hashlib.sha256((ROOT/'casp_mem/integration/mem0_adapter.py').read_bytes()).hexdigest()}
+    # Check manifest before initializing local models or connecting services.
+    manifest=args.output_dir/'manifest.json'
+    if manifest.exists() and json.loads(manifest.read_text())!=spec:raise ValueError('run manifest differs from current inputs or method')
+    backend=lambda:METHODS[args.method](args.method,cfg,args.output_dir)
+    records=run_dataset(samples,args.method,args.output_dir,backend,spec)
+    failed=sum(x['status']!='success' for x in records)
+    print(json.dumps({'samples':len(samples),'success':len(records)-failed,'failed':failed,'output':str(args.output_dir/'predictions.jsonl')},ensure_ascii=False))
+    if failed:raise SystemExit(1)
+if __name__=='__main__':main()

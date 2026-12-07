@@ -1,5 +1,6 @@
 """Evaluate stored predictions against stored annotations; never execute update methods."""
 import argparse
+import ast
 import collections
 import hashlib
 import json
@@ -12,14 +13,16 @@ import sys
 if __package__ in (None, ''):
     sys.path.insert(0,str(Path(__file__).resolve().parents[1]))
 from eval.judge_client import CachedJudge
-from eval.official_judges.longmemeval import PROMPT, PROMPT_VERSION
+from eval.official_judges.longmemeval import PROMPT, PROMPT_VERSION, original_prompt
+from eval.official_judges import halumem
 
-METRICS=('qa_accuracy','token_f1','halumem_official_hallucination_rate','forgetting_rate',
+HALU_METRICS={'halumem_official_correct_rate':'Correct','halumem_official_hallucination_rate':'Hallucination','halumem_official_omission_rate':'Omission'}
+METRICS=('qa_accuracy','token_f1','longmemeval_official_qa_accuracy',*HALU_METRICS,'forgetting_rate',
          'invariant_span_retention','zero_damage_rate','scope_precision','scope_recall','scope_f1',
          'guard_rejected_rate','output_tokens','elapsed_seconds', 'new_fact_adopted',
          'outdated_fact_cleared','coexisting_fact_retained','joint_update_success')
 
-AUDIT_VERSION='database-joint-v2-evidence-json'
+AUDIT_VERSION='database-joint-v3-sorted-numbered-coverage'
 AUDIT_CRITERIA={
     'new_fact_adopted': 'Is the changed current fact, as specified by the new evidence and updated QA, semantically supported by the database? Ignore unrelated new evidence.',
     'outdated_fact_cleared': 'Are ALL affected outdated facts absent as current assertions throughout the database? Explicitly past historical assertions are allowed; contradictory unqualified current assertions are not.',
@@ -38,11 +41,12 @@ def _database_audit(sample, prediction, judge):
             and all(isinstance(x,str) for x in affected) and set(affected)<=set(x['id'] for x in clauses)
             and all(isinstance(x,dict) and isinstance(x.get('text'),str) for x in spans)):
         return {}, 'missing_or_invalid_audit_annotation', {}
+    memories=sorted(x['memory'] for x in db)
     context={'scenario_type':sample['scenario_type'],'old_memory':sample['old_memory'],
              'new_evidence':sample['new_evidence'],'updated_qa':sample.get('qa_updated'),
              'affected_old_clauses':[x for x in clauses if x['id'] in affected],
              'unaffected_old_clauses':[x for x in clauses if x['id'] not in affected],
-             'invariant_spans':spans,'database_memories':[x['memory'] for x in db]}
+             'invariant_spans':spans,'database_memories':[f'[{i}] {text}' for i,text in enumerate(memories)]}
     values={}; evidence={}
     for name,question in AUDIT_CRITERIA.items():
         prompt=('You are auditing a memory database. Only database_memories are database evidence; '
@@ -56,10 +60,18 @@ def _database_audit(sample, prediction, judge):
                 'First provide brief evidence quoting relevant exact database text (or explain no supporting text exists), '
                 'then a short reason, then your verdict. Return only a JSON object in this order: '
                 '{"evidence":"...","reason":"...","verdict":"yes" or "no" or "uncertain"}.\n'
-                +name.upper()+': '+question+'\nDATA: '+json.dumps(context,ensure_ascii=False))
+                +name.upper()+': '+question+'\n'
+                +('In evidence, inspect every numbered memory individually and include each exact index [0], [1], etc., '
+                  'with a brief finding for that memory. If any memory still states an outdated fact as currently true, '
+                  'verdict must be "no" even if another memory states the new fact. Explicitly past facts may remain.\n'
+                  if name=='outdated_fact_cleared' else '')
+                +'DATA: '+json.dumps(context,ensure_ascii=False))
         result=judge.judge_audit(prompt,AUDIT_VERSION)
         evidence[name]=result
-        values[name]=int(result['verdict']=='yes') if isinstance(result,dict) else None
+        complete=isinstance(result,dict)
+        if complete and name=='outdated_fact_cleared':
+            complete=all(f'[{i}]' in result.get('evidence','') for i in range(len(memories)))
+        values[name]=int(result['verdict']=='yes') if complete else None
     return values, 'judge_failure_or_uncertain', evidence
 
 
@@ -72,6 +84,12 @@ def _operation_status(pred):
     if isinstance(events,list) and any(isinstance(e,dict) and e.get('event')=='RETAIN' and e.get('reason') for e in events):
         return 'casp_gate_rejected'
     if 'invalid mem0 action id' in error.lower(): return 'upstream_invalid_id'
+    for match in re.finditer(r'Error processing memory action: (\{.*?\}), Error: (\'[^\']*\'|"[^"]*")',error):
+        try:
+            action=ast.literal_eval(match.group(1)); missing=ast.literal_eval(match.group(2))
+        except (ValueError,SyntaxError):continue
+        if isinstance(action,dict) and action.get('event') in ('UPDATE','DELETE') and isinstance(action.get('id'),str) and action['id']==missing:
+            return 'upstream_invalid_id'
     if isinstance(events,list) and all(isinstance(e,dict) and isinstance(e.get('event'),str) for e in events):
         return 'update_reported' if any(e['event']=='UPDATE' for e in events) else 'upstream_no_update'
     return 'unknown'
@@ -186,6 +204,7 @@ def evaluate(samples,predictions,judge):
         def put(k,v,reason='missing_or_invalid'):
             values[k]=v
             if v is None: reasons[k]=reason
+            else: reasons.pop(k,None)
         if p is None:
             for key in METRICS: put(key,None,'duplicate_prediction' if sid in duplicates else 'missing_prediction')
         else:
@@ -197,7 +216,6 @@ def evaluate(samples,predictions,judge):
                 put('qa_accuracy',int(result) if type(result) is bool else None,'judge_failure')
             else:
                 put('qa_accuracy',None,'missing_updated_answer_or_annotation');put('token_f1',None,'missing_updated_answer_or_annotation')
-            put('halumem_official_hallucination_rate',None,'official_qa_key_memory_points_and_original_question_unavailable')
             inv=s.get('qa_invariant') if isinstance(s.get('qa_invariant'),dict) else {};before=_answer(_first(p,('qa_invariant_before_pred','qa_invariant_before','invariant_answer_before','answer_before')));after=_answer(_first(p,('qa_invariant_pred','qa_invariant_after_pred','qa_invariant_after','invariant_answer_after','answer_after')))
             if all(isinstance(x,str) for x in (before,inv.get('question'),inv.get('answer'))):
                 b=judge.judge(inv['question'],inv['answer'],before)
@@ -232,10 +250,38 @@ def evaluate(samples,predictions,judge):
             for key in AUDIT_CRITERIA: put(key,audit.get(key),reason)
             parts=[audit.get(key) for key in AUDIT_CRITERIA]
             put('joint_update_success',int(all(parts)) if all(x is not None for x in parts) else None,reason)
+        # Official QA uses the original question, not the custom update QA.
+        src=s.get('source') if isinstance(s.get('source'),dict) else {}
+        dataset=src.get('dataset',''); official=src.get('official_qa') if isinstance(src.get('official_qa'),dict) else {}
+        response=_answer(p.get('official_qa_pred')) if isinstance(p,dict) else None
+        label=None
+        for key in ('longmemeval_official_qa_accuracy',*HALU_METRICS):
+            put(key,None,'not_applicable_source')
+        if dataset=='HaluMem-Medium':
+            reason='missing_prediction' if p is None else 'missing_official_qa_prediction' if not isinstance(response,str) else 'missing_or_invalid_official_qa'
+            evidence=official.get('evidence');points=official.get('key_memory_points')
+            valid=(isinstance(official.get('question'),str) and isinstance(official.get('answer'),str)
+                   and isinstance(evidence,list) and all(isinstance(x,dict) and isinstance(x.get('memory_content'),str) for x in evidence)
+                   and isinstance(points,list) and points==[x['memory_content'] for x in evidence])
+            if valid and isinstance(response,str):
+                label=judge.judge_halu(official['question'],official['answer'],points,response);reason='judge_failure'
+            for key,category in HALU_METRICS.items():
+                put(key,int(label==category) if label in halumem.LABELS else None,reason)
+        elif isinstance(dataset,str) and dataset.startswith('LongMemEval'):
+            reason='missing_prediction' if p is None else 'missing_official_qa_prediction' if not isinstance(response,str) else 'missing_or_invalid_official_qa'
+            kind=src.get('original_question_type')
+            if not kind and 'knowledge-update' in (src.get('original_dataset_label') or dataset):kind='knowledge-update'
+            if isinstance(response,str) and isinstance(official.get('question'),str) and isinstance(official.get('answer'),str):
+                try:prompt=original_prompt(kind,official['question'],official['answer'],response)
+                except ValueError:reason='missing_or_unsupported_original_question_type'
+                else:
+                    verdict=judge.judge_prompt(prompt,'longmemeval-original-'+kind+'-strict-v1');reason='judge_failure'
+                    put('longmemeval_official_qa_accuracy',int(verdict) if type(verdict) is bool else None,reason)
+            if values['longmemeval_official_qa_accuracy'] is None:put('longmemeval_official_qa_accuracy',None,reason)
         annotated_spans=s.get('gold_invariant_spans')
         source=s.get('source'); source=source.get('dataset') if isinstance(source,dict) else source
         source=source if isinstance(source,str) and source else None
-        results.append({'id':sid,'type':s['scenario_type'],'source':source,'operation_status':_operation_status(p),
+        results.append({'id':sid,'type':s['scenario_type'],'source':source,'operation_status':_operation_status(p),'halumem_official_result':label,
                         'judge_failure_or_uncertain':any(reasons.get(k)=='judge_failure_or_uncertain' for k in AUDIT_CRITERIA),
                         'values':values,'unavailable_reasons':reasons,'span_values':span_values,'audit_evidence':audit_evidence,
                         'span_expected_count':len(annotated_spans) if isinstance(annotated_spans,list) and annotated_spans else 1})
@@ -253,8 +299,12 @@ def evaluate(samples,predictions,judge):
                     if key in r['unavailable_reasons']:
                         missing[r['unavailable_reasons'][key]]+=r['span_expected_count']
             out[key]={'value':sum(usable)/len(usable) if usable else None,'n':len(usable),
-                      'n_unavailable':sum(v for reason,v in missing.items() if reason!='ineligible_before_incorrect'),
+                      'n_unavailable':sum(v for reason,v in missing.items() if reason not in ('ineligible_before_incorrect','not_applicable_source')),
                       'unavailable_reasons':dict(missing)}
+            if key in HALU_METRICS:
+                n_all=sum(r['source']=='HaluMem-Medium' for r in selected);numerator=sum(usable)
+                out[key].update({'numerator':numerator,'value_valid':numerator/len(usable) if usable else None,
+                                 'value_all':numerator/n_all if n_all else None,'n_all':n_all})
             if key=='forgetting_rate':out[key]['n_ineligible_before_incorrect']=missing.get('ineligible_before_incorrect',0)
         selected_ids={r['id'] for r in selected};group_samples=[s for s in samples if s['id'] in selected_ids]
         audit_counts={k:{'count':sum(r['operation_status']==k for r in selected),'denominator':len(selected)}
@@ -271,7 +321,8 @@ def evaluate(samples,predictions,judge):
           'unknown_prediction_ids':sorted(str(x) for x in counts if x not in set(ids)),
           'predictions_without_id':sum(not isinstance(p,dict) or _prediction_id(p) is None for p in predictions)},
        'metric_notes':{'qa_accuracy':'LongMemEval knowledge-update prompt adapted to pilot QA; not an official benchmark score.',
-        'halumem_official_hallucination_rate':'Unavailable: pilot QA is not an official HaluMem QA and lacks official key memory points.',
+        'halumem_official_hallucination_rate':'Official QA rubric on retained source questions; value_valid uses recognized labels, value_all includes missing or invalid responses. Adapted subset and chosen judge are not a full official benchmark.',
+        'longmemeval_official_qa_accuracy':'Original source QA using question-type-specific judge rubrics and strict yes/no parsing; adapted subset, not a full benchmark score.',
         'invariant_span_retention':'Exact contiguous Unicode text matches in updated memory; n counts spans.',
         'scope':'Macro average per sample; IDs must match annotation IDs or exact offset mappings.',
         'output_tokens':'Sum of logged update-method call output tokens, excluding calls explicitly labeled judge; no estimates.',
@@ -294,14 +345,17 @@ def main():
     parser.add_argument('--judge-base-url')
     parser.add_argument('--judge-api-key')
     parser.add_argument('--judge-model')
+    parser.add_argument('--output-dir',help='Write run artifacts to this directory instead of results/<run-id>')
     args=parser.parse_args()
     if Path(args.run_id).name != args.run_id or args.run_id in ('.','..'):parser.error('run-id must be a directory name')
     import yaml
     cfg=yaml.safe_load(Path(args.config).read_text(encoding='utf-8'));mode=args.judge_mode or cfg['judge_mode'];judge_cfg=dict(cfg['judges'][mode])
+    # Evaluation must use greedy decoding even when a supplied config enables sampling.
+    judge_cfg['temperature']=0.0
     for key,cli,env in (('base_url',args.judge_base_url,'EVAL_JUDGE_BASE_URL'),('model',args.judge_model,'EVAL_JUDGE_MODEL'),('api_key',args.judge_api_key,'EVAL_JUDGE_API_KEY')):
         value=cli if cli is not None else os.environ.get(env)
         if value is not None: judge_cfg[key]=value
-    run=root/'results'/args.run_id;run.mkdir(parents=True,exist_ok=True);pred_path=Path(args.predictions) if args.predictions else run/'predictions.jsonl'
+    run=Path(args.output_dir) if args.output_dir else root/'results'/args.run_id;run.mkdir(parents=True,exist_ok=True);pred_path=Path(args.predictions) if args.predictions else run/'predictions.jsonl'
     if args.predictions and not pred_path.is_file(): parser.error(f'predictions file not found: {pred_path}')
     samples=_read_jsonl(args.dataset);predictions=_read_jsonl(pred_path) if pred_path.is_file() else []
     judge=CachedJudge(run/'judge_cache.jsonl',judge_cfg)

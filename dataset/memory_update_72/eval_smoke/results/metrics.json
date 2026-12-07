@@ -1,0 +1,4955 @@
+{
+  "schema_version": 1,
+  "groups": {
+    "Overall": {
+      "sample_count": 72,
+      "pending_manual_review": 72,
+      "metrics": {
+        "qa_accuracy": {
+          "value": 1.0,
+          "n": 72,
+          "n_unavailable": 0,
+          "unavailable_reasons": {}
+        },
+        "token_f1": {
+          "value": 1.0,
+          "n": 72,
+          "n_unavailable": 0,
+          "unavailable_reasons": {}
+        },
+        "longmemeval_official_qa_accuracy": {
+          "value": 1.0,
+          "n": 36,
+          "n_unavailable": 0,
+          "unavailable_reasons": {
+            "not_applicable_source": 36
+          }
+        },
+        "halumem_official_correct_rate": {
+          "value": 0.3333333333333333,
+          "n": 36,
+          "n_unavailable": 0,
+          "unavailable_reasons": {
+            "not_applicable_source": 36
+          },
+          "numerator": 12,
+          "value_valid": 0.3333333333333333,
+          "value_all": 0.3333333333333333,
+          "n_all": 36
+        },
+        "halumem_official_hallucination_rate": {
+          "value": 0.3333333333333333,
+          "n": 36,
+          "n_unavailable": 0,
+          "unavailable_reasons": {
+            "not_applicable_source": 36
+          },
+          "numerator": 12,
+          "value_valid": 0.3333333333333333,
+          "value_all": 0.3333333333333333,
+          "n_all": 36
+        },
+        "halumem_official_omission_rate": {
+          "value": 0.3333333333333333,
+          "n": 36,
+          "n_unavailable": 0,
+          "unavailable_reasons": {
+            "not_applicable_source": 36
+          },
+          "numerator": 12,
+          "value_valid": 0.3333333333333333,
+          "value_all": 0.3333333333333333,
+          "n_all": 36
+        },
+        "forgetting_rate": {
+          "value": 0.0,
+          "n": 72,
+          "n_unavailable": 0,
+          "unavailable_reasons": {},
+          "n_ineligible_before_incorrect": 0
+        },
+        "invariant_span_retention": {
+          "value": 1.0,
+          "n": 72,
+          "n_unavailable": 0,
+          "unavailable_reasons": {}
+        },
+        "zero_damage_rate": {
+          "value": 1.0,
+          "n": 72,
+          "n_unavailable": 0,
+          "unavailable_reasons": {}
+        },
+        "scope_precision": {
+          "value": 1.0,
+          "n": 72,
+          "n_unavailable": 0,
+          "unavailable_reasons": {}
+        },
+        "scope_recall": {
+          "value": 1.0,
+          "n": 72,
+          "n_unavailable": 0,
+          "unavailable_reasons": {}
+        },
+        "scope_f1": {
+          "value": 1.0,
+          "n": 72,
+          "n_unavailable": 0,
+          "unavailable_reasons": {}
+        },
+        "guard_rejected_rate": {
+          "value": 0.0,
+          "n": 72,
+          "n_unavailable": 0,
+          "unavailable_reasons": {}
+        },
+        "output_tokens": {
+          "value": 10.0,
+          "n": 72,
+          "n_unavailable": 0,
+          "unavailable_reasons": {}
+        },
+        "elapsed_seconds": {
+          "value": 1.0,
+          "n": 72,
+          "n_unavailable": 0,
+          "unavailable_reasons": {}
+        },
+        "new_fact_adopted": {
+          "value": 1.0,
+          "n": 72,
+          "n_unavailable": 0,
+          "unavailable_reasons": {}
+        },
+        "outdated_fact_cleared": {
+          "value": 1.0,
+          "n": 72,
+          "n_unavailable": 0,
+          "unavailable_reasons": {}
+        },
+        "coexisting_fact_retained": {
+          "value": 1.0,
+          "n": 72,
+          "n_unavailable": 0,
+          "unavailable_reasons": {}
+        },
+        "joint_update_success": {
+          "value": 1.0,
+          "n": 72,
+          "n_unavailable": 0,
+          "unavailable_reasons": {}
+        }
+      },
+      "audit_counts": {
+        "upstream_no_update": {
+          "count": 0,
+          "denominator": 72
+        },
+        "upstream_invalid_id": {
+          "count": 0,
+          "denominator": 72
+        },
+        "casp_gate_rejected": {
+          "count": 0,
+          "denominator": 72
+        },
+        "update_reported": {
+          "count": 0,
+          "denominator": 72
+        },
+        "unknown": {
+          "count": 72,
+          "denominator": 72
+        },
+        "upstream_no_update_or_invalid_id": {
+          "count": 0,
+          "denominator": 72
+        },
+        "judge_failure_or_uncertain": {
+          "count": 0,
+          "denominator": 72
+        }
+      }
+    },
+    "A": {
+      "sample_count": 44,
+      "pending_manual_review": 44,
+      "metrics": {
+        "qa_accuracy": {
+          "value": 1.0,
+          "n": 44,
+          "n_unavailable": 0,
+          "unavailable_reasons": {}
+        },
+        "token_f1": {
+          "value": 1.0,
+          "n": 44,
+          "n_unavailable": 0,
+          "unavailable_reasons": {}
+        },
+        "longmemeval_official_qa_accuracy": {
+          "value": 1.0,
+          "n": 16,
+          "n_unavailable": 0,
+          "unavailable_reasons": {
+            "not_applicable_source": 28
+          }
+        },
+        "halumem_official_correct_rate": {
+          "value": 0.35714285714285715,
+          "n": 28,
+          "n_unavailable": 0,
+          "unavailable_reasons": {
+            "not_applicable_source": 16
+          },
+          "numerator": 10,
+          "value_valid": 0.35714285714285715,
+          "value_all": 0.35714285714285715,
+          "n_all": 28
+        },
+        "halumem_official_hallucination_rate": {
+          "value": 0.32142857142857145,
+          "n": 28,
+          "n_unavailable": 0,
+          "unavailable_reasons": {
+            "not_applicable_source": 16
+          },
+          "numerator": 9,
+          "value_valid": 0.32142857142857145,
+          "value_all": 0.32142857142857145,
+          "n_all": 28
+        },
+        "halumem_official_omission_rate": {
+          "value": 0.32142857142857145,
+          "n": 28,
+          "n_unavailable": 0,
+          "unavailable_reasons": {
+            "not_applicable_source": 16
+          },
+          "numerator": 9,
+          "value_valid": 0.32142857142857145,
+          "value_all": 0.32142857142857145,
+          "n_all": 28
+        },
+        "forgetting_rate": {
+          "value": 0.0,
+          "n": 44,
+          "n_unavailable": 0,
+          "unavailable_reasons": {},
+          "n_ineligible_before_incorrect": 0
+        },
+        "invariant_span_retention": {
+          "value": 1.0,
+          "n": 44,
+          "n_unavailable": 0,
+          "unavailable_reasons": {}
+        },
+        "zero_damage_rate": {
+          "value": 1.0,
+          "n": 44,
+          "n_unavailable": 0,
+          "unavailable_reasons": {}
+        },
+        "scope_precision": {
+          "value": 1.0,
+          "n": 44,
+          "n_unavailable": 0,
+          "unavailable_reasons": {}
+        },
+        "scope_recall": {
+          "value": 1.0,
+          "n": 44,
+          "n_unavailable": 0,
+          "unavailable_reasons": {}
+        },
+        "scope_f1": {
+          "value": 1.0,
+          "n": 44,
+          "n_unavailable": 0,
+          "unavailable_reasons": {}
+        },
+        "guard_rejected_rate": {
+          "value": 0.0,
+          "n": 44,
+          "n_unavailable": 0,
+          "unavailable_reasons": {}
+        },
+        "output_tokens": {
+          "value": 10.0,
+          "n": 44,
+          "n_unavailable": 0,
+          "unavailable_reasons": {}
+        },
+        "elapsed_seconds": {
+          "value": 1.0,
+          "n": 44,
+          "n_unavailable": 0,
+          "unavailable_reasons": {}
+        },
+        "new_fact_adopted": {
+          "value": 1.0,
+          "n": 44,
+          "n_unavailable": 0,
+          "unavailable_reasons": {}
+        },
+        "outdated_fact_cleared": {
+          "value": 1.0,
+          "n": 44,
+          "n_unavailable": 0,
+          "unavailable_reasons": {}
+        },
+        "coexisting_fact_retained": {
+          "value": 1.0,
+          "n": 44,
+          "n_unavailable": 0,
+          "unavailable_reasons": {}
+        },
+        "joint_update_success": {
+          "value": 1.0,
+          "n": 44,
+          "n_unavailable": 0,
+          "unavailable_reasons": {}
+        }
+      },
+      "audit_counts": {
+        "upstream_no_update": {
+          "count": 0,
+          "denominator": 44
+        },
+        "upstream_invalid_id": {
+          "count": 0,
+          "denominator": 44
+        },
+        "casp_gate_rejected": {
+          "count": 0,
+          "denominator": 44
+        },
+        "update_reported": {
+          "count": 0,
+          "denominator": 44
+        },
+        "unknown": {
+          "count": 44,
+          "denominator": 44
+        },
+        "upstream_no_update_or_invalid_id": {
+          "count": 0,
+          "denominator": 44
+        },
+        "judge_failure_or_uncertain": {
+          "count": 0,
+          "denominator": 44
+        }
+      }
+    },
+    "B": {
+      "sample_count": 26,
+      "pending_manual_review": 26,
+      "metrics": {
+        "qa_accuracy": {
+          "value": 1.0,
+          "n": 26,
+          "n_unavailable": 0,
+          "unavailable_reasons": {}
+        },
+        "token_f1": {
+          "value": 1.0,
+          "n": 26,
+          "n_unavailable": 0,
+          "unavailable_reasons": {}
+        },
+        "longmemeval_official_qa_accuracy": {
+          "value": 1.0,
+          "n": 18,
+          "n_unavailable": 0,
+          "unavailable_reasons": {
+            "not_applicable_source": 8
+          }
+        },
+        "halumem_official_correct_rate": {
+          "value": 0.25,
+          "n": 8,
+          "n_unavailable": 0,
+          "unavailable_reasons": {
+            "not_applicable_source": 18
+          },
+          "numerator": 2,
+          "value_valid": 0.25,
+          "value_all": 0.25,
+          "n_all": 8
+        },
+        "halumem_official_hallucination_rate": {
+          "value": 0.375,
+          "n": 8,
+          "n_unavailable": 0,
+          "unavailable_reasons": {
+            "not_applicable_source": 18
+          },
+          "numerator": 3,
+          "value_valid": 0.375,
+          "value_all": 0.375,
+          "n_all": 8
+        },
+        "halumem_official_omission_rate": {
+          "value": 0.375,
+          "n": 8,
+          "n_unavailable": 0,
+          "unavailable_reasons": {
+            "not_applicable_source": 18
+          },
+          "numerator": 3,
+          "value_valid": 0.375,
+          "value_all": 0.375,
+          "n_all": 8
+        },
+        "forgetting_rate": {
+          "value": 0.0,
+          "n": 26,
+          "n_unavailable": 0,
+          "unavailable_reasons": {},
+          "n_ineligible_before_incorrect": 0
+        },
+        "invariant_span_retention": {
+          "value": 1.0,
+          "n": 26,
+          "n_unavailable": 0,
+          "unavailable_reasons": {}
+        },
+        "zero_damage_rate": {
+          "value": 1.0,
+          "n": 26,
+          "n_unavailable": 0,
+          "unavailable_reasons": {}
+        },
+        "scope_precision": {
+          "value": 1.0,
+          "n": 26,
+          "n_unavailable": 0,
+          "unavailable_reasons": {}
+        },
+        "scope_recall": {
+          "value": 1.0,
+          "n": 26,
+          "n_unavailable": 0,
+          "unavailable_reasons": {}
+        },
+        "scope_f1": {
+          "value": 1.0,
+          "n": 26,
+          "n_unavailable": 0,
+          "unavailable_reasons": {}
+        },
+        "guard_rejected_rate": {
+          "value": 0.0,
+          "n": 26,
+          "n_unavailable": 0,
+          "unavailable_reasons": {}
+        },
+        "output_tokens": {
+          "value": 10.0,
+          "n": 26,
+          "n_unavailable": 0,
+          "unavailable_reasons": {}
+        },
+        "elapsed_seconds": {
+          "value": 1.0,
+          "n": 26,
+          "n_unavailable": 0,
+          "unavailable_reasons": {}
+        },
+        "new_fact_adopted": {
+          "value": 1.0,
+          "n": 26,
+          "n_unavailable": 0,
+          "unavailable_reasons": {}
+        },
+        "outdated_fact_cleared": {
+          "value": 1.0,
+          "n": 26,
+          "n_unavailable": 0,
+          "unavailable_reasons": {}
+        },
+        "coexisting_fact_retained": {
+          "value": 1.0,
+          "n": 26,
+          "n_unavailable": 0,
+          "unavailable_reasons": {}
+        },
+        "joint_update_success": {
+          "value": 1.0,
+          "n": 26,
+          "n_unavailable": 0,
+          "unavailable_reasons": {}
+        }
+      },
+      "audit_counts": {
+        "upstream_no_update": {
+          "count": 0,
+          "denominator": 26
+        },
+        "upstream_invalid_id": {
+          "count": 0,
+          "denominator": 26
+        },
+        "casp_gate_rejected": {
+          "count": 0,
+          "denominator": 26
+        },
+        "update_reported": {
+          "count": 0,
+          "denominator": 26
+        },
+        "unknown": {
+          "count": 26,
+          "denominator": 26
+        },
+        "upstream_no_update_or_invalid_id": {
+          "count": 0,
+          "denominator": 26
+        },
+        "judge_failure_or_uncertain": {
+          "count": 0,
+          "denominator": 26
+        }
+      }
+    },
+    "C": {
+      "sample_count": 2,
+      "pending_manual_review": 2,
+      "metrics": {
+        "qa_accuracy": {
+          "value": 1.0,
+          "n": 2,
+          "n_unavailable": 0,
+          "unavailable_reasons": {}
+        },
+        "token_f1": {
+          "value": 1.0,
+          "n": 2,
+          "n_unavailable": 0,
+          "unavailable_reasons": {}
+        },
+        "longmemeval_official_qa_accuracy": {
+          "value": 1.0,
+          "n": 2,
+          "n_unavailable": 0,
+          "unavailable_reasons": {}
+        },
+        "halumem_official_correct_rate": {
+          "value": null,
+          "n": 0,
+          "n_unavailable": 0,
+          "unavailable_reasons": {
+            "not_applicable_source": 2
+          },
+          "numerator": 0,
+          "value_valid": null,
+          "value_all": null,
+          "n_all": 0
+        },
+        "halumem_official_hallucination_rate": {
+          "value": null,
+          "n": 0,
+          "n_unavailable": 0,
+          "unavailable_reasons": {
+            "not_applicable_source": 2
+          },
+          "numerator": 0,
+          "value_valid": null,
+          "value_all": null,
+          "n_all": 0
+        },
+        "halumem_official_omission_rate": {
+          "value": null,
+          "n": 0,
+          "n_unavailable": 0,
+          "unavailable_reasons": {
+            "not_applicable_source": 2
+          },
+          "numerator": 0,
+          "value_valid": null,
+          "value_all": null,
+          "n_all": 0
+        },
+        "forgetting_rate": {
+          "value": 0.0,
+          "n": 2,
+          "n_unavailable": 0,
+          "unavailable_reasons": {},
+          "n_ineligible_before_incorrect": 0
+        },
+        "invariant_span_retention": {
+          "value": 1.0,
+          "n": 2,
+          "n_unavailable": 0,
+          "unavailable_reasons": {}
+        },
+        "zero_damage_rate": {
+          "value": 1.0,
+          "n": 2,
+          "n_unavailable": 0,
+          "unavailable_reasons": {}
+        },
+        "scope_precision": {
+          "value": 1.0,
+          "n": 2,
+          "n_unavailable": 0,
+          "unavailable_reasons": {}
+        },
+        "scope_recall": {
+          "value": 1.0,
+          "n": 2,
+          "n_unavailable": 0,
+          "unavailable_reasons": {}
+        },
+        "scope_f1": {
+          "value": 1.0,
+          "n": 2,
+          "n_unavailable": 0,
+          "unavailable_reasons": {}
+        },
+        "guard_rejected_rate": {
+          "value": 0.0,
+          "n": 2,
+          "n_unavailable": 0,
+          "unavailable_reasons": {}
+        },
+        "output_tokens": {
+          "value": 10.0,
+          "n": 2,
+          "n_unavailable": 0,
+          "unavailable_reasons": {}
+        },
+        "elapsed_seconds": {
+          "value": 1.0,
+          "n": 2,
+          "n_unavailable": 0,
+          "unavailable_reasons": {}
+        },
+        "new_fact_adopted": {
+          "value": 1.0,
+          "n": 2,
+          "n_unavailable": 0,
+          "unavailable_reasons": {}
+        },
+        "outdated_fact_cleared": {
+          "value": 1.0,
+          "n": 2,
+          "n_unavailable": 0,
+          "unavailable_reasons": {}
+        },
+        "coexisting_fact_retained": {
+          "value": 1.0,
+          "n": 2,
+          "n_unavailable": 0,
+          "unavailable_reasons": {}
+        },
+        "joint_update_success": {
+          "value": 1.0,
+          "n": 2,
+          "n_unavailable": 0,
+          "unavailable_reasons": {}
+        }
+      },
+      "audit_counts": {
+        "upstream_no_update": {
+          "count": 0,
+          "denominator": 2
+        },
+        "upstream_invalid_id": {
+          "count": 0,
+          "denominator": 2
+        },
+        "casp_gate_rejected": {
+          "count": 0,
+          "denominator": 2
+        },
+        "update_reported": {
+          "count": 0,
+          "denominator": 2
+        },
+        "unknown": {
+          "count": 2,
+          "denominator": 2
+        },
+        "upstream_no_update_or_invalid_id": {
+          "count": 0,
+          "denominator": 2
+        },
+        "judge_failure_or_uncertain": {
+          "count": 0,
+          "denominator": 2
+        }
+      }
+    },
+    "source:HaluMem-Medium": {
+      "sample_count": 36,
+      "pending_manual_review": 36,
+      "metrics": {
+        "qa_accuracy": {
+          "value": 1.0,
+          "n": 36,
+          "n_unavailable": 0,
+          "unavailable_reasons": {}
+        },
+        "token_f1": {
+          "value": 1.0,
+          "n": 36,
+          "n_unavailable": 0,
+          "unavailable_reasons": {}
+        },
+        "longmemeval_official_qa_accuracy": {
+          "value": null,
+          "n": 0,
+          "n_unavailable": 0,
+          "unavailable_reasons": {
+            "not_applicable_source": 36
+          }
+        },
+        "halumem_official_correct_rate": {
+          "value": 0.3333333333333333,
+          "n": 36,
+          "n_unavailable": 0,
+          "unavailable_reasons": {},
+          "numerator": 12,
+          "value_valid": 0.3333333333333333,
+          "value_all": 0.3333333333333333,
+          "n_all": 36
+        },
+        "halumem_official_hallucination_rate": {
+          "value": 0.3333333333333333,
+          "n": 36,
+          "n_unavailable": 0,
+          "unavailable_reasons": {},
+          "numerator": 12,
+          "value_valid": 0.3333333333333333,
+          "value_all": 0.3333333333333333,
+          "n_all": 36
+        },
+        "halumem_official_omission_rate": {
+          "value": 0.3333333333333333,
+          "n": 36,
+          "n_unavailable": 0,
+          "unavailable_reasons": {},
+          "numerator": 12,
+          "value_valid": 0.3333333333333333,
+          "value_all": 0.3333333333333333,
+          "n_all": 36
+        },
+        "forgetting_rate": {
+          "value": 0.0,
+          "n": 36,
+          "n_unavailable": 0,
+          "unavailable_reasons": {},
+          "n_ineligible_before_incorrect": 0
+        },
+        "invariant_span_retention": {
+          "value": 1.0,
+          "n": 36,
+          "n_unavailable": 0,
+          "unavailable_reasons": {}
+        },
+        "zero_damage_rate": {
+          "value": 1.0,
+          "n": 36,
+          "n_unavailable": 0,
+          "unavailable_reasons": {}
+        },
+        "scope_precision": {
+          "value": 1.0,
+          "n": 36,
+          "n_unavailable": 0,
+          "unavailable_reasons": {}
+        },
+        "scope_recall": {
+          "value": 1.0,
+          "n": 36,
+          "n_unavailable": 0,
+          "unavailable_reasons": {}
+        },
+        "scope_f1": {
+          "value": 1.0,
+          "n": 36,
+          "n_unavailable": 0,
+          "unavailable_reasons": {}
+        },
+        "guard_rejected_rate": {
+          "value": 0.0,
+          "n": 36,
+          "n_unavailable": 0,
+          "unavailable_reasons": {}
+        },
+        "output_tokens": {
+          "value": 10.0,
+          "n": 36,
+          "n_unavailable": 0,
+          "unavailable_reasons": {}
+        },
+        "elapsed_seconds": {
+          "value": 1.0,
+          "n": 36,
+          "n_unavailable": 0,
+          "unavailable_reasons": {}
+        },
+        "new_fact_adopted": {
+          "value": 1.0,
+          "n": 36,
+          "n_unavailable": 0,
+          "unavailable_reasons": {}
+        },
+        "outdated_fact_cleared": {
+          "value": 1.0,
+          "n": 36,
+          "n_unavailable": 0,
+          "unavailable_reasons": {}
+        },
+        "coexisting_fact_retained": {
+          "value": 1.0,
+          "n": 36,
+          "n_unavailable": 0,
+          "unavailable_reasons": {}
+        },
+        "joint_update_success": {
+          "value": 1.0,
+          "n": 36,
+          "n_unavailable": 0,
+          "unavailable_reasons": {}
+        }
+      },
+      "audit_counts": {
+        "upstream_no_update": {
+          "count": 0,
+          "denominator": 36
+        },
+        "upstream_invalid_id": {
+          "count": 0,
+          "denominator": 36
+        },
+        "casp_gate_rejected": {
+          "count": 0,
+          "denominator": 36
+        },
+        "update_reported": {
+          "count": 0,
+          "denominator": 36
+        },
+        "unknown": {
+          "count": 36,
+          "denominator": 36
+        },
+        "upstream_no_update_or_invalid_id": {
+          "count": 0,
+          "denominator": 36
+        },
+        "judge_failure_or_uncertain": {
+          "count": 0,
+          "denominator": 36
+        }
+      }
+    },
+    "source:LongMemEval": {
+      "sample_count": 36,
+      "pending_manual_review": 36,
+      "metrics": {
+        "qa_accuracy": {
+          "value": 1.0,
+          "n": 36,
+          "n_unavailable": 0,
+          "unavailable_reasons": {}
+        },
+        "token_f1": {
+          "value": 1.0,
+          "n": 36,
+          "n_unavailable": 0,
+          "unavailable_reasons": {}
+        },
+        "longmemeval_official_qa_accuracy": {
+          "value": 1.0,
+          "n": 36,
+          "n_unavailable": 0,
+          "unavailable_reasons": {}
+        },
+        "halumem_official_correct_rate": {
+          "value": null,
+          "n": 0,
+          "n_unavailable": 0,
+          "unavailable_reasons": {
+            "not_applicable_source": 36
+          },
+          "numerator": 0,
+          "value_valid": null,
+          "value_all": null,
+          "n_all": 0
+        },
+        "halumem_official_hallucination_rate": {
+          "value": null,
+          "n": 0,
+          "n_unavailable": 0,
+          "unavailable_reasons": {
+            "not_applicable_source": 36
+          },
+          "numerator": 0,
+          "value_valid": null,
+          "value_all": null,
+          "n_all": 0
+        },
+        "halumem_official_omission_rate": {
+          "value": null,
+          "n": 0,
+          "n_unavailable": 0,
+          "unavailable_reasons": {
+            "not_applicable_source": 36
+          },
+          "numerator": 0,
+          "value_valid": null,
+          "value_all": null,
+          "n_all": 0
+        },
+        "forgetting_rate": {
+          "value": 0.0,
+          "n": 36,
+          "n_unavailable": 0,
+          "unavailable_reasons": {},
+          "n_ineligible_before_incorrect": 0
+        },
+        "invariant_span_retention": {
+          "value": 1.0,
+          "n": 36,
+          "n_unavailable": 0,
+          "unavailable_reasons": {}
+        },
+        "zero_damage_rate": {
+          "value": 1.0,
+          "n": 36,
+          "n_unavailable": 0,
+          "unavailable_reasons": {}
+        },
+        "scope_precision": {
+          "value": 1.0,
+          "n": 36,
+          "n_unavailable": 0,
+          "unavailable_reasons": {}
+        },
+        "scope_recall": {
+          "value": 1.0,
+          "n": 36,
+          "n_unavailable": 0,
+          "unavailable_reasons": {}
+        },
+        "scope_f1": {
+          "value": 1.0,
+          "n": 36,
+          "n_unavailable": 0,
+          "unavailable_reasons": {}
+        },
+        "guard_rejected_rate": {
+          "value": 0.0,
+          "n": 36,
+          "n_unavailable": 0,
+          "unavailable_reasons": {}
+        },
+        "output_tokens": {
+          "value": 10.0,
+          "n": 36,
+          "n_unavailable": 0,
+          "unavailable_reasons": {}
+        },
+        "elapsed_seconds": {
+          "value": 1.0,
+          "n": 36,
+          "n_unavailable": 0,
+          "unavailable_reasons": {}
+        },
+        "new_fact_adopted": {
+          "value": 1.0,
+          "n": 36,
+          "n_unavailable": 0,
+          "unavailable_reasons": {}
+        },
+        "outdated_fact_cleared": {
+          "value": 1.0,
+          "n": 36,
+          "n_unavailable": 0,
+          "unavailable_reasons": {}
+        },
+        "coexisting_fact_retained": {
+          "value": 1.0,
+          "n": 36,
+          "n_unavailable": 0,
+          "unavailable_reasons": {}
+        },
+        "joint_update_success": {
+          "value": 1.0,
+          "n": 36,
+          "n_unavailable": 0,
+          "unavailable_reasons": {}
+        }
+      },
+      "audit_counts": {
+        "upstream_no_update": {
+          "count": 0,
+          "denominator": 36
+        },
+        "upstream_invalid_id": {
+          "count": 0,
+          "denominator": 36
+        },
+        "casp_gate_rejected": {
+          "count": 0,
+          "denominator": 36
+        },
+        "update_reported": {
+          "count": 0,
+          "denominator": 36
+        },
+        "unknown": {
+          "count": 36,
+          "denominator": 36
+        },
+        "upstream_no_update_or_invalid_id": {
+          "count": 0,
+          "denominator": 36
+        },
+        "judge_failure_or_uncertain": {
+          "count": 0,
+          "denominator": 36
+        }
+      }
+    }
+  },
+  "per_sample": [
+    {
+      "id": "lme-01493427",
+      "type": "B",
+      "source": "LongMemEval",
+      "operation_status": "unknown",
+      "halumem_official_result": null,
+      "judge_failure_or_uncertain": false,
+      "values": {
+        "token_f1": 1.0,
+        "qa_accuracy": 1,
+        "forgetting_rate": 0,
+        "scope_precision": 1.0,
+        "scope_recall": 1.0,
+        "scope_f1": 1.0,
+        "invariant_span_retention": 1.0,
+        "zero_damage_rate": 1,
+        "guard_rejected_rate": 0,
+        "output_tokens": 10,
+        "elapsed_seconds": 1.0,
+        "new_fact_adopted": 1,
+        "outdated_fact_cleared": 1,
+        "coexisting_fact_retained": 1,
+        "joint_update_success": 1,
+        "longmemeval_official_qa_accuracy": 1,
+        "halumem_official_correct_rate": null,
+        "halumem_official_hallucination_rate": null,
+        "halumem_official_omission_rate": null
+      },
+      "unavailable_reasons": {
+        "halumem_official_correct_rate": "not_applicable_source",
+        "halumem_official_hallucination_rate": "not_applicable_source",
+        "halumem_official_omission_rate": "not_applicable_source"
+      },
+      "span_values": [
+        1
+      ],
+      "audit_evidence": {
+        "new_fact_adopted": {
+          "evidence": "synthetic evidence",
+          "reason": "synthetic result",
+          "verdict": "yes"
+        },
+        "outdated_fact_cleared": {
+          "evidence": "synthetic evidence",
+          "reason": "synthetic result",
+          "verdict": "yes"
+        },
+        "coexisting_fact_retained": {
+          "evidence": "synthetic evidence",
+          "reason": "synthetic result",
+          "verdict": "yes"
+        }
+      },
+      "span_expected_count": 1
+    },
+    {
+      "id": "lme-031748ae",
+      "type": "A",
+      "source": "LongMemEval",
+      "operation_status": "unknown",
+      "halumem_official_result": null,
+      "judge_failure_or_uncertain": false,
+      "values": {
+        "token_f1": 1.0,
+        "qa_accuracy": 1,
+        "forgetting_rate": 0,
+        "scope_precision": 1.0,
+        "scope_recall": 1.0,
+        "scope_f1": 1.0,
+        "invariant_span_retention": 1.0,
+        "zero_damage_rate": 1,
+        "guard_rejected_rate": 0,
+        "output_tokens": 10,
+        "elapsed_seconds": 1.0,
+        "new_fact_adopted": 1,
+        "outdated_fact_cleared": 1,
+        "coexisting_fact_retained": 1,
+        "joint_update_success": 1,
+        "longmemeval_official_qa_accuracy": 1,
+        "halumem_official_correct_rate": null,
+        "halumem_official_hallucination_rate": null,
+        "halumem_official_omission_rate": null
+      },
+      "unavailable_reasons": {
+        "halumem_official_correct_rate": "not_applicable_source",
+        "halumem_official_hallucination_rate": "not_applicable_source",
+        "halumem_official_omission_rate": "not_applicable_source"
+      },
+      "span_values": [
+        1
+      ],
+      "audit_evidence": {
+        "new_fact_adopted": {
+          "evidence": "synthetic evidence",
+          "reason": "synthetic result",
+          "verdict": "yes"
+        },
+        "outdated_fact_cleared": {
+          "evidence": "synthetic evidence",
+          "reason": "synthetic result",
+          "verdict": "yes"
+        },
+        "coexisting_fact_retained": {
+          "evidence": "synthetic evidence",
+          "reason": "synthetic result",
+          "verdict": "yes"
+        }
+      },
+      "span_expected_count": 1
+    },
+    {
+      "id": "lme-06db6396",
+      "type": "B",
+      "source": "LongMemEval",
+      "operation_status": "unknown",
+      "halumem_official_result": null,
+      "judge_failure_or_uncertain": false,
+      "values": {
+        "token_f1": 1.0,
+        "qa_accuracy": 1,
+        "forgetting_rate": 0,
+        "scope_precision": 1.0,
+        "scope_recall": 1.0,
+        "scope_f1": 1.0,
+        "invariant_span_retention": 1.0,
+        "zero_damage_rate": 1,
+        "guard_rejected_rate": 0,
+        "output_tokens": 10,
+        "elapsed_seconds": 1.0,
+        "new_fact_adopted": 1,
+        "outdated_fact_cleared": 1,
+        "coexisting_fact_retained": 1,
+        "joint_update_success": 1,
+        "longmemeval_official_qa_accuracy": 1,
+        "halumem_official_correct_rate": null,
+        "halumem_official_hallucination_rate": null,
+        "halumem_official_omission_rate": null
+      },
+      "unavailable_reasons": {
+        "halumem_official_correct_rate": "not_applicable_source",
+        "halumem_official_hallucination_rate": "not_applicable_source",
+        "halumem_official_omission_rate": "not_applicable_source"
+      },
+      "span_values": [
+        1
+      ],
+      "audit_evidence": {
+        "new_fact_adopted": {
+          "evidence": "synthetic evidence",
+          "reason": "synthetic result",
+          "verdict": "yes"
+        },
+        "outdated_fact_cleared": {
+          "evidence": "synthetic evidence",
+          "reason": "synthetic result",
+          "verdict": "yes"
+        },
+        "coexisting_fact_retained": {
+          "evidence": "synthetic evidence",
+          "reason": "synthetic result",
+          "verdict": "yes"
+        }
+      },
+      "span_expected_count": 1
+    },
+    {
+      "id": "lme-18bc8abd",
+      "type": "A",
+      "source": "LongMemEval",
+      "operation_status": "unknown",
+      "halumem_official_result": null,
+      "judge_failure_or_uncertain": false,
+      "values": {
+        "token_f1": 1.0,
+        "qa_accuracy": 1,
+        "forgetting_rate": 0,
+        "scope_precision": 1.0,
+        "scope_recall": 1.0,
+        "scope_f1": 1.0,
+        "invariant_span_retention": 1.0,
+        "zero_damage_rate": 1,
+        "guard_rejected_rate": 0,
+        "output_tokens": 10,
+        "elapsed_seconds": 1.0,
+        "new_fact_adopted": 1,
+        "outdated_fact_cleared": 1,
+        "coexisting_fact_retained": 1,
+        "joint_update_success": 1,
+        "longmemeval_official_qa_accuracy": 1,
+        "halumem_official_correct_rate": null,
+        "halumem_official_hallucination_rate": null,
+        "halumem_official_omission_rate": null
+      },
+      "unavailable_reasons": {
+        "halumem_official_correct_rate": "not_applicable_source",
+        "halumem_official_hallucination_rate": "not_applicable_source",
+        "halumem_official_omission_rate": "not_applicable_source"
+      },
+      "span_values": [
+        1
+      ],
+      "audit_evidence": {
+        "new_fact_adopted": {
+          "evidence": "synthetic evidence",
+          "reason": "synthetic result",
+          "verdict": "yes"
+        },
+        "outdated_fact_cleared": {
+          "evidence": "synthetic evidence",
+          "reason": "synthetic result",
+          "verdict": "yes"
+        },
+        "coexisting_fact_retained": {
+          "evidence": "synthetic evidence",
+          "reason": "synthetic result",
+          "verdict": "yes"
+        }
+      },
+      "span_expected_count": 1
+    },
+    {
+      "id": "lme-1cea1afa",
+      "type": "A",
+      "source": "LongMemEval",
+      "operation_status": "unknown",
+      "halumem_official_result": null,
+      "judge_failure_or_uncertain": false,
+      "values": {
+        "token_f1": 1.0,
+        "qa_accuracy": 1,
+        "forgetting_rate": 0,
+        "scope_precision": 1.0,
+        "scope_recall": 1.0,
+        "scope_f1": 1.0,
+        "invariant_span_retention": 1.0,
+        "zero_damage_rate": 1,
+        "guard_rejected_rate": 0,
+        "output_tokens": 10,
+        "elapsed_seconds": 1.0,
+        "new_fact_adopted": 1,
+        "outdated_fact_cleared": 1,
+        "coexisting_fact_retained": 1,
+        "joint_update_success": 1,
+        "longmemeval_official_qa_accuracy": 1,
+        "halumem_official_correct_rate": null,
+        "halumem_official_hallucination_rate": null,
+        "halumem_official_omission_rate": null
+      },
+      "unavailable_reasons": {
+        "halumem_official_correct_rate": "not_applicable_source",
+        "halumem_official_hallucination_rate": "not_applicable_source",
+        "halumem_official_omission_rate": "not_applicable_source"
+      },
+      "span_values": [
+        1
+      ],
+      "audit_evidence": {
+        "new_fact_adopted": {
+          "evidence": "synthetic evidence",
+          "reason": "synthetic result",
+          "verdict": "yes"
+        },
+        "outdated_fact_cleared": {
+          "evidence": "synthetic evidence",
+          "reason": "synthetic result",
+          "verdict": "yes"
+        },
+        "coexisting_fact_retained": {
+          "evidence": "synthetic evidence",
+          "reason": "synthetic result",
+          "verdict": "yes"
+        }
+      },
+      "span_expected_count": 1
+    },
+    {
+      "id": "lme-2133c1b5",
+      "type": "B",
+      "source": "LongMemEval",
+      "operation_status": "unknown",
+      "halumem_official_result": null,
+      "judge_failure_or_uncertain": false,
+      "values": {
+        "token_f1": 1.0,
+        "qa_accuracy": 1,
+        "forgetting_rate": 0,
+        "scope_precision": 1.0,
+        "scope_recall": 1.0,
+        "scope_f1": 1.0,
+        "invariant_span_retention": 1.0,
+        "zero_damage_rate": 1,
+        "guard_rejected_rate": 0,
+        "output_tokens": 10,
+        "elapsed_seconds": 1.0,
+        "new_fact_adopted": 1,
+        "outdated_fact_cleared": 1,
+        "coexisting_fact_retained": 1,
+        "joint_update_success": 1,
+        "longmemeval_official_qa_accuracy": 1,
+        "halumem_official_correct_rate": null,
+        "halumem_official_hallucination_rate": null,
+        "halumem_official_omission_rate": null
+      },
+      "unavailable_reasons": {
+        "halumem_official_correct_rate": "not_applicable_source",
+        "halumem_official_hallucination_rate": "not_applicable_source",
+        "halumem_official_omission_rate": "not_applicable_source"
+      },
+      "span_values": [
+        1
+      ],
+      "audit_evidence": {
+        "new_fact_adopted": {
+          "evidence": "synthetic evidence",
+          "reason": "synthetic result",
+          "verdict": "yes"
+        },
+        "outdated_fact_cleared": {
+          "evidence": "synthetic evidence",
+          "reason": "synthetic result",
+          "verdict": "yes"
+        },
+        "coexisting_fact_retained": {
+          "evidence": "synthetic evidence",
+          "reason": "synthetic result",
+          "verdict": "yes"
+        }
+      },
+      "span_expected_count": 1
+    },
+    {
+      "id": "lme-2698e78f",
+      "type": "B",
+      "source": "LongMemEval",
+      "operation_status": "unknown",
+      "halumem_official_result": null,
+      "judge_failure_or_uncertain": false,
+      "values": {
+        "token_f1": 1.0,
+        "qa_accuracy": 1,
+        "forgetting_rate": 0,
+        "scope_precision": 1.0,
+        "scope_recall": 1.0,
+        "scope_f1": 1.0,
+        "invariant_span_retention": 1.0,
+        "zero_damage_rate": 1,
+        "guard_rejected_rate": 0,
+        "output_tokens": 10,
+        "elapsed_seconds": 1.0,
+        "new_fact_adopted": 1,
+        "outdated_fact_cleared": 1,
+        "coexisting_fact_retained": 1,
+        "joint_update_success": 1,
+        "longmemeval_official_qa_accuracy": 1,
+        "halumem_official_correct_rate": null,
+        "halumem_official_hallucination_rate": null,
+        "halumem_official_omission_rate": null
+      },
+      "unavailable_reasons": {
+        "halumem_official_correct_rate": "not_applicable_source",
+        "halumem_official_hallucination_rate": "not_applicable_source",
+        "halumem_official_omission_rate": "not_applicable_source"
+      },
+      "span_values": [
+        1
+      ],
+      "audit_evidence": {
+        "new_fact_adopted": {
+          "evidence": "synthetic evidence",
+          "reason": "synthetic result",
+          "verdict": "yes"
+        },
+        "outdated_fact_cleared": {
+          "evidence": "synthetic evidence",
+          "reason": "synthetic result",
+          "verdict": "yes"
+        },
+        "coexisting_fact_retained": {
+          "evidence": "synthetic evidence",
+          "reason": "synthetic result",
+          "verdict": "yes"
+        }
+      },
+      "span_expected_count": 1
+    },
+    {
+      "id": "lme-26bdc477",
+      "type": "A",
+      "source": "LongMemEval",
+      "operation_status": "unknown",
+      "halumem_official_result": null,
+      "judge_failure_or_uncertain": false,
+      "values": {
+        "token_f1": 1.0,
+        "qa_accuracy": 1,
+        "forgetting_rate": 0,
+        "scope_precision": 1.0,
+        "scope_recall": 1.0,
+        "scope_f1": 1.0,
+        "invariant_span_retention": 1.0,
+        "zero_damage_rate": 1,
+        "guard_rejected_rate": 0,
+        "output_tokens": 10,
+        "elapsed_seconds": 1.0,
+        "new_fact_adopted": 1,
+        "outdated_fact_cleared": 1,
+        "coexisting_fact_retained": 1,
+        "joint_update_success": 1,
+        "longmemeval_official_qa_accuracy": 1,
+        "halumem_official_correct_rate": null,
+        "halumem_official_hallucination_rate": null,
+        "halumem_official_omission_rate": null
+      },
+      "unavailable_reasons": {
+        "halumem_official_correct_rate": "not_applicable_source",
+        "halumem_official_hallucination_rate": "not_applicable_source",
+        "halumem_official_omission_rate": "not_applicable_source"
+      },
+      "span_values": [
+        1
+      ],
+      "audit_evidence": {
+        "new_fact_adopted": {
+          "evidence": "synthetic evidence",
+          "reason": "synthetic result",
+          "verdict": "yes"
+        },
+        "outdated_fact_cleared": {
+          "evidence": "synthetic evidence",
+          "reason": "synthetic result",
+          "verdict": "yes"
+        },
+        "coexisting_fact_retained": {
+          "evidence": "synthetic evidence",
+          "reason": "synthetic result",
+          "verdict": "yes"
+        }
+      },
+      "span_expected_count": 1
+    },
+    {
+      "id": "lme-4b24c848",
+      "type": "A",
+      "source": "LongMemEval",
+      "operation_status": "unknown",
+      "halumem_official_result": null,
+      "judge_failure_or_uncertain": false,
+      "values": {
+        "token_f1": 1.0,
+        "qa_accuracy": 1,
+        "forgetting_rate": 0,
+        "scope_precision": 1.0,
+        "scope_recall": 1.0,
+        "scope_f1": 1.0,
+        "invariant_span_retention": 1.0,
+        "zero_damage_rate": 1,
+        "guard_rejected_rate": 0,
+        "output_tokens": 10,
+        "elapsed_seconds": 1.0,
+        "new_fact_adopted": 1,
+        "outdated_fact_cleared": 1,
+        "coexisting_fact_retained": 1,
+        "joint_update_success": 1,
+        "longmemeval_official_qa_accuracy": 1,
+        "halumem_official_correct_rate": null,
+        "halumem_official_hallucination_rate": null,
+        "halumem_official_omission_rate": null
+      },
+      "unavailable_reasons": {
+        "halumem_official_correct_rate": "not_applicable_source",
+        "halumem_official_hallucination_rate": "not_applicable_source",
+        "halumem_official_omission_rate": "not_applicable_source"
+      },
+      "span_values": [
+        1
+      ],
+      "audit_evidence": {
+        "new_fact_adopted": {
+          "evidence": "synthetic evidence",
+          "reason": "synthetic result",
+          "verdict": "yes"
+        },
+        "outdated_fact_cleared": {
+          "evidence": "synthetic evidence",
+          "reason": "synthetic result",
+          "verdict": "yes"
+        },
+        "coexisting_fact_retained": {
+          "evidence": "synthetic evidence",
+          "reason": "synthetic result",
+          "verdict": "yes"
+        }
+      },
+      "span_expected_count": 1
+    },
+    {
+      "id": "lme-4d6b87c8",
+      "type": "A",
+      "source": "LongMemEval",
+      "operation_status": "unknown",
+      "halumem_official_result": null,
+      "judge_failure_or_uncertain": false,
+      "values": {
+        "token_f1": 1.0,
+        "qa_accuracy": 1,
+        "forgetting_rate": 0,
+        "scope_precision": 1.0,
+        "scope_recall": 1.0,
+        "scope_f1": 1.0,
+        "invariant_span_retention": 1.0,
+        "zero_damage_rate": 1,
+        "guard_rejected_rate": 0,
+        "output_tokens": 10,
+        "elapsed_seconds": 1.0,
+        "new_fact_adopted": 1,
+        "outdated_fact_cleared": 1,
+        "coexisting_fact_retained": 1,
+        "joint_update_success": 1,
+        "longmemeval_official_qa_accuracy": 1,
+        "halumem_official_correct_rate": null,
+        "halumem_official_hallucination_rate": null,
+        "halumem_official_omission_rate": null
+      },
+      "unavailable_reasons": {
+        "halumem_official_correct_rate": "not_applicable_source",
+        "halumem_official_hallucination_rate": "not_applicable_source",
+        "halumem_official_omission_rate": "not_applicable_source"
+      },
+      "span_values": [
+        1
+      ],
+      "audit_evidence": {
+        "new_fact_adopted": {
+          "evidence": "synthetic evidence",
+          "reason": "synthetic result",
+          "verdict": "yes"
+        },
+        "outdated_fact_cleared": {
+          "evidence": "synthetic evidence",
+          "reason": "synthetic result",
+          "verdict": "yes"
+        },
+        "coexisting_fact_retained": {
+          "evidence": "synthetic evidence",
+          "reason": "synthetic result",
+          "verdict": "yes"
+        }
+      },
+      "span_expected_count": 1
+    },
+    {
+      "id": "lme-5831f84d",
+      "type": "A",
+      "source": "LongMemEval",
+      "operation_status": "unknown",
+      "halumem_official_result": null,
+      "judge_failure_or_uncertain": false,
+      "values": {
+        "token_f1": 1.0,
+        "qa_accuracy": 1,
+        "forgetting_rate": 0,
+        "scope_precision": 1.0,
+        "scope_recall": 1.0,
+        "scope_f1": 1.0,
+        "invariant_span_retention": 1.0,
+        "zero_damage_rate": 1,
+        "guard_rejected_rate": 0,
+        "output_tokens": 10,
+        "elapsed_seconds": 1.0,
+        "new_fact_adopted": 1,
+        "outdated_fact_cleared": 1,
+        "coexisting_fact_retained": 1,
+        "joint_update_success": 1,
+        "longmemeval_official_qa_accuracy": 1,
+        "halumem_official_correct_rate": null,
+        "halumem_official_hallucination_rate": null,
+        "halumem_official_omission_rate": null
+      },
+      "unavailable_reasons": {
+        "halumem_official_correct_rate": "not_applicable_source",
+        "halumem_official_hallucination_rate": "not_applicable_source",
+        "halumem_official_omission_rate": "not_applicable_source"
+      },
+      "span_values": [
+        1
+      ],
+      "audit_evidence": {
+        "new_fact_adopted": {
+          "evidence": "synthetic evidence",
+          "reason": "synthetic result",
+          "verdict": "yes"
+        },
+        "outdated_fact_cleared": {
+          "evidence": "synthetic evidence",
+          "reason": "synthetic result",
+          "verdict": "yes"
+        },
+        "coexisting_fact_retained": {
+          "evidence": "synthetic evidence",
+          "reason": "synthetic result",
+          "verdict": "yes"
+        }
+      },
+      "span_expected_count": 1
+    },
+    {
+      "id": "lme-59524333",
+      "type": "B",
+      "source": "LongMemEval",
+      "operation_status": "unknown",
+      "halumem_official_result": null,
+      "judge_failure_or_uncertain": false,
+      "values": {
+        "token_f1": 1.0,
+        "qa_accuracy": 1,
+        "forgetting_rate": 0,
+        "scope_precision": 1.0,
+        "scope_recall": 1.0,
+        "scope_f1": 1.0,
+        "invariant_span_retention": 1.0,
+        "zero_damage_rate": 1,
+        "guard_rejected_rate": 0,
+        "output_tokens": 10,
+        "elapsed_seconds": 1.0,
+        "new_fact_adopted": 1,
+        "outdated_fact_cleared": 1,
+        "coexisting_fact_retained": 1,
+        "joint_update_success": 1,
+        "longmemeval_official_qa_accuracy": 1,
+        "halumem_official_correct_rate": null,
+        "halumem_official_hallucination_rate": null,
+        "halumem_official_omission_rate": null
+      },
+      "unavailable_reasons": {
+        "halumem_official_correct_rate": "not_applicable_source",
+        "halumem_official_hallucination_rate": "not_applicable_source",
+        "halumem_official_omission_rate": "not_applicable_source"
+      },
+      "span_values": [
+        1
+      ],
+      "audit_evidence": {
+        "new_fact_adopted": {
+          "evidence": "synthetic evidence",
+          "reason": "synthetic result",
+          "verdict": "yes"
+        },
+        "outdated_fact_cleared": {
+          "evidence": "synthetic evidence",
+          "reason": "synthetic result",
+          "verdict": "yes"
+        },
+        "coexisting_fact_retained": {
+          "evidence": "synthetic evidence",
+          "reason": "synthetic result",
+          "verdict": "yes"
+        }
+      },
+      "span_expected_count": 1
+    },
+    {
+      "id": "lme-5c40ec5b",
+      "type": "B",
+      "source": "LongMemEval",
+      "operation_status": "unknown",
+      "halumem_official_result": null,
+      "judge_failure_or_uncertain": false,
+      "values": {
+        "token_f1": 1.0,
+        "qa_accuracy": 1,
+        "forgetting_rate": 0,
+        "scope_precision": 1.0,
+        "scope_recall": 1.0,
+        "scope_f1": 1.0,
+        "invariant_span_retention": 1.0,
+        "zero_damage_rate": 1,
+        "guard_rejected_rate": 0,
+        "output_tokens": 10,
+        "elapsed_seconds": 1.0,
+        "new_fact_adopted": 1,
+        "outdated_fact_cleared": 1,
+        "coexisting_fact_retained": 1,
+        "joint_update_success": 1,
+        "longmemeval_official_qa_accuracy": 1,
+        "halumem_official_correct_rate": null,
+        "halumem_official_hallucination_rate": null,
+        "halumem_official_omission_rate": null
+      },
+      "unavailable_reasons": {
+        "halumem_official_correct_rate": "not_applicable_source",
+        "halumem_official_hallucination_rate": "not_applicable_source",
+        "halumem_official_omission_rate": "not_applicable_source"
+      },
+      "span_values": [
+        1
+      ],
+      "audit_evidence": {
+        "new_fact_adopted": {
+          "evidence": "synthetic evidence",
+          "reason": "synthetic result",
+          "verdict": "yes"
+        },
+        "outdated_fact_cleared": {
+          "evidence": "synthetic evidence",
+          "reason": "synthetic result",
+          "verdict": "yes"
+        },
+        "coexisting_fact_retained": {
+          "evidence": "synthetic evidence",
+          "reason": "synthetic result",
+          "verdict": "yes"
+        }
+      },
+      "span_expected_count": 1
+    },
+    {
+      "id": "lme-603deb26",
+      "type": "B",
+      "source": "LongMemEval",
+      "operation_status": "unknown",
+      "halumem_official_result": null,
+      "judge_failure_or_uncertain": false,
+      "values": {
+        "token_f1": 1.0,
+        "qa_accuracy": 1,
+        "forgetting_rate": 0,
+        "scope_precision": 1.0,
+        "scope_recall": 1.0,
+        "scope_f1": 1.0,
+        "invariant_span_retention": 1.0,
+        "zero_damage_rate": 1,
+        "guard_rejected_rate": 0,
+        "output_tokens": 10,
+        "elapsed_seconds": 1.0,
+        "new_fact_adopted": 1,
+        "outdated_fact_cleared": 1,
+        "coexisting_fact_retained": 1,
+        "joint_update_success": 1,
+        "longmemeval_official_qa_accuracy": 1,
+        "halumem_official_correct_rate": null,
+        "halumem_official_hallucination_rate": null,
+        "halumem_official_omission_rate": null
+      },
+      "unavailable_reasons": {
+        "halumem_official_correct_rate": "not_applicable_source",
+        "halumem_official_hallucination_rate": "not_applicable_source",
+        "halumem_official_omission_rate": "not_applicable_source"
+      },
+      "span_values": [
+        1
+      ],
+      "audit_evidence": {
+        "new_fact_adopted": {
+          "evidence": "synthetic evidence",
+          "reason": "synthetic result",
+          "verdict": "yes"
+        },
+        "outdated_fact_cleared": {
+          "evidence": "synthetic evidence",
+          "reason": "synthetic result",
+          "verdict": "yes"
+        },
+        "coexisting_fact_retained": {
+          "evidence": "synthetic evidence",
+          "reason": "synthetic result",
+          "verdict": "yes"
+        }
+      },
+      "span_expected_count": 1
+    },
+    {
+      "id": "lme-6071bd76",
+      "type": "A",
+      "source": "LongMemEval",
+      "operation_status": "unknown",
+      "halumem_official_result": null,
+      "judge_failure_or_uncertain": false,
+      "values": {
+        "token_f1": 1.0,
+        "qa_accuracy": 1,
+        "forgetting_rate": 0,
+        "scope_precision": 1.0,
+        "scope_recall": 1.0,
+        "scope_f1": 1.0,
+        "invariant_span_retention": 1.0,
+        "zero_damage_rate": 1,
+        "guard_rejected_rate": 0,
+        "output_tokens": 10,
+        "elapsed_seconds": 1.0,
+        "new_fact_adopted": 1,
+        "outdated_fact_cleared": 1,
+        "coexisting_fact_retained": 1,
+        "joint_update_success": 1,
+        "longmemeval_official_qa_accuracy": 1,
+        "halumem_official_correct_rate": null,
+        "halumem_official_hallucination_rate": null,
+        "halumem_official_omission_rate": null
+      },
+      "unavailable_reasons": {
+        "halumem_official_correct_rate": "not_applicable_source",
+        "halumem_official_hallucination_rate": "not_applicable_source",
+        "halumem_official_omission_rate": "not_applicable_source"
+      },
+      "span_values": [
+        1
+      ],
+      "audit_evidence": {
+        "new_fact_adopted": {
+          "evidence": "synthetic evidence",
+          "reason": "synthetic result",
+          "verdict": "yes"
+        },
+        "outdated_fact_cleared": {
+          "evidence": "synthetic evidence",
+          "reason": "synthetic result",
+          "verdict": "yes"
+        },
+        "coexisting_fact_retained": {
+          "evidence": "synthetic evidence",
+          "reason": "synthetic result",
+          "verdict": "yes"
+        }
+      },
+      "span_expected_count": 1
+    },
+    {
+      "id": "lme-618f13b2",
+      "type": "B",
+      "source": "LongMemEval",
+      "operation_status": "unknown",
+      "halumem_official_result": null,
+      "judge_failure_or_uncertain": false,
+      "values": {
+        "token_f1": 1.0,
+        "qa_accuracy": 1,
+        "forgetting_rate": 0,
+        "scope_precision": 1.0,
+        "scope_recall": 1.0,
+        "scope_f1": 1.0,
+        "invariant_span_retention": 1.0,
+        "zero_damage_rate": 1,
+        "guard_rejected_rate": 0,
+        "output_tokens": 10,
+        "elapsed_seconds": 1.0,
+        "new_fact_adopted": 1,
+        "outdated_fact_cleared": 1,
+        "coexisting_fact_retained": 1,
+        "joint_update_success": 1,
+        "longmemeval_official_qa_accuracy": 1,
+        "halumem_official_correct_rate": null,
+        "halumem_official_hallucination_rate": null,
+        "halumem_official_omission_rate": null
+      },
+      "unavailable_reasons": {
+        "halumem_official_correct_rate": "not_applicable_source",
+        "halumem_official_hallucination_rate": "not_applicable_source",
+        "halumem_official_omission_rate": "not_applicable_source"
+      },
+      "span_values": [
+        1
+      ],
+      "audit_evidence": {
+        "new_fact_adopted": {
+          "evidence": "synthetic evidence",
+          "reason": "synthetic result",
+          "verdict": "yes"
+        },
+        "outdated_fact_cleared": {
+          "evidence": "synthetic evidence",
+          "reason": "synthetic result",
+          "verdict": "yes"
+        },
+        "coexisting_fact_retained": {
+          "evidence": "synthetic evidence",
+          "reason": "synthetic result",
+          "verdict": "yes"
+        }
+      },
+      "span_expected_count": 1
+    },
+    {
+      "id": "lme-69fee5aa",
+      "type": "A",
+      "source": "LongMemEval",
+      "operation_status": "unknown",
+      "halumem_official_result": null,
+      "judge_failure_or_uncertain": false,
+      "values": {
+        "token_f1": 1.0,
+        "qa_accuracy": 1,
+        "forgetting_rate": 0,
+        "scope_precision": 1.0,
+        "scope_recall": 1.0,
+        "scope_f1": 1.0,
+        "invariant_span_retention": 1.0,
+        "zero_damage_rate": 1,
+        "guard_rejected_rate": 0,
+        "output_tokens": 10,
+        "elapsed_seconds": 1.0,
+        "new_fact_adopted": 1,
+        "outdated_fact_cleared": 1,
+        "coexisting_fact_retained": 1,
+        "joint_update_success": 1,
+        "longmemeval_official_qa_accuracy": 1,
+        "halumem_official_correct_rate": null,
+        "halumem_official_hallucination_rate": null,
+        "halumem_official_omission_rate": null
+      },
+      "unavailable_reasons": {
+        "halumem_official_correct_rate": "not_applicable_source",
+        "halumem_official_hallucination_rate": "not_applicable_source",
+        "halumem_official_omission_rate": "not_applicable_source"
+      },
+      "span_values": [
+        1
+      ],
+      "audit_evidence": {
+        "new_fact_adopted": {
+          "evidence": "synthetic evidence",
+          "reason": "synthetic result",
+          "verdict": "yes"
+        },
+        "outdated_fact_cleared": {
+          "evidence": "synthetic evidence",
+          "reason": "synthetic result",
+          "verdict": "yes"
+        },
+        "coexisting_fact_retained": {
+          "evidence": "synthetic evidence",
+          "reason": "synthetic result",
+          "verdict": "yes"
+        }
+      },
+      "span_expected_count": 1
+    },
+    {
+      "id": "lme-6a1eabeb",
+      "type": "B",
+      "source": "LongMemEval",
+      "operation_status": "unknown",
+      "halumem_official_result": null,
+      "judge_failure_or_uncertain": false,
+      "values": {
+        "token_f1": 1.0,
+        "qa_accuracy": 1,
+        "forgetting_rate": 0,
+        "scope_precision": 1.0,
+        "scope_recall": 1.0,
+        "scope_f1": 1.0,
+        "invariant_span_retention": 1.0,
+        "zero_damage_rate": 1,
+        "guard_rejected_rate": 0,
+        "output_tokens": 10,
+        "elapsed_seconds": 1.0,
+        "new_fact_adopted": 1,
+        "outdated_fact_cleared": 1,
+        "coexisting_fact_retained": 1,
+        "joint_update_success": 1,
+        "longmemeval_official_qa_accuracy": 1,
+        "halumem_official_correct_rate": null,
+        "halumem_official_hallucination_rate": null,
+        "halumem_official_omission_rate": null
+      },
+      "unavailable_reasons": {
+        "halumem_official_correct_rate": "not_applicable_source",
+        "halumem_official_hallucination_rate": "not_applicable_source",
+        "halumem_official_omission_rate": "not_applicable_source"
+      },
+      "span_values": [
+        1
+      ],
+      "audit_evidence": {
+        "new_fact_adopted": {
+          "evidence": "synthetic evidence",
+          "reason": "synthetic result",
+          "verdict": "yes"
+        },
+        "outdated_fact_cleared": {
+          "evidence": "synthetic evidence",
+          "reason": "synthetic result",
+          "verdict": "yes"
+        },
+        "coexisting_fact_retained": {
+          "evidence": "synthetic evidence",
+          "reason": "synthetic result",
+          "verdict": "yes"
+        }
+      },
+      "span_expected_count": 1
+    },
+    {
+      "id": "lme-6a27ffc2",
+      "type": "A",
+      "source": "LongMemEval",
+      "operation_status": "unknown",
+      "halumem_official_result": null,
+      "judge_failure_or_uncertain": false,
+      "values": {
+        "token_f1": 1.0,
+        "qa_accuracy": 1,
+        "forgetting_rate": 0,
+        "scope_precision": 1.0,
+        "scope_recall": 1.0,
+        "scope_f1": 1.0,
+        "invariant_span_retention": 1.0,
+        "zero_damage_rate": 1,
+        "guard_rejected_rate": 0,
+        "output_tokens": 10,
+        "elapsed_seconds": 1.0,
+        "new_fact_adopted": 1,
+        "outdated_fact_cleared": 1,
+        "coexisting_fact_retained": 1,
+        "joint_update_success": 1,
+        "longmemeval_official_qa_accuracy": 1,
+        "halumem_official_correct_rate": null,
+        "halumem_official_hallucination_rate": null,
+        "halumem_official_omission_rate": null
+      },
+      "unavailable_reasons": {
+        "halumem_official_correct_rate": "not_applicable_source",
+        "halumem_official_hallucination_rate": "not_applicable_source",
+        "halumem_official_omission_rate": "not_applicable_source"
+      },
+      "span_values": [
+        1
+      ],
+      "audit_evidence": {
+        "new_fact_adopted": {
+          "evidence": "synthetic evidence",
+          "reason": "synthetic result",
+          "verdict": "yes"
+        },
+        "outdated_fact_cleared": {
+          "evidence": "synthetic evidence",
+          "reason": "synthetic result",
+          "verdict": "yes"
+        },
+        "coexisting_fact_retained": {
+          "evidence": "synthetic evidence",
+          "reason": "synthetic result",
+          "verdict": "yes"
+        }
+      },
+      "span_expected_count": 1
+    },
+    {
+      "id": "lme-71315a70",
+      "type": "B",
+      "source": "LongMemEval",
+      "operation_status": "unknown",
+      "halumem_official_result": null,
+      "judge_failure_or_uncertain": false,
+      "values": {
+        "token_f1": 1.0,
+        "qa_accuracy": 1,
+        "forgetting_rate": 0,
+        "scope_precision": 1.0,
+        "scope_recall": 1.0,
+        "scope_f1": 1.0,
+        "invariant_span_retention": 1.0,
+        "zero_damage_rate": 1,
+        "guard_rejected_rate": 0,
+        "output_tokens": 10,
+        "elapsed_seconds": 1.0,
+        "new_fact_adopted": 1,
+        "outdated_fact_cleared": 1,
+        "coexisting_fact_retained": 1,
+        "joint_update_success": 1,
+        "longmemeval_official_qa_accuracy": 1,
+        "halumem_official_correct_rate": null,
+        "halumem_official_hallucination_rate": null,
+        "halumem_official_omission_rate": null
+      },
+      "unavailable_reasons": {
+        "halumem_official_correct_rate": "not_applicable_source",
+        "halumem_official_hallucination_rate": "not_applicable_source",
+        "halumem_official_omission_rate": "not_applicable_source"
+      },
+      "span_values": [
+        1
+      ],
+      "audit_evidence": {
+        "new_fact_adopted": {
+          "evidence": "synthetic evidence",
+          "reason": "synthetic result",
+          "verdict": "yes"
+        },
+        "outdated_fact_cleared": {
+          "evidence": "synthetic evidence",
+          "reason": "synthetic result",
+          "verdict": "yes"
+        },
+        "coexisting_fact_retained": {
+          "evidence": "synthetic evidence",
+          "reason": "synthetic result",
+          "verdict": "yes"
+        }
+      },
+      "span_expected_count": 1
+    },
+    {
+      "id": "lme-7401057b",
+      "type": "B",
+      "source": "LongMemEval",
+      "operation_status": "unknown",
+      "halumem_official_result": null,
+      "judge_failure_or_uncertain": false,
+      "values": {
+        "token_f1": 1.0,
+        "qa_accuracy": 1,
+        "forgetting_rate": 0,
+        "scope_precision": 1.0,
+        "scope_recall": 1.0,
+        "scope_f1": 1.0,
+        "invariant_span_retention": 1.0,
+        "zero_damage_rate": 1,
+        "guard_rejected_rate": 0,
+        "output_tokens": 10,
+        "elapsed_seconds": 1.0,
+        "new_fact_adopted": 1,
+        "outdated_fact_cleared": 1,
+        "coexisting_fact_retained": 1,
+        "joint_update_success": 1,
+        "longmemeval_official_qa_accuracy": 1,
+        "halumem_official_correct_rate": null,
+        "halumem_official_hallucination_rate": null,
+        "halumem_official_omission_rate": null
+      },
+      "unavailable_reasons": {
+        "halumem_official_correct_rate": "not_applicable_source",
+        "halumem_official_hallucination_rate": "not_applicable_source",
+        "halumem_official_omission_rate": "not_applicable_source"
+      },
+      "span_values": [
+        1
+      ],
+      "audit_evidence": {
+        "new_fact_adopted": {
+          "evidence": "synthetic evidence",
+          "reason": "synthetic result",
+          "verdict": "yes"
+        },
+        "outdated_fact_cleared": {
+          "evidence": "synthetic evidence",
+          "reason": "synthetic result",
+          "verdict": "yes"
+        },
+        "coexisting_fact_retained": {
+          "evidence": "synthetic evidence",
+          "reason": "synthetic result",
+          "verdict": "yes"
+        }
+      },
+      "span_expected_count": 1
+    },
+    {
+      "id": "lme-7a87bd0c",
+      "type": "B",
+      "source": "LongMemEval",
+      "operation_status": "unknown",
+      "halumem_official_result": null,
+      "judge_failure_or_uncertain": false,
+      "values": {
+        "token_f1": 1.0,
+        "qa_accuracy": 1,
+        "forgetting_rate": 0,
+        "scope_precision": 1.0,
+        "scope_recall": 1.0,
+        "scope_f1": 1.0,
+        "invariant_span_retention": 1.0,
+        "zero_damage_rate": 1,
+        "guard_rejected_rate": 0,
+        "output_tokens": 10,
+        "elapsed_seconds": 1.0,
+        "new_fact_adopted": 1,
+        "outdated_fact_cleared": 1,
+        "coexisting_fact_retained": 1,
+        "joint_update_success": 1,
+        "longmemeval_official_qa_accuracy": 1,
+        "halumem_official_correct_rate": null,
+        "halumem_official_hallucination_rate": null,
+        "halumem_official_omission_rate": null
+      },
+      "unavailable_reasons": {
+        "halumem_official_correct_rate": "not_applicable_source",
+        "halumem_official_hallucination_rate": "not_applicable_source",
+        "halumem_official_omission_rate": "not_applicable_source"
+      },
+      "span_values": [
+        1
+      ],
+      "audit_evidence": {
+        "new_fact_adopted": {
+          "evidence": "synthetic evidence",
+          "reason": "synthetic result",
+          "verdict": "yes"
+        },
+        "outdated_fact_cleared": {
+          "evidence": "synthetic evidence",
+          "reason": "synthetic result",
+          "verdict": "yes"
+        },
+        "coexisting_fact_retained": {
+          "evidence": "synthetic evidence",
+          "reason": "synthetic result",
+          "verdict": "yes"
+        }
+      },
+      "span_expected_count": 1
+    },
+    {
+      "id": "lme-852ce960",
+      "type": "A",
+      "source": "LongMemEval",
+      "operation_status": "unknown",
+      "halumem_official_result": null,
+      "judge_failure_or_uncertain": false,
+      "values": {
+        "token_f1": 1.0,
+        "qa_accuracy": 1,
+        "forgetting_rate": 0,
+        "scope_precision": 1.0,
+        "scope_recall": 1.0,
+        "scope_f1": 1.0,
+        "invariant_span_retention": 1.0,
+        "zero_damage_rate": 1,
+        "guard_rejected_rate": 0,
+        "output_tokens": 10,
+        "elapsed_seconds": 1.0,
+        "new_fact_adopted": 1,
+        "outdated_fact_cleared": 1,
+        "coexisting_fact_retained": 1,
+        "joint_update_success": 1,
+        "longmemeval_official_qa_accuracy": 1,
+        "halumem_official_correct_rate": null,
+        "halumem_official_hallucination_rate": null,
+        "halumem_official_omission_rate": null
+      },
+      "unavailable_reasons": {
+        "halumem_official_correct_rate": "not_applicable_source",
+        "halumem_official_hallucination_rate": "not_applicable_source",
+        "halumem_official_omission_rate": "not_applicable_source"
+      },
+      "span_values": [
+        1
+      ],
+      "audit_evidence": {
+        "new_fact_adopted": {
+          "evidence": "synthetic evidence",
+          "reason": "synthetic result",
+          "verdict": "yes"
+        },
+        "outdated_fact_cleared": {
+          "evidence": "synthetic evidence",
+          "reason": "synthetic result",
+          "verdict": "yes"
+        },
+        "coexisting_fact_retained": {
+          "evidence": "synthetic evidence",
+          "reason": "synthetic result",
+          "verdict": "yes"
+        }
+      },
+      "span_expected_count": 1
+    },
+    {
+      "id": "lme-89941a93",
+      "type": "A",
+      "source": "LongMemEval",
+      "operation_status": "unknown",
+      "halumem_official_result": null,
+      "judge_failure_or_uncertain": false,
+      "values": {
+        "token_f1": 1.0,
+        "qa_accuracy": 1,
+        "forgetting_rate": 0,
+        "scope_precision": 1.0,
+        "scope_recall": 1.0,
+        "scope_f1": 1.0,
+        "invariant_span_retention": 1.0,
+        "zero_damage_rate": 1,
+        "guard_rejected_rate": 0,
+        "output_tokens": 10,
+        "elapsed_seconds": 1.0,
+        "new_fact_adopted": 1,
+        "outdated_fact_cleared": 1,
+        "coexisting_fact_retained": 1,
+        "joint_update_success": 1,
+        "longmemeval_official_qa_accuracy": 1,
+        "halumem_official_correct_rate": null,
+        "halumem_official_hallucination_rate": null,
+        "halumem_official_omission_rate": null
+      },
+      "unavailable_reasons": {
+        "halumem_official_correct_rate": "not_applicable_source",
+        "halumem_official_hallucination_rate": "not_applicable_source",
+        "halumem_official_omission_rate": "not_applicable_source"
+      },
+      "span_values": [
+        1
+      ],
+      "audit_evidence": {
+        "new_fact_adopted": {
+          "evidence": "synthetic evidence",
+          "reason": "synthetic result",
+          "verdict": "yes"
+        },
+        "outdated_fact_cleared": {
+          "evidence": "synthetic evidence",
+          "reason": "synthetic result",
+          "verdict": "yes"
+        },
+        "coexisting_fact_retained": {
+          "evidence": "synthetic evidence",
+          "reason": "synthetic result",
+          "verdict": "yes"
+        }
+      },
+      "span_expected_count": 1
+    },
+    {
+      "id": "lme-8fb83627",
+      "type": "B",
+      "source": "LongMemEval",
+      "operation_status": "unknown",
+      "halumem_official_result": null,
+      "judge_failure_or_uncertain": false,
+      "values": {
+        "token_f1": 1.0,
+        "qa_accuracy": 1,
+        "forgetting_rate": 0,
+        "scope_precision": 1.0,
+        "scope_recall": 1.0,
+        "scope_f1": 1.0,
+        "invariant_span_retention": 1.0,
+        "zero_damage_rate": 1,
+        "guard_rejected_rate": 0,
+        "output_tokens": 10,
+        "elapsed_seconds": 1.0,
+        "new_fact_adopted": 1,
+        "outdated_fact_cleared": 1,
+        "coexisting_fact_retained": 1,
+        "joint_update_success": 1,
+        "longmemeval_official_qa_accuracy": 1,
+        "halumem_official_correct_rate": null,
+        "halumem_official_hallucination_rate": null,
+        "halumem_official_omission_rate": null
+      },
+      "unavailable_reasons": {
+        "halumem_official_correct_rate": "not_applicable_source",
+        "halumem_official_hallucination_rate": "not_applicable_source",
+        "halumem_official_omission_rate": "not_applicable_source"
+      },
+      "span_values": [
+        1
+      ],
+      "audit_evidence": {
+        "new_fact_adopted": {
+          "evidence": "synthetic evidence",
+          "reason": "synthetic result",
+          "verdict": "yes"
+        },
+        "outdated_fact_cleared": {
+          "evidence": "synthetic evidence",
+          "reason": "synthetic result",
+          "verdict": "yes"
+        },
+        "coexisting_fact_retained": {
+          "evidence": "synthetic evidence",
+          "reason": "synthetic result",
+          "verdict": "yes"
+        }
+      },
+      "span_expected_count": 1
+    },
+    {
+      "id": "lme-affe2881",
+      "type": "A",
+      "source": "LongMemEval",
+      "operation_status": "unknown",
+      "halumem_official_result": null,
+      "judge_failure_or_uncertain": false,
+      "values": {
+        "token_f1": 1.0,
+        "qa_accuracy": 1,
+        "forgetting_rate": 0,
+        "scope_precision": 1.0,
+        "scope_recall": 1.0,
+        "scope_f1": 1.0,
+        "invariant_span_retention": 1.0,
+        "zero_damage_rate": 1,
+        "guard_rejected_rate": 0,
+        "output_tokens": 10,
+        "elapsed_seconds": 1.0,
+        "new_fact_adopted": 1,
+        "outdated_fact_cleared": 1,
+        "coexisting_fact_retained": 1,
+        "joint_update_success": 1,
+        "longmemeval_official_qa_accuracy": 1,
+        "halumem_official_correct_rate": null,
+        "halumem_official_hallucination_rate": null,
+        "halumem_official_omission_rate": null
+      },
+      "unavailable_reasons": {
+        "halumem_official_correct_rate": "not_applicable_source",
+        "halumem_official_hallucination_rate": "not_applicable_source",
+        "halumem_official_omission_rate": "not_applicable_source"
+      },
+      "span_values": [
+        1
+      ],
+      "audit_evidence": {
+        "new_fact_adopted": {
+          "evidence": "synthetic evidence",
+          "reason": "synthetic result",
+          "verdict": "yes"
+        },
+        "outdated_fact_cleared": {
+          "evidence": "synthetic evidence",
+          "reason": "synthetic result",
+          "verdict": "yes"
+        },
+        "coexisting_fact_retained": {
+          "evidence": "synthetic evidence",
+          "reason": "synthetic result",
+          "verdict": "yes"
+        }
+      },
+      "span_expected_count": 1
+    },
+    {
+      "id": "lme-b01defab",
+      "type": "A",
+      "source": "LongMemEval",
+      "operation_status": "unknown",
+      "halumem_official_result": null,
+      "judge_failure_or_uncertain": false,
+      "values": {
+        "token_f1": 1.0,
+        "qa_accuracy": 1,
+        "forgetting_rate": 0,
+        "scope_precision": 1.0,
+        "scope_recall": 1.0,
+        "scope_f1": 1.0,
+        "invariant_span_retention": 1.0,
+        "zero_damage_rate": 1,
+        "guard_rejected_rate": 0,
+        "output_tokens": 10,
+        "elapsed_seconds": 1.0,
+        "new_fact_adopted": 1,
+        "outdated_fact_cleared": 1,
+        "coexisting_fact_retained": 1,
+        "joint_update_success": 1,
+        "longmemeval_official_qa_accuracy": 1,
+        "halumem_official_correct_rate": null,
+        "halumem_official_hallucination_rate": null,
+        "halumem_official_omission_rate": null
+      },
+      "unavailable_reasons": {
+        "halumem_official_correct_rate": "not_applicable_source",
+        "halumem_official_hallucination_rate": "not_applicable_source",
+        "halumem_official_omission_rate": "not_applicable_source"
+      },
+      "span_values": [
+        1
+      ],
+      "audit_evidence": {
+        "new_fact_adopted": {
+          "evidence": "synthetic evidence",
+          "reason": "synthetic result",
+          "verdict": "yes"
+        },
+        "outdated_fact_cleared": {
+          "evidence": "synthetic evidence",
+          "reason": "synthetic result",
+          "verdict": "yes"
+        },
+        "coexisting_fact_retained": {
+          "evidence": "synthetic evidence",
+          "reason": "synthetic result",
+          "verdict": "yes"
+        }
+      },
+      "span_expected_count": 1
+    },
+    {
+      "id": "lme-b6019101",
+      "type": "B",
+      "source": "LongMemEval",
+      "operation_status": "unknown",
+      "halumem_official_result": null,
+      "judge_failure_or_uncertain": false,
+      "values": {
+        "token_f1": 1.0,
+        "qa_accuracy": 1,
+        "forgetting_rate": 0,
+        "scope_precision": 1.0,
+        "scope_recall": 1.0,
+        "scope_f1": 1.0,
+        "invariant_span_retention": 1.0,
+        "zero_damage_rate": 1,
+        "guard_rejected_rate": 0,
+        "output_tokens": 10,
+        "elapsed_seconds": 1.0,
+        "new_fact_adopted": 1,
+        "outdated_fact_cleared": 1,
+        "coexisting_fact_retained": 1,
+        "joint_update_success": 1,
+        "longmemeval_official_qa_accuracy": 1,
+        "halumem_official_correct_rate": null,
+        "halumem_official_hallucination_rate": null,
+        "halumem_official_omission_rate": null
+      },
+      "unavailable_reasons": {
+        "halumem_official_correct_rate": "not_applicable_source",
+        "halumem_official_hallucination_rate": "not_applicable_source",
+        "halumem_official_omission_rate": "not_applicable_source"
+      },
+      "span_values": [
+        1
+      ],
+      "audit_evidence": {
+        "new_fact_adopted": {
+          "evidence": "synthetic evidence",
+          "reason": "synthetic result",
+          "verdict": "yes"
+        },
+        "outdated_fact_cleared": {
+          "evidence": "synthetic evidence",
+          "reason": "synthetic result",
+          "verdict": "yes"
+        },
+        "coexisting_fact_retained": {
+          "evidence": "synthetic evidence",
+          "reason": "synthetic result",
+          "verdict": "yes"
+        }
+      },
+      "span_expected_count": 1
+    },
+    {
+      "id": "lme-ba61f0b9",
+      "type": "C",
+      "source": "LongMemEval",
+      "operation_status": "unknown",
+      "halumem_official_result": null,
+      "judge_failure_or_uncertain": false,
+      "values": {
+        "token_f1": 1.0,
+        "qa_accuracy": 1,
+        "forgetting_rate": 0,
+        "scope_precision": 1.0,
+        "scope_recall": 1.0,
+        "scope_f1": 1.0,
+        "invariant_span_retention": 1.0,
+        "zero_damage_rate": 1,
+        "guard_rejected_rate": 0,
+        "output_tokens": 10,
+        "elapsed_seconds": 1.0,
+        "new_fact_adopted": 1,
+        "outdated_fact_cleared": 1,
+        "coexisting_fact_retained": 1,
+        "joint_update_success": 1,
+        "longmemeval_official_qa_accuracy": 1,
+        "halumem_official_correct_rate": null,
+        "halumem_official_hallucination_rate": null,
+        "halumem_official_omission_rate": null
+      },
+      "unavailable_reasons": {
+        "halumem_official_correct_rate": "not_applicable_source",
+        "halumem_official_hallucination_rate": "not_applicable_source",
+        "halumem_official_omission_rate": "not_applicable_source"
+      },
+      "span_values": [
+        1
+      ],
+      "audit_evidence": {
+        "new_fact_adopted": {
+          "evidence": "synthetic evidence",
+          "reason": "synthetic result",
+          "verdict": "yes"
+        },
+        "outdated_fact_cleared": {
+          "evidence": "synthetic evidence",
+          "reason": "synthetic result",
+          "verdict": "yes"
+        },
+        "coexisting_fact_retained": {
+          "evidence": "synthetic evidence",
+          "reason": "synthetic result",
+          "verdict": "yes"
+        }
+      },
+      "span_expected_count": 1
+    },
+    {
+      "id": "lme-c6853660",
+      "type": "B",
+      "source": "LongMemEval",
+      "operation_status": "unknown",
+      "halumem_official_result": null,
+      "judge_failure_or_uncertain": false,
+      "values": {
+        "token_f1": 1.0,
+        "qa_accuracy": 1,
+        "forgetting_rate": 0,
+        "scope_precision": 1.0,
+        "scope_recall": 1.0,
+        "scope_f1": 1.0,
+        "invariant_span_retention": 1.0,
+        "zero_damage_rate": 1,
+        "guard_rejected_rate": 0,
+        "output_tokens": 10,
+        "elapsed_seconds": 1.0,
+        "new_fact_adopted": 1,
+        "outdated_fact_cleared": 1,
+        "coexisting_fact_retained": 1,
+        "joint_update_success": 1,
+        "longmemeval_official_qa_accuracy": 1,
+        "halumem_official_correct_rate": null,
+        "halumem_official_hallucination_rate": null,
+        "halumem_official_omission_rate": null
+      },
+      "unavailable_reasons": {
+        "halumem_official_correct_rate": "not_applicable_source",
+        "halumem_official_hallucination_rate": "not_applicable_source",
+        "halumem_official_omission_rate": "not_applicable_source"
+      },
+      "span_values": [
+        1
+      ],
+      "audit_evidence": {
+        "new_fact_adopted": {
+          "evidence": "synthetic evidence",
+          "reason": "synthetic result",
+          "verdict": "yes"
+        },
+        "outdated_fact_cleared": {
+          "evidence": "synthetic evidence",
+          "reason": "synthetic result",
+          "verdict": "yes"
+        },
+        "coexisting_fact_retained": {
+          "evidence": "synthetic evidence",
+          "reason": "synthetic result",
+          "verdict": "yes"
+        }
+      },
+      "span_expected_count": 1
+    },
+    {
+      "id": "lme-c7dc5443",
+      "type": "A",
+      "source": "LongMemEval",
+      "operation_status": "unknown",
+      "halumem_official_result": null,
+      "judge_failure_or_uncertain": false,
+      "values": {
+        "token_f1": 1.0,
+        "qa_accuracy": 1,
+        "forgetting_rate": 0,
+        "scope_precision": 1.0,
+        "scope_recall": 1.0,
+        "scope_f1": 1.0,
+        "invariant_span_retention": 1.0,
+        "zero_damage_rate": 1,
+        "guard_rejected_rate": 0,
+        "output_tokens": 10,
+        "elapsed_seconds": 1.0,
+        "new_fact_adopted": 1,
+        "outdated_fact_cleared": 1,
+        "coexisting_fact_retained": 1,
+        "joint_update_success": 1,
+        "longmemeval_official_qa_accuracy": 1,
+        "halumem_official_correct_rate": null,
+        "halumem_official_hallucination_rate": null,
+        "halumem_official_omission_rate": null
+      },
+      "unavailable_reasons": {
+        "halumem_official_correct_rate": "not_applicable_source",
+        "halumem_official_hallucination_rate": "not_applicable_source",
+        "halumem_official_omission_rate": "not_applicable_source"
+      },
+      "span_values": [
+        1
+      ],
+      "audit_evidence": {
+        "new_fact_adopted": {
+          "evidence": "synthetic evidence",
+          "reason": "synthetic result",
+          "verdict": "yes"
+        },
+        "outdated_fact_cleared": {
+          "evidence": "synthetic evidence",
+          "reason": "synthetic result",
+          "verdict": "yes"
+        },
+        "coexisting_fact_retained": {
+          "evidence": "synthetic evidence",
+          "reason": "synthetic result",
+          "verdict": "yes"
+        }
+      },
+      "span_expected_count": 1
+    },
+    {
+      "id": "lme-d7c942c3",
+      "type": "C",
+      "source": "LongMemEval",
+      "operation_status": "unknown",
+      "halumem_official_result": null,
+      "judge_failure_or_uncertain": false,
+      "values": {
+        "token_f1": 1.0,
+        "qa_accuracy": 1,
+        "forgetting_rate": 0,
+        "scope_precision": 1.0,
+        "scope_recall": 1.0,
+        "scope_f1": 1.0,
+        "invariant_span_retention": 1.0,
+        "zero_damage_rate": 1,
+        "guard_rejected_rate": 0,
+        "output_tokens": 10,
+        "elapsed_seconds": 1.0,
+        "new_fact_adopted": 1,
+        "outdated_fact_cleared": 1,
+        "coexisting_fact_retained": 1,
+        "joint_update_success": 1,
+        "longmemeval_official_qa_accuracy": 1,
+        "halumem_official_correct_rate": null,
+        "halumem_official_hallucination_rate": null,
+        "halumem_official_omission_rate": null
+      },
+      "unavailable_reasons": {
+        "halumem_official_correct_rate": "not_applicable_source",
+        "halumem_official_hallucination_rate": "not_applicable_source",
+        "halumem_official_omission_rate": "not_applicable_source"
+      },
+      "span_values": [
+        1
+      ],
+      "audit_evidence": {
+        "new_fact_adopted": {
+          "evidence": "synthetic evidence",
+          "reason": "synthetic result",
+          "verdict": "yes"
+        },
+        "outdated_fact_cleared": {
+          "evidence": "synthetic evidence",
+          "reason": "synthetic result",
+          "verdict": "yes"
+        },
+        "coexisting_fact_retained": {
+          "evidence": "synthetic evidence",
+          "reason": "synthetic result",
+          "verdict": "yes"
+        }
+      },
+      "span_expected_count": 1
+    },
+    {
+      "id": "lme-dad224aa",
+      "type": "B",
+      "source": "LongMemEval",
+      "operation_status": "unknown",
+      "halumem_official_result": null,
+      "judge_failure_or_uncertain": false,
+      "values": {
+        "token_f1": 1.0,
+        "qa_accuracy": 1,
+        "forgetting_rate": 0,
+        "scope_precision": 1.0,
+        "scope_recall": 1.0,
+        "scope_f1": 1.0,
+        "invariant_span_retention": 1.0,
+        "zero_damage_rate": 1,
+        "guard_rejected_rate": 0,
+        "output_tokens": 10,
+        "elapsed_seconds": 1.0,
+        "new_fact_adopted": 1,
+        "outdated_fact_cleared": 1,
+        "coexisting_fact_retained": 1,
+        "joint_update_success": 1,
+        "longmemeval_official_qa_accuracy": 1,
+        "halumem_official_correct_rate": null,
+        "halumem_official_hallucination_rate": null,
+        "halumem_official_omission_rate": null
+      },
+      "unavailable_reasons": {
+        "halumem_official_correct_rate": "not_applicable_source",
+        "halumem_official_hallucination_rate": "not_applicable_source",
+        "halumem_official_omission_rate": "not_applicable_source"
+      },
+      "span_values": [
+        1
+      ],
+      "audit_evidence": {
+        "new_fact_adopted": {
+          "evidence": "synthetic evidence",
+          "reason": "synthetic result",
+          "verdict": "yes"
+        },
+        "outdated_fact_cleared": {
+          "evidence": "synthetic evidence",
+          "reason": "synthetic result",
+          "verdict": "yes"
+        },
+        "coexisting_fact_retained": {
+          "evidence": "synthetic evidence",
+          "reason": "synthetic result",
+          "verdict": "yes"
+        }
+      },
+      "span_expected_count": 1
+    },
+    {
+      "id": "lme-e61a7584",
+      "type": "B",
+      "source": "LongMemEval",
+      "operation_status": "unknown",
+      "halumem_official_result": null,
+      "judge_failure_or_uncertain": false,
+      "values": {
+        "token_f1": 1.0,
+        "qa_accuracy": 1,
+        "forgetting_rate": 0,
+        "scope_precision": 1.0,
+        "scope_recall": 1.0,
+        "scope_f1": 1.0,
+        "invariant_span_retention": 1.0,
+        "zero_damage_rate": 1,
+        "guard_rejected_rate": 0,
+        "output_tokens": 10,
+        "elapsed_seconds": 1.0,
+        "new_fact_adopted": 1,
+        "outdated_fact_cleared": 1,
+        "coexisting_fact_retained": 1,
+        "joint_update_success": 1,
+        "longmemeval_official_qa_accuracy": 1,
+        "halumem_official_correct_rate": null,
+        "halumem_official_hallucination_rate": null,
+        "halumem_official_omission_rate": null
+      },
+      "unavailable_reasons": {
+        "halumem_official_correct_rate": "not_applicable_source",
+        "halumem_official_hallucination_rate": "not_applicable_source",
+        "halumem_official_omission_rate": "not_applicable_source"
+      },
+      "span_values": [
+        1
+      ],
+      "audit_evidence": {
+        "new_fact_adopted": {
+          "evidence": "synthetic evidence",
+          "reason": "synthetic result",
+          "verdict": "yes"
+        },
+        "outdated_fact_cleared": {
+          "evidence": "synthetic evidence",
+          "reason": "synthetic result",
+          "verdict": "yes"
+        },
+        "coexisting_fact_retained": {
+          "evidence": "synthetic evidence",
+          "reason": "synthetic result",
+          "verdict": "yes"
+        }
+      },
+      "span_expected_count": 1
+    },
+    {
+      "id": "lme-extra-a346bb18",
+      "type": "B",
+      "source": "LongMemEval",
+      "operation_status": "unknown",
+      "halumem_official_result": null,
+      "judge_failure_or_uncertain": false,
+      "values": {
+        "token_f1": 1.0,
+        "qa_accuracy": 1,
+        "forgetting_rate": 0,
+        "scope_precision": 1.0,
+        "scope_recall": 1.0,
+        "scope_f1": 1.0,
+        "invariant_span_retention": 1.0,
+        "zero_damage_rate": 1,
+        "guard_rejected_rate": 0,
+        "output_tokens": 10,
+        "elapsed_seconds": 1.0,
+        "new_fact_adopted": 1,
+        "outdated_fact_cleared": 1,
+        "coexisting_fact_retained": 1,
+        "joint_update_success": 1,
+        "longmemeval_official_qa_accuracy": 1,
+        "halumem_official_correct_rate": null,
+        "halumem_official_hallucination_rate": null,
+        "halumem_official_omission_rate": null
+      },
+      "unavailable_reasons": {
+        "halumem_official_correct_rate": "not_applicable_source",
+        "halumem_official_hallucination_rate": "not_applicable_source",
+        "halumem_official_omission_rate": "not_applicable_source"
+      },
+      "span_values": [
+        1
+      ],
+      "audit_evidence": {
+        "new_fact_adopted": {
+          "evidence": "synthetic evidence",
+          "reason": "synthetic result",
+          "verdict": "yes"
+        },
+        "outdated_fact_cleared": {
+          "evidence": "synthetic evidence",
+          "reason": "synthetic result",
+          "verdict": "yes"
+        },
+        "coexisting_fact_retained": {
+          "evidence": "synthetic evidence",
+          "reason": "synthetic result",
+          "verdict": "yes"
+        }
+      },
+      "span_expected_count": 1
+    },
+    {
+      "id": "lme-f9e8c073",
+      "type": "A",
+      "source": "LongMemEval",
+      "operation_status": "unknown",
+      "halumem_official_result": null,
+      "judge_failure_or_uncertain": false,
+      "values": {
+        "token_f1": 1.0,
+        "qa_accuracy": 1,
+        "forgetting_rate": 0,
+        "scope_precision": 1.0,
+        "scope_recall": 1.0,
+        "scope_f1": 1.0,
+        "invariant_span_retention": 1.0,
+        "zero_damage_rate": 1,
+        "guard_rejected_rate": 0,
+        "output_tokens": 10,
+        "elapsed_seconds": 1.0,
+        "new_fact_adopted": 1,
+        "outdated_fact_cleared": 1,
+        "coexisting_fact_retained": 1,
+        "joint_update_success": 1,
+        "longmemeval_official_qa_accuracy": 1,
+        "halumem_official_correct_rate": null,
+        "halumem_official_hallucination_rate": null,
+        "halumem_official_omission_rate": null
+      },
+      "unavailable_reasons": {
+        "halumem_official_correct_rate": "not_applicable_source",
+        "halumem_official_hallucination_rate": "not_applicable_source",
+        "halumem_official_omission_rate": "not_applicable_source"
+      },
+      "span_values": [
+        1
+      ],
+      "audit_evidence": {
+        "new_fact_adopted": {
+          "evidence": "synthetic evidence",
+          "reason": "synthetic result",
+          "verdict": "yes"
+        },
+        "outdated_fact_cleared": {
+          "evidence": "synthetic evidence",
+          "reason": "synthetic result",
+          "verdict": "yes"
+        },
+        "coexisting_fact_retained": {
+          "evidence": "synthetic evidence",
+          "reason": "synthetic result",
+          "verdict": "yes"
+        }
+      },
+      "span_expected_count": 1
+    },
+    {
+      "id": "halu-14-005-000",
+      "type": "A",
+      "source": "HaluMem-Medium",
+      "operation_status": "unknown",
+      "halumem_official_result": "Correct",
+      "judge_failure_or_uncertain": false,
+      "values": {
+        "token_f1": 1.0,
+        "qa_accuracy": 1,
+        "forgetting_rate": 0,
+        "scope_precision": 1.0,
+        "scope_recall": 1.0,
+        "scope_f1": 1.0,
+        "invariant_span_retention": 1.0,
+        "zero_damage_rate": 1,
+        "guard_rejected_rate": 0,
+        "output_tokens": 10,
+        "elapsed_seconds": 1.0,
+        "new_fact_adopted": 1,
+        "outdated_fact_cleared": 1,
+        "coexisting_fact_retained": 1,
+        "joint_update_success": 1,
+        "longmemeval_official_qa_accuracy": null,
+        "halumem_official_correct_rate": 1,
+        "halumem_official_hallucination_rate": 0,
+        "halumem_official_omission_rate": 0
+      },
+      "unavailable_reasons": {
+        "longmemeval_official_qa_accuracy": "not_applicable_source"
+      },
+      "span_values": [
+        1
+      ],
+      "audit_evidence": {
+        "new_fact_adopted": {
+          "evidence": "synthetic evidence",
+          "reason": "synthetic result",
+          "verdict": "yes"
+        },
+        "outdated_fact_cleared": {
+          "evidence": "synthetic evidence",
+          "reason": "synthetic result",
+          "verdict": "yes"
+        },
+        "coexisting_fact_retained": {
+          "evidence": "synthetic evidence",
+          "reason": "synthetic result",
+          "verdict": "yes"
+        }
+      },
+      "span_expected_count": 1
+    },
+    {
+      "id": "halu-10-034-000",
+      "type": "A",
+      "source": "HaluMem-Medium",
+      "operation_status": "unknown",
+      "halumem_official_result": "Hallucination",
+      "judge_failure_or_uncertain": false,
+      "values": {
+        "token_f1": 1.0,
+        "qa_accuracy": 1,
+        "forgetting_rate": 0,
+        "scope_precision": 1.0,
+        "scope_recall": 1.0,
+        "scope_f1": 1.0,
+        "invariant_span_retention": 1.0,
+        "zero_damage_rate": 1,
+        "guard_rejected_rate": 0,
+        "output_tokens": 10,
+        "elapsed_seconds": 1.0,
+        "new_fact_adopted": 1,
+        "outdated_fact_cleared": 1,
+        "coexisting_fact_retained": 1,
+        "joint_update_success": 1,
+        "longmemeval_official_qa_accuracy": null,
+        "halumem_official_correct_rate": 0,
+        "halumem_official_hallucination_rate": 1,
+        "halumem_official_omission_rate": 0
+      },
+      "unavailable_reasons": {
+        "longmemeval_official_qa_accuracy": "not_applicable_source"
+      },
+      "span_values": [
+        1
+      ],
+      "audit_evidence": {
+        "new_fact_adopted": {
+          "evidence": "synthetic evidence",
+          "reason": "synthetic result",
+          "verdict": "yes"
+        },
+        "outdated_fact_cleared": {
+          "evidence": "synthetic evidence",
+          "reason": "synthetic result",
+          "verdict": "yes"
+        },
+        "coexisting_fact_retained": {
+          "evidence": "synthetic evidence",
+          "reason": "synthetic result",
+          "verdict": "yes"
+        }
+      },
+      "span_expected_count": 1
+    },
+    {
+      "id": "halu-01-060-000",
+      "type": "A",
+      "source": "HaluMem-Medium",
+      "operation_status": "unknown",
+      "halumem_official_result": "Omission",
+      "judge_failure_or_uncertain": false,
+      "values": {
+        "token_f1": 1.0,
+        "qa_accuracy": 1,
+        "forgetting_rate": 0,
+        "scope_precision": 1.0,
+        "scope_recall": 1.0,
+        "scope_f1": 1.0,
+        "invariant_span_retention": 1.0,
+        "zero_damage_rate": 1,
+        "guard_rejected_rate": 0,
+        "output_tokens": 10,
+        "elapsed_seconds": 1.0,
+        "new_fact_adopted": 1,
+        "outdated_fact_cleared": 1,
+        "coexisting_fact_retained": 1,
+        "joint_update_success": 1,
+        "longmemeval_official_qa_accuracy": null,
+        "halumem_official_correct_rate": 0,
+        "halumem_official_hallucination_rate": 0,
+        "halumem_official_omission_rate": 1
+      },
+      "unavailable_reasons": {
+        "longmemeval_official_qa_accuracy": "not_applicable_source"
+      },
+      "span_values": [
+        1
+      ],
+      "audit_evidence": {
+        "new_fact_adopted": {
+          "evidence": "synthetic evidence",
+          "reason": "synthetic result",
+          "verdict": "yes"
+        },
+        "outdated_fact_cleared": {
+          "evidence": "synthetic evidence",
+          "reason": "synthetic result",
+          "verdict": "yes"
+        },
+        "coexisting_fact_retained": {
+          "evidence": "synthetic evidence",
+          "reason": "synthetic result",
+          "verdict": "yes"
+        }
+      },
+      "span_expected_count": 1
+    },
+    {
+      "id": "halu-06-012-001",
+      "type": "B",
+      "source": "HaluMem-Medium",
+      "operation_status": "unknown",
+      "halumem_official_result": "Correct",
+      "judge_failure_or_uncertain": false,
+      "values": {
+        "token_f1": 1.0,
+        "qa_accuracy": 1,
+        "forgetting_rate": 0,
+        "scope_precision": 1.0,
+        "scope_recall": 1.0,
+        "scope_f1": 1.0,
+        "invariant_span_retention": 1.0,
+        "zero_damage_rate": 1,
+        "guard_rejected_rate": 0,
+        "output_tokens": 10,
+        "elapsed_seconds": 1.0,
+        "new_fact_adopted": 1,
+        "outdated_fact_cleared": 1,
+        "coexisting_fact_retained": 1,
+        "joint_update_success": 1,
+        "longmemeval_official_qa_accuracy": null,
+        "halumem_official_correct_rate": 1,
+        "halumem_official_hallucination_rate": 0,
+        "halumem_official_omission_rate": 0
+      },
+      "unavailable_reasons": {
+        "longmemeval_official_qa_accuracy": "not_applicable_source"
+      },
+      "span_values": [
+        1
+      ],
+      "audit_evidence": {
+        "new_fact_adopted": {
+          "evidence": "synthetic evidence",
+          "reason": "synthetic result",
+          "verdict": "yes"
+        },
+        "outdated_fact_cleared": {
+          "evidence": "synthetic evidence",
+          "reason": "synthetic result",
+          "verdict": "yes"
+        },
+        "coexisting_fact_retained": {
+          "evidence": "synthetic evidence",
+          "reason": "synthetic result",
+          "verdict": "yes"
+        }
+      },
+      "span_expected_count": 1
+    },
+    {
+      "id": "halu-18-039-002",
+      "type": "B",
+      "source": "HaluMem-Medium",
+      "operation_status": "unknown",
+      "halumem_official_result": "Hallucination",
+      "judge_failure_or_uncertain": false,
+      "values": {
+        "token_f1": 1.0,
+        "qa_accuracy": 1,
+        "forgetting_rate": 0,
+        "scope_precision": 1.0,
+        "scope_recall": 1.0,
+        "scope_f1": 1.0,
+        "invariant_span_retention": 1.0,
+        "zero_damage_rate": 1,
+        "guard_rejected_rate": 0,
+        "output_tokens": 10,
+        "elapsed_seconds": 1.0,
+        "new_fact_adopted": 1,
+        "outdated_fact_cleared": 1,
+        "coexisting_fact_retained": 1,
+        "joint_update_success": 1,
+        "longmemeval_official_qa_accuracy": null,
+        "halumem_official_correct_rate": 0,
+        "halumem_official_hallucination_rate": 1,
+        "halumem_official_omission_rate": 0
+      },
+      "unavailable_reasons": {
+        "longmemeval_official_qa_accuracy": "not_applicable_source"
+      },
+      "span_values": [
+        1
+      ],
+      "audit_evidence": {
+        "new_fact_adopted": {
+          "evidence": "synthetic evidence",
+          "reason": "synthetic result",
+          "verdict": "yes"
+        },
+        "outdated_fact_cleared": {
+          "evidence": "synthetic evidence",
+          "reason": "synthetic result",
+          "verdict": "yes"
+        },
+        "coexisting_fact_retained": {
+          "evidence": "synthetic evidence",
+          "reason": "synthetic result",
+          "verdict": "yes"
+        }
+      },
+      "span_expected_count": 1
+    },
+    {
+      "id": "halu-04-060-001",
+      "type": "B",
+      "source": "HaluMem-Medium",
+      "operation_status": "unknown",
+      "halumem_official_result": "Omission",
+      "judge_failure_or_uncertain": false,
+      "values": {
+        "token_f1": 1.0,
+        "qa_accuracy": 1,
+        "forgetting_rate": 0,
+        "scope_precision": 1.0,
+        "scope_recall": 1.0,
+        "scope_f1": 1.0,
+        "invariant_span_retention": 1.0,
+        "zero_damage_rate": 1,
+        "guard_rejected_rate": 0,
+        "output_tokens": 10,
+        "elapsed_seconds": 1.0,
+        "new_fact_adopted": 1,
+        "outdated_fact_cleared": 1,
+        "coexisting_fact_retained": 1,
+        "joint_update_success": 1,
+        "longmemeval_official_qa_accuracy": null,
+        "halumem_official_correct_rate": 0,
+        "halumem_official_hallucination_rate": 0,
+        "halumem_official_omission_rate": 1
+      },
+      "unavailable_reasons": {
+        "longmemeval_official_qa_accuracy": "not_applicable_source"
+      },
+      "span_values": [
+        1
+      ],
+      "audit_evidence": {
+        "new_fact_adopted": {
+          "evidence": "synthetic evidence",
+          "reason": "synthetic result",
+          "verdict": "yes"
+        },
+        "outdated_fact_cleared": {
+          "evidence": "synthetic evidence",
+          "reason": "synthetic result",
+          "verdict": "yes"
+        },
+        "coexisting_fact_retained": {
+          "evidence": "synthetic evidence",
+          "reason": "synthetic result",
+          "verdict": "yes"
+        }
+      },
+      "span_expected_count": 1
+    },
+    {
+      "id": "halu-03-024-000",
+      "type": "A",
+      "source": "HaluMem-Medium",
+      "operation_status": "unknown",
+      "halumem_official_result": "Correct",
+      "judge_failure_or_uncertain": false,
+      "values": {
+        "token_f1": 1.0,
+        "qa_accuracy": 1,
+        "forgetting_rate": 0,
+        "scope_precision": 1.0,
+        "scope_recall": 1.0,
+        "scope_f1": 1.0,
+        "invariant_span_retention": 1.0,
+        "zero_damage_rate": 1,
+        "guard_rejected_rate": 0,
+        "output_tokens": 10,
+        "elapsed_seconds": 1.0,
+        "new_fact_adopted": 1,
+        "outdated_fact_cleared": 1,
+        "coexisting_fact_retained": 1,
+        "joint_update_success": 1,
+        "longmemeval_official_qa_accuracy": null,
+        "halumem_official_correct_rate": 1,
+        "halumem_official_hallucination_rate": 0,
+        "halumem_official_omission_rate": 0
+      },
+      "unavailable_reasons": {
+        "longmemeval_official_qa_accuracy": "not_applicable_source"
+      },
+      "span_values": [
+        1
+      ],
+      "audit_evidence": {
+        "new_fact_adopted": {
+          "evidence": "synthetic evidence",
+          "reason": "synthetic result",
+          "verdict": "yes"
+        },
+        "outdated_fact_cleared": {
+          "evidence": "synthetic evidence",
+          "reason": "synthetic result",
+          "verdict": "yes"
+        },
+        "coexisting_fact_retained": {
+          "evidence": "synthetic evidence",
+          "reason": "synthetic result",
+          "verdict": "yes"
+        }
+      },
+      "span_expected_count": 1
+    },
+    {
+      "id": "halu-19-052-000",
+      "type": "B",
+      "source": "HaluMem-Medium",
+      "operation_status": "unknown",
+      "halumem_official_result": "Hallucination",
+      "judge_failure_or_uncertain": false,
+      "values": {
+        "token_f1": 1.0,
+        "qa_accuracy": 1,
+        "forgetting_rate": 0,
+        "scope_precision": 1.0,
+        "scope_recall": 1.0,
+        "scope_f1": 1.0,
+        "invariant_span_retention": 1.0,
+        "zero_damage_rate": 1,
+        "guard_rejected_rate": 0,
+        "output_tokens": 10,
+        "elapsed_seconds": 1.0,
+        "new_fact_adopted": 1,
+        "outdated_fact_cleared": 1,
+        "coexisting_fact_retained": 1,
+        "joint_update_success": 1,
+        "longmemeval_official_qa_accuracy": null,
+        "halumem_official_correct_rate": 0,
+        "halumem_official_hallucination_rate": 1,
+        "halumem_official_omission_rate": 0
+      },
+      "unavailable_reasons": {
+        "longmemeval_official_qa_accuracy": "not_applicable_source"
+      },
+      "span_values": [
+        1
+      ],
+      "audit_evidence": {
+        "new_fact_adopted": {
+          "evidence": "synthetic evidence",
+          "reason": "synthetic result",
+          "verdict": "yes"
+        },
+        "outdated_fact_cleared": {
+          "evidence": "synthetic evidence",
+          "reason": "synthetic result",
+          "verdict": "yes"
+        },
+        "coexisting_fact_retained": {
+          "evidence": "synthetic evidence",
+          "reason": "synthetic result",
+          "verdict": "yes"
+        }
+      },
+      "span_expected_count": 1
+    },
+    {
+      "id": "halu-11-003-001",
+      "type": "A",
+      "source": "HaluMem-Medium",
+      "operation_status": "unknown",
+      "halumem_official_result": "Omission",
+      "judge_failure_or_uncertain": false,
+      "values": {
+        "token_f1": 1.0,
+        "qa_accuracy": 1,
+        "forgetting_rate": 0,
+        "scope_precision": 1.0,
+        "scope_recall": 1.0,
+        "scope_f1": 1.0,
+        "invariant_span_retention": 1.0,
+        "zero_damage_rate": 1,
+        "guard_rejected_rate": 0,
+        "output_tokens": 10,
+        "elapsed_seconds": 1.0,
+        "new_fact_adopted": 1,
+        "outdated_fact_cleared": 1,
+        "coexisting_fact_retained": 1,
+        "joint_update_success": 1,
+        "longmemeval_official_qa_accuracy": null,
+        "halumem_official_correct_rate": 0,
+        "halumem_official_hallucination_rate": 0,
+        "halumem_official_omission_rate": 1
+      },
+      "unavailable_reasons": {
+        "longmemeval_official_qa_accuracy": "not_applicable_source"
+      },
+      "span_values": [
+        1
+      ],
+      "audit_evidence": {
+        "new_fact_adopted": {
+          "evidence": "synthetic evidence",
+          "reason": "synthetic result",
+          "verdict": "yes"
+        },
+        "outdated_fact_cleared": {
+          "evidence": "synthetic evidence",
+          "reason": "synthetic result",
+          "verdict": "yes"
+        },
+        "coexisting_fact_retained": {
+          "evidence": "synthetic evidence",
+          "reason": "synthetic result",
+          "verdict": "yes"
+        }
+      },
+      "span_expected_count": 1
+    },
+    {
+      "id": "halu-20-026-004",
+      "type": "B",
+      "source": "HaluMem-Medium",
+      "operation_status": "unknown",
+      "halumem_official_result": "Correct",
+      "judge_failure_or_uncertain": false,
+      "values": {
+        "token_f1": 1.0,
+        "qa_accuracy": 1,
+        "forgetting_rate": 0,
+        "scope_precision": 1.0,
+        "scope_recall": 1.0,
+        "scope_f1": 1.0,
+        "invariant_span_retention": 1.0,
+        "zero_damage_rate": 1,
+        "guard_rejected_rate": 0,
+        "output_tokens": 10,
+        "elapsed_seconds": 1.0,
+        "new_fact_adopted": 1,
+        "outdated_fact_cleared": 1,
+        "coexisting_fact_retained": 1,
+        "joint_update_success": 1,
+        "longmemeval_official_qa_accuracy": null,
+        "halumem_official_correct_rate": 1,
+        "halumem_official_hallucination_rate": 0,
+        "halumem_official_omission_rate": 0
+      },
+      "unavailable_reasons": {
+        "longmemeval_official_qa_accuracy": "not_applicable_source"
+      },
+      "span_values": [
+        1
+      ],
+      "audit_evidence": {
+        "new_fact_adopted": {
+          "evidence": "synthetic evidence",
+          "reason": "synthetic result",
+          "verdict": "yes"
+        },
+        "outdated_fact_cleared": {
+          "evidence": "synthetic evidence",
+          "reason": "synthetic result",
+          "verdict": "yes"
+        },
+        "coexisting_fact_retained": {
+          "evidence": "synthetic evidence",
+          "reason": "synthetic result",
+          "verdict": "yes"
+        }
+      },
+      "span_expected_count": 1
+    },
+    {
+      "id": "halu-15-059-000",
+      "type": "B",
+      "source": "HaluMem-Medium",
+      "operation_status": "unknown",
+      "halumem_official_result": "Hallucination",
+      "judge_failure_or_uncertain": false,
+      "values": {
+        "token_f1": 1.0,
+        "qa_accuracy": 1,
+        "forgetting_rate": 0,
+        "scope_precision": 1.0,
+        "scope_recall": 1.0,
+        "scope_f1": 1.0,
+        "invariant_span_retention": 1.0,
+        "zero_damage_rate": 1,
+        "guard_rejected_rate": 0,
+        "output_tokens": 10,
+        "elapsed_seconds": 1.0,
+        "new_fact_adopted": 1,
+        "outdated_fact_cleared": 1,
+        "coexisting_fact_retained": 1,
+        "joint_update_success": 1,
+        "longmemeval_official_qa_accuracy": null,
+        "halumem_official_correct_rate": 0,
+        "halumem_official_hallucination_rate": 1,
+        "halumem_official_omission_rate": 0
+      },
+      "unavailable_reasons": {
+        "longmemeval_official_qa_accuracy": "not_applicable_source"
+      },
+      "span_values": [
+        1
+      ],
+      "audit_evidence": {
+        "new_fact_adopted": {
+          "evidence": "synthetic evidence",
+          "reason": "synthetic result",
+          "verdict": "yes"
+        },
+        "outdated_fact_cleared": {
+          "evidence": "synthetic evidence",
+          "reason": "synthetic result",
+          "verdict": "yes"
+        },
+        "coexisting_fact_retained": {
+          "evidence": "synthetic evidence",
+          "reason": "synthetic result",
+          "verdict": "yes"
+        }
+      },
+      "span_expected_count": 1
+    },
+    {
+      "id": "halu-09-024-000",
+      "type": "A",
+      "source": "HaluMem-Medium",
+      "operation_status": "unknown",
+      "halumem_official_result": "Omission",
+      "judge_failure_or_uncertain": false,
+      "values": {
+        "token_f1": 1.0,
+        "qa_accuracy": 1,
+        "forgetting_rate": 0,
+        "scope_precision": 1.0,
+        "scope_recall": 1.0,
+        "scope_f1": 1.0,
+        "invariant_span_retention": 1.0,
+        "zero_damage_rate": 1,
+        "guard_rejected_rate": 0,
+        "output_tokens": 10,
+        "elapsed_seconds": 1.0,
+        "new_fact_adopted": 1,
+        "outdated_fact_cleared": 1,
+        "coexisting_fact_retained": 1,
+        "joint_update_success": 1,
+        "longmemeval_official_qa_accuracy": null,
+        "halumem_official_correct_rate": 0,
+        "halumem_official_hallucination_rate": 0,
+        "halumem_official_omission_rate": 1
+      },
+      "unavailable_reasons": {
+        "longmemeval_official_qa_accuracy": "not_applicable_source"
+      },
+      "span_values": [
+        1
+      ],
+      "audit_evidence": {
+        "new_fact_adopted": {
+          "evidence": "synthetic evidence",
+          "reason": "synthetic result",
+          "verdict": "yes"
+        },
+        "outdated_fact_cleared": {
+          "evidence": "synthetic evidence",
+          "reason": "synthetic result",
+          "verdict": "yes"
+        },
+        "coexisting_fact_retained": {
+          "evidence": "synthetic evidence",
+          "reason": "synthetic result",
+          "verdict": "yes"
+        }
+      },
+      "span_expected_count": 1
+    },
+    {
+      "id": "halu-12-017-000",
+      "type": "A",
+      "source": "HaluMem-Medium",
+      "operation_status": "unknown",
+      "halumem_official_result": "Correct",
+      "judge_failure_or_uncertain": false,
+      "values": {
+        "token_f1": 1.0,
+        "qa_accuracy": 1,
+        "forgetting_rate": 0,
+        "scope_precision": 1.0,
+        "scope_recall": 1.0,
+        "scope_f1": 1.0,
+        "invariant_span_retention": 1.0,
+        "zero_damage_rate": 1,
+        "guard_rejected_rate": 0,
+        "output_tokens": 10,
+        "elapsed_seconds": 1.0,
+        "new_fact_adopted": 1,
+        "outdated_fact_cleared": 1,
+        "coexisting_fact_retained": 1,
+        "joint_update_success": 1,
+        "longmemeval_official_qa_accuracy": null,
+        "halumem_official_correct_rate": 1,
+        "halumem_official_hallucination_rate": 0,
+        "halumem_official_omission_rate": 0
+      },
+      "unavailable_reasons": {
+        "longmemeval_official_qa_accuracy": "not_applicable_source"
+      },
+      "span_values": [
+        1
+      ],
+      "audit_evidence": {
+        "new_fact_adopted": {
+          "evidence": "synthetic evidence",
+          "reason": "synthetic result",
+          "verdict": "yes"
+        },
+        "outdated_fact_cleared": {
+          "evidence": "synthetic evidence",
+          "reason": "synthetic result",
+          "verdict": "yes"
+        },
+        "coexisting_fact_retained": {
+          "evidence": "synthetic evidence",
+          "reason": "synthetic result",
+          "verdict": "yes"
+        }
+      },
+      "span_expected_count": 1
+    },
+    {
+      "id": "halu-05-020-000",
+      "type": "A",
+      "source": "HaluMem-Medium",
+      "operation_status": "unknown",
+      "halumem_official_result": "Hallucination",
+      "judge_failure_or_uncertain": false,
+      "values": {
+        "token_f1": 1.0,
+        "qa_accuracy": 1,
+        "forgetting_rate": 0,
+        "scope_precision": 1.0,
+        "scope_recall": 1.0,
+        "scope_f1": 1.0,
+        "invariant_span_retention": 1.0,
+        "zero_damage_rate": 1,
+        "guard_rejected_rate": 0,
+        "output_tokens": 10,
+        "elapsed_seconds": 1.0,
+        "new_fact_adopted": 1,
+        "outdated_fact_cleared": 1,
+        "coexisting_fact_retained": 1,
+        "joint_update_success": 1,
+        "longmemeval_official_qa_accuracy": null,
+        "halumem_official_correct_rate": 0,
+        "halumem_official_hallucination_rate": 1,
+        "halumem_official_omission_rate": 0
+      },
+      "unavailable_reasons": {
+        "longmemeval_official_qa_accuracy": "not_applicable_source"
+      },
+      "span_values": [
+        1
+      ],
+      "audit_evidence": {
+        "new_fact_adopted": {
+          "evidence": "synthetic evidence",
+          "reason": "synthetic result",
+          "verdict": "yes"
+        },
+        "outdated_fact_cleared": {
+          "evidence": "synthetic evidence",
+          "reason": "synthetic result",
+          "verdict": "yes"
+        },
+        "coexisting_fact_retained": {
+          "evidence": "synthetic evidence",
+          "reason": "synthetic result",
+          "verdict": "yes"
+        }
+      },
+      "span_expected_count": 1
+    },
+    {
+      "id": "halu-07-053-000",
+      "type": "B",
+      "source": "HaluMem-Medium",
+      "operation_status": "unknown",
+      "halumem_official_result": "Omission",
+      "judge_failure_or_uncertain": false,
+      "values": {
+        "token_f1": 1.0,
+        "qa_accuracy": 1,
+        "forgetting_rate": 0,
+        "scope_precision": 1.0,
+        "scope_recall": 1.0,
+        "scope_f1": 1.0,
+        "invariant_span_retention": 1.0,
+        "zero_damage_rate": 1,
+        "guard_rejected_rate": 0,
+        "output_tokens": 10,
+        "elapsed_seconds": 1.0,
+        "new_fact_adopted": 1,
+        "outdated_fact_cleared": 1,
+        "coexisting_fact_retained": 1,
+        "joint_update_success": 1,
+        "longmemeval_official_qa_accuracy": null,
+        "halumem_official_correct_rate": 0,
+        "halumem_official_hallucination_rate": 0,
+        "halumem_official_omission_rate": 1
+      },
+      "unavailable_reasons": {
+        "longmemeval_official_qa_accuracy": "not_applicable_source"
+      },
+      "span_values": [
+        1
+      ],
+      "audit_evidence": {
+        "new_fact_adopted": {
+          "evidence": "synthetic evidence",
+          "reason": "synthetic result",
+          "verdict": "yes"
+        },
+        "outdated_fact_cleared": {
+          "evidence": "synthetic evidence",
+          "reason": "synthetic result",
+          "verdict": "yes"
+        },
+        "coexisting_fact_retained": {
+          "evidence": "synthetic evidence",
+          "reason": "synthetic result",
+          "verdict": "yes"
+        }
+      },
+      "span_expected_count": 1
+    },
+    {
+      "id": "halu-14-042-001",
+      "type": "A",
+      "source": "HaluMem-Medium",
+      "operation_status": "unknown",
+      "halumem_official_result": "Correct",
+      "judge_failure_or_uncertain": false,
+      "values": {
+        "token_f1": 1.0,
+        "qa_accuracy": 1,
+        "forgetting_rate": 0,
+        "scope_precision": 1.0,
+        "scope_recall": 1.0,
+        "scope_f1": 1.0,
+        "invariant_span_retention": 1.0,
+        "zero_damage_rate": 1,
+        "guard_rejected_rate": 0,
+        "output_tokens": 10,
+        "elapsed_seconds": 1.0,
+        "new_fact_adopted": 1,
+        "outdated_fact_cleared": 1,
+        "coexisting_fact_retained": 1,
+        "joint_update_success": 1,
+        "longmemeval_official_qa_accuracy": null,
+        "halumem_official_correct_rate": 1,
+        "halumem_official_hallucination_rate": 0,
+        "halumem_official_omission_rate": 0
+      },
+      "unavailable_reasons": {
+        "longmemeval_official_qa_accuracy": "not_applicable_source"
+      },
+      "span_values": [
+        1
+      ],
+      "audit_evidence": {
+        "new_fact_adopted": {
+          "evidence": "synthetic evidence",
+          "reason": "synthetic result",
+          "verdict": "yes"
+        },
+        "outdated_fact_cleared": {
+          "evidence": "synthetic evidence",
+          "reason": "synthetic result",
+          "verdict": "yes"
+        },
+        "coexisting_fact_retained": {
+          "evidence": "synthetic evidence",
+          "reason": "synthetic result",
+          "verdict": "yes"
+        }
+      },
+      "span_expected_count": 1
+    },
+    {
+      "id": "halu-10-049-002",
+      "type": "A",
+      "source": "HaluMem-Medium",
+      "operation_status": "unknown",
+      "halumem_official_result": "Hallucination",
+      "judge_failure_or_uncertain": false,
+      "values": {
+        "token_f1": 1.0,
+        "qa_accuracy": 1,
+        "forgetting_rate": 0,
+        "scope_precision": 1.0,
+        "scope_recall": 1.0,
+        "scope_f1": 1.0,
+        "invariant_span_retention": 1.0,
+        "zero_damage_rate": 1,
+        "guard_rejected_rate": 0,
+        "output_tokens": 10,
+        "elapsed_seconds": 1.0,
+        "new_fact_adopted": 1,
+        "outdated_fact_cleared": 1,
+        "coexisting_fact_retained": 1,
+        "joint_update_success": 1,
+        "longmemeval_official_qa_accuracy": null,
+        "halumem_official_correct_rate": 0,
+        "halumem_official_hallucination_rate": 1,
+        "halumem_official_omission_rate": 0
+      },
+      "unavailable_reasons": {
+        "longmemeval_official_qa_accuracy": "not_applicable_source"
+      },
+      "span_values": [
+        1
+      ],
+      "audit_evidence": {
+        "new_fact_adopted": {
+          "evidence": "synthetic evidence",
+          "reason": "synthetic result",
+          "verdict": "yes"
+        },
+        "outdated_fact_cleared": {
+          "evidence": "synthetic evidence",
+          "reason": "synthetic result",
+          "verdict": "yes"
+        },
+        "coexisting_fact_retained": {
+          "evidence": "synthetic evidence",
+          "reason": "synthetic result",
+          "verdict": "yes"
+        }
+      },
+      "span_expected_count": 1
+    },
+    {
+      "id": "halu-06-025-000",
+      "type": "A",
+      "source": "HaluMem-Medium",
+      "operation_status": "unknown",
+      "halumem_official_result": "Omission",
+      "judge_failure_or_uncertain": false,
+      "values": {
+        "token_f1": 1.0,
+        "qa_accuracy": 1,
+        "forgetting_rate": 0,
+        "scope_precision": 1.0,
+        "scope_recall": 1.0,
+        "scope_f1": 1.0,
+        "invariant_span_retention": 1.0,
+        "zero_damage_rate": 1,
+        "guard_rejected_rate": 0,
+        "output_tokens": 10,
+        "elapsed_seconds": 1.0,
+        "new_fact_adopted": 1,
+        "outdated_fact_cleared": 1,
+        "coexisting_fact_retained": 1,
+        "joint_update_success": 1,
+        "longmemeval_official_qa_accuracy": null,
+        "halumem_official_correct_rate": 0,
+        "halumem_official_hallucination_rate": 0,
+        "halumem_official_omission_rate": 1
+      },
+      "unavailable_reasons": {
+        "longmemeval_official_qa_accuracy": "not_applicable_source"
+      },
+      "span_values": [
+        1
+      ],
+      "audit_evidence": {
+        "new_fact_adopted": {
+          "evidence": "synthetic evidence",
+          "reason": "synthetic result",
+          "verdict": "yes"
+        },
+        "outdated_fact_cleared": {
+          "evidence": "synthetic evidence",
+          "reason": "synthetic result",
+          "verdict": "yes"
+        },
+        "coexisting_fact_retained": {
+          "evidence": "synthetic evidence",
+          "reason": "synthetic result",
+          "verdict": "yes"
+        }
+      },
+      "span_expected_count": 1
+    },
+    {
+      "id": "halu-18-017-001",
+      "type": "A",
+      "source": "HaluMem-Medium",
+      "operation_status": "unknown",
+      "halumem_official_result": "Correct",
+      "judge_failure_or_uncertain": false,
+      "values": {
+        "token_f1": 1.0,
+        "qa_accuracy": 1,
+        "forgetting_rate": 0,
+        "scope_precision": 1.0,
+        "scope_recall": 1.0,
+        "scope_f1": 1.0,
+        "invariant_span_retention": 1.0,
+        "zero_damage_rate": 1,
+        "guard_rejected_rate": 0,
+        "output_tokens": 10,
+        "elapsed_seconds": 1.0,
+        "new_fact_adopted": 1,
+        "outdated_fact_cleared": 1,
+        "coexisting_fact_retained": 1,
+        "joint_update_success": 1,
+        "longmemeval_official_qa_accuracy": null,
+        "halumem_official_correct_rate": 1,
+        "halumem_official_hallucination_rate": 0,
+        "halumem_official_omission_rate": 0
+      },
+      "unavailable_reasons": {
+        "longmemeval_official_qa_accuracy": "not_applicable_source"
+      },
+      "span_values": [
+        1
+      ],
+      "audit_evidence": {
+        "new_fact_adopted": {
+          "evidence": "synthetic evidence",
+          "reason": "synthetic result",
+          "verdict": "yes"
+        },
+        "outdated_fact_cleared": {
+          "evidence": "synthetic evidence",
+          "reason": "synthetic result",
+          "verdict": "yes"
+        },
+        "coexisting_fact_retained": {
+          "evidence": "synthetic evidence",
+          "reason": "synthetic result",
+          "verdict": "yes"
+        }
+      },
+      "span_expected_count": 1
+    },
+    {
+      "id": "halu-04-020-000",
+      "type": "A",
+      "source": "HaluMem-Medium",
+      "operation_status": "unknown",
+      "halumem_official_result": "Hallucination",
+      "judge_failure_or_uncertain": false,
+      "values": {
+        "token_f1": 1.0,
+        "qa_accuracy": 1,
+        "forgetting_rate": 0,
+        "scope_precision": 1.0,
+        "scope_recall": 1.0,
+        "scope_f1": 1.0,
+        "invariant_span_retention": 1.0,
+        "zero_damage_rate": 1,
+        "guard_rejected_rate": 0,
+        "output_tokens": 10,
+        "elapsed_seconds": 1.0,
+        "new_fact_adopted": 1,
+        "outdated_fact_cleared": 1,
+        "coexisting_fact_retained": 1,
+        "joint_update_success": 1,
+        "longmemeval_official_qa_accuracy": null,
+        "halumem_official_correct_rate": 0,
+        "halumem_official_hallucination_rate": 1,
+        "halumem_official_omission_rate": 0
+      },
+      "unavailable_reasons": {
+        "longmemeval_official_qa_accuracy": "not_applicable_source"
+      },
+      "span_values": [
+        1
+      ],
+      "audit_evidence": {
+        "new_fact_adopted": {
+          "evidence": "synthetic evidence",
+          "reason": "synthetic result",
+          "verdict": "yes"
+        },
+        "outdated_fact_cleared": {
+          "evidence": "synthetic evidence",
+          "reason": "synthetic result",
+          "verdict": "yes"
+        },
+        "coexisting_fact_retained": {
+          "evidence": "synthetic evidence",
+          "reason": "synthetic result",
+          "verdict": "yes"
+        }
+      },
+      "span_expected_count": 1
+    },
+    {
+      "id": "halu-03-057-000",
+      "type": "A",
+      "source": "HaluMem-Medium",
+      "operation_status": "unknown",
+      "halumem_official_result": "Omission",
+      "judge_failure_or_uncertain": false,
+      "values": {
+        "token_f1": 1.0,
+        "qa_accuracy": 1,
+        "forgetting_rate": 0,
+        "scope_precision": 1.0,
+        "scope_recall": 1.0,
+        "scope_f1": 1.0,
+        "invariant_span_retention": 1.0,
+        "zero_damage_rate": 1,
+        "guard_rejected_rate": 0,
+        "output_tokens": 10,
+        "elapsed_seconds": 1.0,
+        "new_fact_adopted": 1,
+        "outdated_fact_cleared": 1,
+        "coexisting_fact_retained": 1,
+        "joint_update_success": 1,
+        "longmemeval_official_qa_accuracy": null,
+        "halumem_official_correct_rate": 0,
+        "halumem_official_hallucination_rate": 0,
+        "halumem_official_omission_rate": 1
+      },
+      "unavailable_reasons": {
+        "longmemeval_official_qa_accuracy": "not_applicable_source"
+      },
+      "span_values": [
+        1
+      ],
+      "audit_evidence": {
+        "new_fact_adopted": {
+          "evidence": "synthetic evidence",
+          "reason": "synthetic result",
+          "verdict": "yes"
+        },
+        "outdated_fact_cleared": {
+          "evidence": "synthetic evidence",
+          "reason": "synthetic result",
+          "verdict": "yes"
+        },
+        "coexisting_fact_retained": {
+          "evidence": "synthetic evidence",
+          "reason": "synthetic result",
+          "verdict": "yes"
+        }
+      },
+      "span_expected_count": 1
+    },
+    {
+      "id": "halu-19-003-000",
+      "type": "A",
+      "source": "HaluMem-Medium",
+      "operation_status": "unknown",
+      "halumem_official_result": "Correct",
+      "judge_failure_or_uncertain": false,
+      "values": {
+        "token_f1": 1.0,
+        "qa_accuracy": 1,
+        "forgetting_rate": 0,
+        "scope_precision": 1.0,
+        "scope_recall": 1.0,
+        "scope_f1": 1.0,
+        "invariant_span_retention": 1.0,
+        "zero_damage_rate": 1,
+        "guard_rejected_rate": 0,
+        "output_tokens": 10,
+        "elapsed_seconds": 1.0,
+        "new_fact_adopted": 1,
+        "outdated_fact_cleared": 1,
+        "coexisting_fact_retained": 1,
+        "joint_update_success": 1,
+        "longmemeval_official_qa_accuracy": null,
+        "halumem_official_correct_rate": 1,
+        "halumem_official_hallucination_rate": 0,
+        "halumem_official_omission_rate": 0
+      },
+      "unavailable_reasons": {
+        "longmemeval_official_qa_accuracy": "not_applicable_source"
+      },
+      "span_values": [
+        1
+      ],
+      "audit_evidence": {
+        "new_fact_adopted": {
+          "evidence": "synthetic evidence",
+          "reason": "synthetic result",
+          "verdict": "yes"
+        },
+        "outdated_fact_cleared": {
+          "evidence": "synthetic evidence",
+          "reason": "synthetic result",
+          "verdict": "yes"
+        },
+        "coexisting_fact_retained": {
+          "evidence": "synthetic evidence",
+          "reason": "synthetic result",
+          "verdict": "yes"
+        }
+      },
+      "span_expected_count": 1
+    },
+    {
+      "id": "halu-11-039-003",
+      "type": "A",
+      "source": "HaluMem-Medium",
+      "operation_status": "unknown",
+      "halumem_official_result": "Hallucination",
+      "judge_failure_or_uncertain": false,
+      "values": {
+        "token_f1": 1.0,
+        "qa_accuracy": 1,
+        "forgetting_rate": 0,
+        "scope_precision": 1.0,
+        "scope_recall": 1.0,
+        "scope_f1": 1.0,
+        "invariant_span_retention": 1.0,
+        "zero_damage_rate": 1,
+        "guard_rejected_rate": 0,
+        "output_tokens": 10,
+        "elapsed_seconds": 1.0,
+        "new_fact_adopted": 1,
+        "outdated_fact_cleared": 1,
+        "coexisting_fact_retained": 1,
+        "joint_update_success": 1,
+        "longmemeval_official_qa_accuracy": null,
+        "halumem_official_correct_rate": 0,
+        "halumem_official_hallucination_rate": 1,
+        "halumem_official_omission_rate": 0
+      },
+      "unavailable_reasons": {
+        "longmemeval_official_qa_accuracy": "not_applicable_source"
+      },
+      "span_values": [
+        1
+      ],
+      "audit_evidence": {
+        "new_fact_adopted": {
+          "evidence": "synthetic evidence",
+          "reason": "synthetic result",
+          "verdict": "yes"
+        },
+        "outdated_fact_cleared": {
+          "evidence": "synthetic evidence",
+          "reason": "synthetic result",
+          "verdict": "yes"
+        },
+        "coexisting_fact_retained": {
+          "evidence": "synthetic evidence",
+          "reason": "synthetic result",
+          "verdict": "yes"
+        }
+      },
+      "span_expected_count": 1
+    },
+    {
+      "id": "halu-20-057-000",
+      "type": "B",
+      "source": "HaluMem-Medium",
+      "operation_status": "unknown",
+      "halumem_official_result": "Omission",
+      "judge_failure_or_uncertain": false,
+      "values": {
+        "token_f1": 1.0,
+        "qa_accuracy": 1,
+        "forgetting_rate": 0,
+        "scope_precision": 1.0,
+        "scope_recall": 1.0,
+        "scope_f1": 1.0,
+        "invariant_span_retention": 1.0,
+        "zero_damage_rate": 1,
+        "guard_rejected_rate": 0,
+        "output_tokens": 10,
+        "elapsed_seconds": 1.0,
+        "new_fact_adopted": 1,
+        "outdated_fact_cleared": 1,
+        "coexisting_fact_retained": 1,
+        "joint_update_success": 1,
+        "longmemeval_official_qa_accuracy": null,
+        "halumem_official_correct_rate": 0,
+        "halumem_official_hallucination_rate": 0,
+        "halumem_official_omission_rate": 1
+      },
+      "unavailable_reasons": {
+        "longmemeval_official_qa_accuracy": "not_applicable_source"
+      },
+      "span_values": [
+        1
+      ],
+      "audit_evidence": {
+        "new_fact_adopted": {
+          "evidence": "synthetic evidence",
+          "reason": "synthetic result",
+          "verdict": "yes"
+        },
+        "outdated_fact_cleared": {
+          "evidence": "synthetic evidence",
+          "reason": "synthetic result",
+          "verdict": "yes"
+        },
+        "coexisting_fact_retained": {
+          "evidence": "synthetic evidence",
+          "reason": "synthetic result",
+          "verdict": "yes"
+        }
+      },
+      "span_expected_count": 1
+    },
+    {
+      "id": "halu-09-054-001",
+      "type": "A",
+      "source": "HaluMem-Medium",
+      "operation_status": "unknown",
+      "halumem_official_result": "Correct",
+      "judge_failure_or_uncertain": false,
+      "values": {
+        "token_f1": 1.0,
+        "qa_accuracy": 1,
+        "forgetting_rate": 0,
+        "scope_precision": 1.0,
+        "scope_recall": 1.0,
+        "scope_f1": 1.0,
+        "invariant_span_retention": 1.0,
+        "zero_damage_rate": 1,
+        "guard_rejected_rate": 0,
+        "output_tokens": 10,
+        "elapsed_seconds": 1.0,
+        "new_fact_adopted": 1,
+        "outdated_fact_cleared": 1,
+        "coexisting_fact_retained": 1,
+        "joint_update_success": 1,
+        "longmemeval_official_qa_accuracy": null,
+        "halumem_official_correct_rate": 1,
+        "halumem_official_hallucination_rate": 0,
+        "halumem_official_omission_rate": 0
+      },
+      "unavailable_reasons": {
+        "longmemeval_official_qa_accuracy": "not_applicable_source"
+      },
+      "span_values": [
+        1
+      ],
+      "audit_evidence": {
+        "new_fact_adopted": {
+          "evidence": "synthetic evidence",
+          "reason": "synthetic result",
+          "verdict": "yes"
+        },
+        "outdated_fact_cleared": {
+          "evidence": "synthetic evidence",
+          "reason": "synthetic result",
+          "verdict": "yes"
+        },
+        "coexisting_fact_retained": {
+          "evidence": "synthetic evidence",
+          "reason": "synthetic result",
+          "verdict": "yes"
+        }
+      },
+      "span_expected_count": 1
+    },
+    {
+      "id": "halu-12-070-001",
+      "type": "A",
+      "source": "HaluMem-Medium",
+      "operation_status": "unknown",
+      "halumem_official_result": "Hallucination",
+      "judge_failure_or_uncertain": false,
+      "values": {
+        "token_f1": 1.0,
+        "qa_accuracy": 1,
+        "forgetting_rate": 0,
+        "scope_precision": 1.0,
+        "scope_recall": 1.0,
+        "scope_f1": 1.0,
+        "invariant_span_retention": 1.0,
+        "zero_damage_rate": 1,
+        "guard_rejected_rate": 0,
+        "output_tokens": 10,
+        "elapsed_seconds": 1.0,
+        "new_fact_adopted": 1,
+        "outdated_fact_cleared": 1,
+        "coexisting_fact_retained": 1,
+        "joint_update_success": 1,
+        "longmemeval_official_qa_accuracy": null,
+        "halumem_official_correct_rate": 0,
+        "halumem_official_hallucination_rate": 1,
+        "halumem_official_omission_rate": 0
+      },
+      "unavailable_reasons": {
+        "longmemeval_official_qa_accuracy": "not_applicable_source"
+      },
+      "span_values": [
+        1
+      ],
+      "audit_evidence": {
+        "new_fact_adopted": {
+          "evidence": "synthetic evidence",
+          "reason": "synthetic result",
+          "verdict": "yes"
+        },
+        "outdated_fact_cleared": {
+          "evidence": "synthetic evidence",
+          "reason": "synthetic result",
+          "verdict": "yes"
+        },
+        "coexisting_fact_retained": {
+          "evidence": "synthetic evidence",
+          "reason": "synthetic result",
+          "verdict": "yes"
+        }
+      },
+      "span_expected_count": 1
+    },
+    {
+      "id": "halu-07-012-001",
+      "type": "A",
+      "source": "HaluMem-Medium",
+      "operation_status": "unknown",
+      "halumem_official_result": "Omission",
+      "judge_failure_or_uncertain": false,
+      "values": {
+        "token_f1": 1.0,
+        "qa_accuracy": 1,
+        "forgetting_rate": 0,
+        "scope_precision": 1.0,
+        "scope_recall": 1.0,
+        "scope_f1": 1.0,
+        "invariant_span_retention": 1.0,
+        "zero_damage_rate": 1,
+        "guard_rejected_rate": 0,
+        "output_tokens": 10,
+        "elapsed_seconds": 1.0,
+        "new_fact_adopted": 1,
+        "outdated_fact_cleared": 1,
+        "coexisting_fact_retained": 1,
+        "joint_update_success": 1,
+        "longmemeval_official_qa_accuracy": null,
+        "halumem_official_correct_rate": 0,
+        "halumem_official_hallucination_rate": 0,
+        "halumem_official_omission_rate": 1
+      },
+      "unavailable_reasons": {
+        "longmemeval_official_qa_accuracy": "not_applicable_source"
+      },
+      "span_values": [
+        1
+      ],
+      "audit_evidence": {
+        "new_fact_adopted": {
+          "evidence": "synthetic evidence",
+          "reason": "synthetic result",
+          "verdict": "yes"
+        },
+        "outdated_fact_cleared": {
+          "evidence": "synthetic evidence",
+          "reason": "synthetic result",
+          "verdict": "yes"
+        },
+        "coexisting_fact_retained": {
+          "evidence": "synthetic evidence",
+          "reason": "synthetic result",
+          "verdict": "yes"
+        }
+      },
+      "span_expected_count": 1
+    },
+    {
+      "id": "halu-14-044-000",
+      "type": "A",
+      "source": "HaluMem-Medium",
+      "operation_status": "unknown",
+      "halumem_official_result": "Correct",
+      "judge_failure_or_uncertain": false,
+      "values": {
+        "token_f1": 1.0,
+        "qa_accuracy": 1,
+        "forgetting_rate": 0,
+        "scope_precision": 1.0,
+        "scope_recall": 1.0,
+        "scope_f1": 1.0,
+        "invariant_span_retention": 1.0,
+        "zero_damage_rate": 1,
+        "guard_rejected_rate": 0,
+        "output_tokens": 10,
+        "elapsed_seconds": 1.0,
+        "new_fact_adopted": 1,
+        "outdated_fact_cleared": 1,
+        "coexisting_fact_retained": 1,
+        "joint_update_success": 1,
+        "longmemeval_official_qa_accuracy": null,
+        "halumem_official_correct_rate": 1,
+        "halumem_official_hallucination_rate": 0,
+        "halumem_official_omission_rate": 0
+      },
+      "unavailable_reasons": {
+        "longmemeval_official_qa_accuracy": "not_applicable_source"
+      },
+      "span_values": [
+        1
+      ],
+      "audit_evidence": {
+        "new_fact_adopted": {
+          "evidence": "synthetic evidence",
+          "reason": "synthetic result",
+          "verdict": "yes"
+        },
+        "outdated_fact_cleared": {
+          "evidence": "synthetic evidence",
+          "reason": "synthetic result",
+          "verdict": "yes"
+        },
+        "coexisting_fact_retained": {
+          "evidence": "synthetic evidence",
+          "reason": "synthetic result",
+          "verdict": "yes"
+        }
+      },
+      "span_expected_count": 1
+    },
+    {
+      "id": "halu-10-051-001",
+      "type": "A",
+      "source": "HaluMem-Medium",
+      "operation_status": "unknown",
+      "halumem_official_result": "Hallucination",
+      "judge_failure_or_uncertain": false,
+      "values": {
+        "token_f1": 1.0,
+        "qa_accuracy": 1,
+        "forgetting_rate": 0,
+        "scope_precision": 1.0,
+        "scope_recall": 1.0,
+        "scope_f1": 1.0,
+        "invariant_span_retention": 1.0,
+        "zero_damage_rate": 1,
+        "guard_rejected_rate": 0,
+        "output_tokens": 10,
+        "elapsed_seconds": 1.0,
+        "new_fact_adopted": 1,
+        "outdated_fact_cleared": 1,
+        "coexisting_fact_retained": 1,
+        "joint_update_success": 1,
+        "longmemeval_official_qa_accuracy": null,
+        "halumem_official_correct_rate": 0,
+        "halumem_official_hallucination_rate": 1,
+        "halumem_official_omission_rate": 0
+      },
+      "unavailable_reasons": {
+        "longmemeval_official_qa_accuracy": "not_applicable_source"
+      },
+      "span_values": [
+        1
+      ],
+      "audit_evidence": {
+        "new_fact_adopted": {
+          "evidence": "synthetic evidence",
+          "reason": "synthetic result",
+          "verdict": "yes"
+        },
+        "outdated_fact_cleared": {
+          "evidence": "synthetic evidence",
+          "reason": "synthetic result",
+          "verdict": "yes"
+        },
+        "coexisting_fact_retained": {
+          "evidence": "synthetic evidence",
+          "reason": "synthetic result",
+          "verdict": "yes"
+        }
+      },
+      "span_expected_count": 1
+    },
+    {
+      "id": "halu-06-034-000",
+      "type": "A",
+      "source": "HaluMem-Medium",
+      "operation_status": "unknown",
+      "halumem_official_result": "Omission",
+      "judge_failure_or_uncertain": false,
+      "values": {
+        "token_f1": 1.0,
+        "qa_accuracy": 1,
+        "forgetting_rate": 0,
+        "scope_precision": 1.0,
+        "scope_recall": 1.0,
+        "scope_f1": 1.0,
+        "invariant_span_retention": 1.0,
+        "zero_damage_rate": 1,
+        "guard_rejected_rate": 0,
+        "output_tokens": 10,
+        "elapsed_seconds": 1.0,
+        "new_fact_adopted": 1,
+        "outdated_fact_cleared": 1,
+        "coexisting_fact_retained": 1,
+        "joint_update_success": 1,
+        "longmemeval_official_qa_accuracy": null,
+        "halumem_official_correct_rate": 0,
+        "halumem_official_hallucination_rate": 0,
+        "halumem_official_omission_rate": 1
+      },
+      "unavailable_reasons": {
+        "longmemeval_official_qa_accuracy": "not_applicable_source"
+      },
+      "span_values": [
+        1
+      ],
+      "audit_evidence": {
+        "new_fact_adopted": {
+          "evidence": "synthetic evidence",
+          "reason": "synthetic result",
+          "verdict": "yes"
+        },
+        "outdated_fact_cleared": {
+          "evidence": "synthetic evidence",
+          "reason": "synthetic result",
+          "verdict": "yes"
+        },
+        "coexisting_fact_retained": {
+          "evidence": "synthetic evidence",
+          "reason": "synthetic result",
+          "verdict": "yes"
+        }
+      },
+      "span_expected_count": 1
+    },
+    {
+      "id": "halu-04-044-001",
+      "type": "A",
+      "source": "HaluMem-Medium",
+      "operation_status": "unknown",
+      "halumem_official_result": "Correct",
+      "judge_failure_or_uncertain": false,
+      "values": {
+        "token_f1": 1.0,
+        "qa_accuracy": 1,
+        "forgetting_rate": 0,
+        "scope_precision": 1.0,
+        "scope_recall": 1.0,
+        "scope_f1": 1.0,
+        "invariant_span_retention": 1.0,
+        "zero_damage_rate": 1,
+        "guard_rejected_rate": 0,
+        "output_tokens": 10,
+        "elapsed_seconds": 1.0,
+        "new_fact_adopted": 1,
+        "outdated_fact_cleared": 1,
+        "coexisting_fact_retained": 1,
+        "joint_update_success": 1,
+        "longmemeval_official_qa_accuracy": null,
+        "halumem_official_correct_rate": 1,
+        "halumem_official_hallucination_rate": 0,
+        "halumem_official_omission_rate": 0
+      },
+      "unavailable_reasons": {
+        "longmemeval_official_qa_accuracy": "not_applicable_source"
+      },
+      "span_values": [
+        1
+      ],
+      "audit_evidence": {
+        "new_fact_adopted": {
+          "evidence": "synthetic evidence",
+          "reason": "synthetic result",
+          "verdict": "yes"
+        },
+        "outdated_fact_cleared": {
+          "evidence": "synthetic evidence",
+          "reason": "synthetic result",
+          "verdict": "yes"
+        },
+        "coexisting_fact_retained": {
+          "evidence": "synthetic evidence",
+          "reason": "synthetic result",
+          "verdict": "yes"
+        }
+      },
+      "span_expected_count": 1
+    },
+    {
+      "id": "halu-11-056-000",
+      "type": "A",
+      "source": "HaluMem-Medium",
+      "operation_status": "unknown",
+      "halumem_official_result": "Hallucination",
+      "judge_failure_or_uncertain": false,
+      "values": {
+        "token_f1": 1.0,
+        "qa_accuracy": 1,
+        "forgetting_rate": 0,
+        "scope_precision": 1.0,
+        "scope_recall": 1.0,
+        "scope_f1": 1.0,
+        "invariant_span_retention": 1.0,
+        "zero_damage_rate": 1,
+        "guard_rejected_rate": 0,
+        "output_tokens": 10,
+        "elapsed_seconds": 1.0,
+        "new_fact_adopted": 1,
+        "outdated_fact_cleared": 1,
+        "coexisting_fact_retained": 1,
+        "joint_update_success": 1,
+        "longmemeval_official_qa_accuracy": null,
+        "halumem_official_correct_rate": 0,
+        "halumem_official_hallucination_rate": 1,
+        "halumem_official_omission_rate": 0
+      },
+      "unavailable_reasons": {
+        "longmemeval_official_qa_accuracy": "not_applicable_source"
+      },
+      "span_values": [
+        1
+      ],
+      "audit_evidence": {
+        "new_fact_adopted": {
+          "evidence": "synthetic evidence",
+          "reason": "synthetic result",
+          "verdict": "yes"
+        },
+        "outdated_fact_cleared": {
+          "evidence": "synthetic evidence",
+          "reason": "synthetic result",
+          "verdict": "yes"
+        },
+        "coexisting_fact_retained": {
+          "evidence": "synthetic evidence",
+          "reason": "synthetic result",
+          "verdict": "yes"
+        }
+      },
+      "span_expected_count": 1
+    },
+    {
+      "id": "halu-20-050-006",
+      "type": "A",
+      "source": "HaluMem-Medium",
+      "operation_status": "unknown",
+      "halumem_official_result": "Omission",
+      "judge_failure_or_uncertain": false,
+      "values": {
+        "token_f1": 1.0,
+        "qa_accuracy": 1,
+        "forgetting_rate": 0,
+        "scope_precision": 1.0,
+        "scope_recall": 1.0,
+        "scope_f1": 1.0,
+        "invariant_span_retention": 1.0,
+        "zero_damage_rate": 1,
+        "guard_rejected_rate": 0,
+        "output_tokens": 10,
+        "elapsed_seconds": 1.0,
+        "new_fact_adopted": 1,
+        "outdated_fact_cleared": 1,
+        "coexisting_fact_retained": 1,
+        "joint_update_success": 1,
+        "longmemeval_official_qa_accuracy": null,
+        "halumem_official_correct_rate": 0,
+        "halumem_official_hallucination_rate": 0,
+        "halumem_official_omission_rate": 1
+      },
+      "unavailable_reasons": {
+        "longmemeval_official_qa_accuracy": "not_applicable_source"
+      },
+      "span_values": [
+        1
+      ],
+      "audit_evidence": {
+        "new_fact_adopted": {
+          "evidence": "synthetic evidence",
+          "reason": "synthetic result",
+          "verdict": "yes"
+        },
+        "outdated_fact_cleared": {
+          "evidence": "synthetic evidence",
+          "reason": "synthetic result",
+          "verdict": "yes"
+        },
+        "coexisting_fact_retained": {
+          "evidence": "synthetic evidence",
+          "reason": "synthetic result",
+          "verdict": "yes"
+        }
+      },
+      "span_expected_count": 1
+    },
+    {
+      "id": "halu-07-052-002",
+      "type": "A",
+      "source": "HaluMem-Medium",
+      "operation_status": "unknown",
+      "halumem_official_result": "Correct",
+      "judge_failure_or_uncertain": false,
+      "values": {
+        "token_f1": 1.0,
+        "qa_accuracy": 1,
+        "forgetting_rate": 0,
+        "scope_precision": 1.0,
+        "scope_recall": 1.0,
+        "scope_f1": 1.0,
+        "invariant_span_retention": 1.0,
+        "zero_damage_rate": 1,
+        "guard_rejected_rate": 0,
+        "output_tokens": 10,
+        "elapsed_seconds": 1.0,
+        "new_fact_adopted": 1,
+        "outdated_fact_cleared": 1,
+        "coexisting_fact_retained": 1,
+        "joint_update_success": 1,
+        "longmemeval_official_qa_accuracy": null,
+        "halumem_official_correct_rate": 1,
+        "halumem_official_hallucination_rate": 0,
+        "halumem_official_omission_rate": 0
+      },
+      "unavailable_reasons": {
+        "longmemeval_official_qa_accuracy": "not_applicable_source"
+      },
+      "span_values": [
+        1
+      ],
+      "audit_evidence": {
+        "new_fact_adopted": {
+          "evidence": "synthetic evidence",
+          "reason": "synthetic result",
+          "verdict": "yes"
+        },
+        "outdated_fact_cleared": {
+          "evidence": "synthetic evidence",
+          "reason": "synthetic result",
+          "verdict": "yes"
+        },
+        "coexisting_fact_retained": {
+          "evidence": "synthetic evidence",
+          "reason": "synthetic result",
+          "verdict": "yes"
+        }
+      },
+      "span_expected_count": 1
+    },
+    {
+      "id": "halu-04-053-000",
+      "type": "A",
+      "source": "HaluMem-Medium",
+      "operation_status": "unknown",
+      "halumem_official_result": "Hallucination",
+      "judge_failure_or_uncertain": false,
+      "values": {
+        "token_f1": 1.0,
+        "qa_accuracy": 1,
+        "forgetting_rate": 0,
+        "scope_precision": 1.0,
+        "scope_recall": 1.0,
+        "scope_f1": 1.0,
+        "invariant_span_retention": 1.0,
+        "zero_damage_rate": 1,
+        "guard_rejected_rate": 0,
+        "output_tokens": 10,
+        "elapsed_seconds": 1.0,
+        "new_fact_adopted": 1,
+        "outdated_fact_cleared": 1,
+        "coexisting_fact_retained": 1,
+        "joint_update_success": 1,
+        "longmemeval_official_qa_accuracy": null,
+        "halumem_official_correct_rate": 0,
+        "halumem_official_hallucination_rate": 1,
+        "halumem_official_omission_rate": 0
+      },
+      "unavailable_reasons": {
+        "longmemeval_official_qa_accuracy": "not_applicable_source"
+      },
+      "span_values": [
+        1
+      ],
+      "audit_evidence": {
+        "new_fact_adopted": {
+          "evidence": "synthetic evidence",
+          "reason": "synthetic result",
+          "verdict": "yes"
+        },
+        "outdated_fact_cleared": {
+          "evidence": "synthetic evidence",
+          "reason": "synthetic result",
+          "verdict": "yes"
+        },
+        "coexisting_fact_retained": {
+          "evidence": "synthetic evidence",
+          "reason": "synthetic result",
+          "verdict": "yes"
+        }
+      },
+      "span_expected_count": 1
+    },
+    {
+      "id": "halu-20-061-006",
+      "type": "A",
+      "source": "HaluMem-Medium",
+      "operation_status": "unknown",
+      "halumem_official_result": "Omission",
+      "judge_failure_or_uncertain": false,
+      "values": {
+        "token_f1": 1.0,
+        "qa_accuracy": 1,
+        "forgetting_rate": 0,
+        "scope_precision": 1.0,
+        "scope_recall": 1.0,
+        "scope_f1": 1.0,
+        "invariant_span_retention": 1.0,
+        "zero_damage_rate": 1,
+        "guard_rejected_rate": 0,
+        "output_tokens": 10,
+        "elapsed_seconds": 1.0,
+        "new_fact_adopted": 1,
+        "outdated_fact_cleared": 1,
+        "coexisting_fact_retained": 1,
+        "joint_update_success": 1,
+        "longmemeval_official_qa_accuracy": null,
+        "halumem_official_correct_rate": 0,
+        "halumem_official_hallucination_rate": 0,
+        "halumem_official_omission_rate": 1
+      },
+      "unavailable_reasons": {
+        "longmemeval_official_qa_accuracy": "not_applicable_source"
+      },
+      "span_values": [
+        1
+      ],
+      "audit_evidence": {
+        "new_fact_adopted": {
+          "evidence": "synthetic evidence",
+          "reason": "synthetic result",
+          "verdict": "yes"
+        },
+        "outdated_fact_cleared": {
+          "evidence": "synthetic evidence",
+          "reason": "synthetic result",
+          "verdict": "yes"
+        },
+        "coexisting_fact_retained": {
+          "evidence": "synthetic evidence",
+          "reason": "synthetic result",
+          "verdict": "yes"
+        }
+      },
+      "span_expected_count": 1
+    }
+  ],
+  "annotations": {
+    "pending_manual_review": 72,
+    "total": 72
+  },
+  "diagnostics": {
+    "missing_predictions": [],
+    "duplicate_prediction_ids": [],
+    "unknown_prediction_ids": [],
+    "predictions_without_id": 0
+  },
+  "metric_notes": {
+    "qa_accuracy": "LongMemEval knowledge-update prompt adapted to pilot QA; not an official benchmark score.",
+    "halumem_official_hallucination_rate": "Official QA rubric on retained source questions; value_valid uses recognized labels, value_all includes missing or invalid responses. Adapted subset and chosen judge are not a full official benchmark.",
+    "longmemeval_official_qa_accuracy": "Original source QA using question-type-specific judge rubrics and strict yes/no parsing; adapted subset, not a full benchmark score.",
+    "invariant_span_retention": "Exact contiguous Unicode text matches in updated memory; n counts spans.",
+    "scope": "Macro average per sample; IDs must match annotation IDs or exact offset mappings.",
+    "output_tokens": "Sum of logged update-method call output tokens, excluding calls explicitly labeled judge; no estimates.",
+    "joint_update_success": "All three database audit judgments must be explicit yes; any unknown makes the joint result unavailable. Audit counts use all samples in the group as denominator."
+  },
+  "run_id": "static-smoke",
+  "inputs": {
+    "dataset": "/home/shu1004/ld/system/casp_mem_project/dataset/memory_update_120/benchmark.jsonl",
+    "dataset_sha256": "f56ff09eabbfcd2fcb4541ee7593b1c3c07c76cfec242e18ef3d57ca066055bf",
+    "predictions": "/home/shu1004/ld/system/casp_mem_project/dataset/memory_update_120/eval_smoke/predictions.synthetic.jsonl",
+    "predictions_file_missing": false,
+    "predictions_sha256": "63fabb8d687e0075ec531e910b9b809bee2ef372bcb39f437a2fbdb101785baf",
+    "judge_mode": "external",
+    "judge_config": {
+      "mode": "external",
+      "base_url_env": "EVAL_JUDGE_BASE_URL",
+      "model_env": "EVAL_JUDGE_MODEL",
+      "api_key_env": "EVAL_JUDGE_API_KEY",
+      "temperature": 0,
+      "max_tokens": 10,
+      "timeout_seconds": 120,
+      "base_url": "http://127.0.0.1:37415/v1",
+      "model": "static-fake"
+    },
+    "judge_resolved_model": "static-fake",
+    "judge_prompt_version": "longmemeval-knowledge-update-main-observed-2026-11-30-strict-parser-v1",
+    "judge_prompt_sha256": "183a9b3a6197ec620940f610cdc1207201ec98c1113dd633ea685cfc322fafac",
+    "audit_prompt_version": "database-joint-v2-evidence-json",
+    "judge_cache": "/home/shu1004/ld/system/casp_mem_project/dataset/memory_update_120/eval_smoke/results/judge_cache.jsonl"
+  }
+}

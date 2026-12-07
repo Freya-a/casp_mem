@@ -1,0 +1,32 @@
+{
+  "candidates": 12,
+  "initial_calls": 12,
+  "retry_calls": 11,
+  "final_mechanical_pass": 2,
+  "final_statuses": {
+    "mechanical_pass": 2,
+    "model_rejected": 10
+  },
+  "final_status_by_id": {
+    "lme-6a1eabeb": "mechanical_pass",
+    "lme-830ce83f": "model_rejected",
+    "lme-6aeb4375": "model_rejected",
+    "lme-852ce960": "model_rejected",
+    "lme-71315a70": "mechanical_pass",
+    "lme-ce6d2d27": "model_rejected",
+    "halu-03-003-000": "model_rejected",
+    "halu-04-003-000": "model_rejected",
+    "halu-01-004-000": "model_rejected",
+    "halu-06-003-000": "model_rejected",
+    "halu-07-003-000": "model_rejected",
+    "halu-20-003-000": "model_rejected"
+  },
+  "usage": {
+    "prompt_tokens": 54001,
+    "completion_tokens": 9757,
+    "total_tokens": 63758
+  },
+  "cost_actual": null,
+  "cost_estimate": null,
+  "note": "All API-generated annotations pending human review; final usage includes original and repair calls. Actual cost must be checked in billing."
+}
