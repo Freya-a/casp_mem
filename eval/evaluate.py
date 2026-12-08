@@ -17,7 +17,9 @@ from eval.official_judges.longmemeval import PROMPT, PROMPT_VERSION, original_pr
 from eval.official_judges import halumem
 
 HALU_METRICS={'halumem_official_correct_rate':'Correct','halumem_official_hallucination_rate':'Hallucination','halumem_official_omission_rate':'Omission'}
-METRICS=('qa_accuracy','token_f1','longmemeval_official_qa_accuracy',*HALU_METRICS,'forgetting_rate',
+HALU_UPDATE_METRICS={'halumem_update_correct_rate':'Correct','halumem_update_hallucination_rate':'Hallucination',
+                     'halumem_update_omission_rate':'Omission','halumem_update_other_rate':'Other'}
+METRICS=('qa_accuracy','token_f1','longmemeval_official_qa_accuracy',*HALU_METRICS,*HALU_UPDATE_METRICS,'forgetting_rate',
          'invariant_span_retention','zero_damage_rate','scope_precision','scope_recall','scope_f1',
          'guard_rejected_rate','output_tokens','elapsed_seconds', 'new_fact_adopted',
          'outdated_fact_cleared','coexisting_fact_retained','joint_update_success')
@@ -79,6 +81,7 @@ def _operation_status(pred):
     if not isinstance(pred,dict): return 'unknown'
     error=pred.get('error') if isinstance(pred.get('error'),str) else ''
     result=pred.get('result'); events=result.get('results') if isinstance(result,dict) else None
+    if pred.get('fallback_add') is True: return 'fallback_add'
     if pred.get('guard_rejected') is True or error.lower().startswith('rejected:'):
         return 'casp_gate_rejected'
     if isinstance(events,list) and any(isinstance(e,dict) and e.get('event')=='RETAIN' and e.get('reason') for e in events):
@@ -93,6 +96,27 @@ def _operation_status(pred):
     if isinstance(events,list) and all(isinstance(e,dict) and isinstance(e.get('event'),str) for e in events):
         return 'update_reported' if any(e['event']=='UPDATE' for e in events) else 'upstream_no_update'
     return 'unknown'
+
+
+def _confirmed_update(pred):
+    """Count only UPDATE events whose pre-existing memory differs in final readback."""
+    if not isinstance(pred,dict):return None
+    if pred.get('rollback_applied') is True or pred.get('fallback_add') is True:return False
+    result=pred.get('result');events=result.get('results') if isinstance(result,dict) else None
+    if not isinstance(events,list) or any(not isinstance(x,dict) or not isinstance(x.get('event'),str) for x in events):return None
+    updates=[x for x in events if x['event']=='UPDATE']
+    if not updates:return False
+    before=pred.get('initial_database_readback');after=pred.get('database_readback')
+    def index(rows):
+        if not isinstance(rows,list):return None
+        output={}
+        for row in rows:
+            if not isinstance(row,dict) or not isinstance(row.get('id'),str) or not isinstance(row.get('memory'),str) or row['id'] in output:return None
+            output[row['id']]=row['memory']
+        return output
+    a,b=index(before),index(after)
+    if a is None or b is None or any(not isinstance(x.get('id'),str) or x['id'] not in a or x['id'] not in b for x in updates):return None
+    return any(a[x['id']]!=b[x['id']] for x in updates)
 
 
 def scope_scores(pred, gold, valid_ids):
@@ -254,8 +278,8 @@ def evaluate(samples,predictions,judge):
         src=s.get('source') if isinstance(s.get('source'),dict) else {}
         dataset=src.get('dataset',''); official=src.get('official_qa') if isinstance(src.get('official_qa'),dict) else {}
         response=_answer(p.get('official_qa_pred')) if isinstance(p,dict) else None
-        label=None
-        for key in ('longmemeval_official_qa_accuracy',*HALU_METRICS):
+        label=None;update_label=None;update_eligible=None
+        for key in ('longmemeval_official_qa_accuracy',*HALU_METRICS,*HALU_UPDATE_METRICS):
             put(key,None,'not_applicable_source')
         if dataset=='HaluMem-Medium':
             reason='missing_prediction' if p is None else 'missing_official_qa_prediction' if not isinstance(response,str) else 'missing_or_invalid_official_qa'
@@ -267,6 +291,25 @@ def evaluate(samples,predictions,judge):
                 label=judge.judge_halu(official['question'],official['answer'],points,response);reason='judge_failure'
             for key,category in HALU_METRICS.items():
                 put(key,int(label==category) if label in halumem.LABELS else None,reason)
+            point=src.get('original_memory_point');retrieval=p.get('halumem_update_retrieval') if isinstance(p,dict) else None
+            valid_point=(isinstance(point,dict) and point.get('is_update')=='True'
+                         and isinstance(point.get('memory_content'),str) and bool(point['memory_content'].strip())
+                         and isinstance(point.get('original_memories'),list) and bool(point['original_memories'])
+                         and all(isinstance(x,str) and x.strip() for x in point['original_memories']))
+            hits=retrieval.get('hits') if isinstance(retrieval,dict) else None
+            valid_retrieval=(valid_point and isinstance(retrieval,dict) and retrieval.get('query')==point['memory_content']
+                             and isinstance(hits,list) and all(isinstance(x,dict) and isinstance(x.get('memory'),str)
+                             and bool(x['memory'].strip()) and isinstance(x.get('timestamp'),str) and bool(x['timestamp'].strip()) for x in hits))
+            update_reason='missing_or_invalid_update_annotation' if not valid_point else 'missing_or_invalid_update_retrieval'
+            if valid_retrieval:
+                update_eligible=bool(hits)
+                if not hits:update_reason='empty_update_retrieval_excluded_by_official_protocol'
+                else:
+                    memories=[x['timestamp']+': '+x['memory'] for x in hits]
+                    update_label=judge.judge_halu_update(memories,point['memory_content'],point['original_memories'])
+                    update_reason='judge_failure'
+            for key,category in HALU_UPDATE_METRICS.items():
+                put(key,int(update_label==category) if update_label in halumem.UPDATE_LABELS else None,update_reason)
         elif isinstance(dataset,str) and dataset.startswith('LongMemEval'):
             reason='missing_prediction' if p is None else 'missing_official_qa_prediction' if not isinstance(response,str) else 'missing_or_invalid_official_qa'
             kind=src.get('original_question_type')
@@ -281,7 +324,8 @@ def evaluate(samples,predictions,judge):
         annotated_spans=s.get('gold_invariant_spans')
         source=s.get('source'); source=source.get('dataset') if isinstance(source,dict) else source
         source=source if isinstance(source,str) and source else None
-        results.append({'id':sid,'type':s['scenario_type'],'source':source,'operation_status':_operation_status(p),'halumem_official_result':label,
+        results.append({'id':sid,'type':s['scenario_type'],'source':source,'operation_status':_operation_status(p),'confirmed_update':_confirmed_update(p),'halumem_official_result':label,
+                        'halumem_update_result':update_label,'halumem_update_eligible':update_eligible,
                         'judge_failure_or_uncertain':any(reasons.get(k)=='judge_failure_or_uncertain' for k in AUDIT_CRITERIA),
                         'values':values,'unavailable_reasons':reasons,'span_values':span_values,'audit_evidence':audit_evidence,
                         'span_expected_count':len(annotated_spans) if isinstance(annotated_spans,list) and annotated_spans else 1})
@@ -299,17 +343,26 @@ def evaluate(samples,predictions,judge):
                     if key in r['unavailable_reasons']:
                         missing[r['unavailable_reasons'][key]]+=r['span_expected_count']
             out[key]={'value':sum(usable)/len(usable) if usable else None,'n':len(usable),
-                      'n_unavailable':sum(v for reason,v in missing.items() if reason not in ('ineligible_before_incorrect','not_applicable_source')),
+                      'n_unavailable':sum(v for reason,v in missing.items() if reason not in ('ineligible_before_incorrect','not_applicable_source','empty_update_retrieval_excluded_by_official_protocol')),
                       'unavailable_reasons':dict(missing)}
             if key in HALU_METRICS:
                 n_all=sum(r['source']=='HaluMem-Medium' for r in selected);numerator=sum(usable)
                 out[key].update({'numerator':numerator,'value_valid':numerator/len(usable) if usable else None,
                                  'value_all':numerator/n_all if n_all else None,'n_all':n_all})
+            if key in HALU_UPDATE_METRICS:
+                n_all=sum(r['halumem_update_eligible'] is True for r in selected);numerator=sum(usable)
+                out[key].update({'numerator':numerator,'value_valid':numerator/len(usable) if usable else None,
+                                 'value_all':numerator/n_all if n_all else None,'n_all':n_all,
+                                 'n_population':sum(r['source']=='HaluMem-Medium' for r in selected),
+                                 'n_empty_retrieval':sum(r['source']=='HaluMem-Medium' and r['halumem_update_eligible'] is False for r in selected),
+                                 'n_unknown_retrieval':sum(r['source']=='HaluMem-Medium' and r['halumem_update_eligible'] is None for r in selected)})
             if key=='forgetting_rate':out[key]['n_ineligible_before_incorrect']=missing.get('ineligible_before_incorrect',0)
         selected_ids={r['id'] for r in selected};group_samples=[s for s in samples if s['id'] in selected_ids]
-        audit_counts={k:{'count':sum(r['operation_status']==k for r in selected),'denominator':len(selected)}
-                      for k in ('upstream_no_update','upstream_invalid_id','casp_gate_rejected','update_reported','unknown')}
+        audit_counts={k:{'count':sum(r['operation_status']==k or (k=='casp_gate_rejected' and r['operation_status']=='fallback_add') for r in selected),'denominator':len(selected)}
+                      for k in ('upstream_no_update','upstream_invalid_id','casp_gate_rejected','fallback_add','update_reported','unknown')}
         audit_counts['upstream_no_update_or_invalid_id']={'count':sum(r['operation_status'] in ('upstream_no_update','upstream_invalid_id') for r in selected),'denominator':len(selected)}
+        audit_counts['confirmed_update']={'count':sum(r['confirmed_update'] is True for r in selected),'denominator':len(selected)}
+        audit_counts['confirmed_update_unknown']={'count':sum(r['confirmed_update'] is None for r in selected),'denominator':len(selected)}
         audit_counts['judge_failure_or_uncertain']={'count':sum(r['judge_failure_or_uncertain'] for r in selected),'denominator':len(selected)}
         groups[group]={'sample_count':len(selected),
                        'pending_manual_review':sum(s.get('review_status') in ('待人工复核','pending_manual_review') for s in group_samples),
@@ -322,11 +375,14 @@ def evaluate(samples,predictions,judge):
           'predictions_without_id':sum(not isinstance(p,dict) or _prediction_id(p) is None for p in predictions)},
        'metric_notes':{'qa_accuracy':'LongMemEval knowledge-update prompt adapted to pilot QA; not an official benchmark score.',
         'halumem_official_hallucination_rate':'Official QA rubric on retained source questions; value_valid uses recognized labels, value_all includes missing or invalid responses. Adapted subset and chosen judge are not a full official benchmark.',
+        'halumem_update':'Official HaluMem update prompt and four categories on original update points and top-10 retrieval reconstructed from saved snapshots. Official all denominator contains nonempty retrievals; empty retrievals are excluded by upstream. Adapted 72-sample experiment is not a full official HaluMem run.',
         'longmemeval_official_qa_accuracy':'Original source QA using question-type-specific judge rubrics and strict yes/no parsing; adapted subset, not a full benchmark score.',
         'invariant_span_retention':'Exact contiguous Unicode text matches in updated memory; n counts spans.',
         'scope':'Macro average per sample; IDs must match annotation IDs or exact offset mappings.',
         'output_tokens':'Sum of logged update-method call output tokens, excluding calls explicitly labeled judge; no estimates.',
-        'joint_update_success':'All three database audit judgments must be explicit yes; any unknown makes the joint result unavailable. Audit counts use all samples in the group as denominator.'}}
+        'joint_update_success':'All three database audit judgments must be explicit yes; any unknown makes the joint result unavailable. Audit counts use all samples in the group as denominator.',
+        'fallback_add':'Fallback ADD is counted separately from UPDATE and also included in casp_gate_rejected; these counts overlap.',
+        'confirmed_update':'UPDATE event with same-ID memory changed between initial and final readback and no rollback. Unknown when needed evidence is unavailable; event-only UPDATE count is separate.'}}
 
 
 def _read_jsonl(path):
@@ -368,6 +424,8 @@ def main():
                       'judge_mode':mode,'judge_config':{k:v for k,v in judge_cfg.items() if k!='api_key'},
                       'judge_resolved_model':resolved_model or None,
                       'judge_prompt_version':PROMPT_VERSION,'judge_prompt_sha256':hashlib.sha256(PROMPT.encode()).hexdigest(), 'audit_prompt_version':AUDIT_VERSION,
+                      'halumem_update_prompt_version':halumem.UPDATE_VERSION,
+                      'halumem_update_prompt_sha256':hashlib.sha256(halumem.template('EVALUATION_PROMPT_FOR_UPDATE_MEMORY').encode()).hexdigest(),
                       'judge_cache':str(judge.path.resolve())}
     (run/'metrics.json').write_text(json.dumps(result,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
     print(json.dumps({'run_id':args.run_id,'samples':len(samples),'predictions':len(predictions),'missing_predictions':len(result['diagnostics']['missing_predictions']),'predictions_file_missing':not pred_path.is_file(),'output':str(run/'metrics.json')},ensure_ascii=False))

@@ -1,7 +1,10 @@
 import json
+import logging
 import threading
 from dataclasses import asdict
 from copy import deepcopy
+
+logger = logging.getLogger(__name__)
 
 class PartialSyncError(RuntimeError):
     def __init__(self, memory_id, version, reason):
@@ -22,11 +25,14 @@ class PartialBatchError(RuntimeError):
 
 class Mem0Adapter:
     """Use this adapter instead of Memory.add/update. Evidence is passed as a call argument."""
-    def __init__(self, memory, pipeline, anchors=None, multi_anchor=True, comparable_scores=False, score_space=None):
+    def __init__(self, memory, pipeline, anchors=None, multi_anchor=True, comparable_scores=False, score_space=None, fallback_add=False):
         self.memory, self.pipeline, self.anchors = memory, pipeline, anchors
         self.multi_anchor = multi_anchor
         self.comparable_scores = comparable_scores
         self.score_space = score_space
+        if type(fallback_add) is not bool:
+            raise ValueError('fallback_add must be a boolean')
+        self.fallback_add = fallback_add
         self._lock = threading.RLock()
         if multi_anchor and anchors is None:
             raise ValueError('multi-anchor mode requires an independent index')
@@ -37,14 +43,21 @@ class Mem0Adapter:
             raise ValueError('memory not found in user scope')
         return point
 
-    def update(self, memory_id, *, raw_evidence, user_id, forced_seeds=None):
+    def _prepare_update(self, memory_id, *, raw_evidence, user_id, forced_seeds=None):
+        point = self._get(memory_id, user_id)
+        payload = deepcopy(point.payload)
+        args = (payload['data'], raw_evidence, payload.get('casp_span_cache'))
+        result = self.pipeline.run(*args, forced_seeds=forced_seeds) if forced_seeds is not None else self.pipeline.run(*args)
+        return payload, result
+
+    def update(self, memory_id, *, raw_evidence, user_id, forced_seeds=None, _prepared=None):
         if not isinstance(raw_evidence, str) or not raw_evidence.strip() or not user_id:
             raise ValueError('explicit raw evidence and user_id required')
         with self._lock:
+            payload, result = _prepared if _prepared is not None else self._prepare_update(memory_id, raw_evidence=raw_evidence, user_id=user_id, forced_seeds=forced_seeds)
             point = self._get(memory_id, user_id)
-            payload = deepcopy(point.payload)
-            args = (payload['data'], raw_evidence, payload.get('casp_span_cache'))
-            result = self.pipeline.run(*args, forced_seeds=forced_seeds) if forced_seeds is not None else self.pipeline.run(*args)
+            if point.payload != payload:
+                raise RuntimeError('memory changed during update preflight')
             version = int(payload.get('casp_version', 0)) + 1
             payload.update(casp_version=version, casp_span_cache=result.cache, casp_anchors=result.anchors if self.multi_anchor else [])
             if self.score_space is not None:
@@ -170,6 +183,8 @@ class Mem0Adapter:
             prompt = get_update_memory_messages(old, facts, m.config.custom_update_memory_prompt)
             response = m.llm.generate_response(messages=[{'role':'user','content':prompt}], response_format={'type':'json_object'})
             actions = json.loads(remove_code_blocks(response))['memory']
+            normalizations = []
+            filtered_actions = []
             def validate_actions(rows):
                 if not isinstance(rows, list) or any(not isinstance(a, dict) for a in rows):
                     raise ValueError('invalid Mem0 actions')
@@ -190,7 +205,53 @@ class Mem0Adapter:
                           + '\nRegenerate the complete memory action JSON. For UPDATE and DELETE choose the id only from valid_ids. Never use example IDs or invent an ID. If valid_ids is empty, do not UPDATE or DELETE.')
                 response = m.llm.generate_response(messages=[{'role':'user','content':repair}], response_format={'type':'json_object'})
                 actions = json.loads(remove_code_blocks(response))['memory']
+                if (len(id_map) == 1 and isinstance(actions, list) and all(isinstance(a, dict) for a in actions)):
+                    targets = [a for a in actions if a.get('event') in ('UPDATE', 'DELETE')]
+                    if len(targets) == 1:
+                        target = targets[0]; valid_id = next(iter(id_map))
+                        if (target.get('event') == 'UPDATE' and isinstance(target.get('id'), str)
+                                and target['id'] not in id_map and isinstance(target.get('old_memory'), str)
+                                and target['old_memory'].strip() == found[id_map[valid_id]].strip()):
+                            normalizations.append({'original_id':target['id'], 'normalized_id':valid_id, 'reason':'single_exact_candidate'})
+                            target['id'] = valid_id
+                    else:
+                        valid_targets = [a for a in targets if isinstance(a.get('id'), str) and a['id'] in id_map]
+                        invalid_targets = [a for a in targets if isinstance(a.get('id'), str) and a['id'] and a['id'] not in id_map]
+                        if (len(valid_targets) == 1 and valid_targets[0].get('event') == 'UPDATE'
+                                and invalid_targets and len(valid_targets) + len(invalid_targets) == len(targets)):
+                            valid_id = valid_targets[0]['id']
+                            filtered_actions = [{'action':deepcopy(a), 'reason':'out_of_candidate_map_after_repair',
+                                                 'valid_update_id':valid_id} for a in invalid_targets]
+                            actions = [a for a in actions if not (a.get('event') in ('UPDATE','DELETE') and a.get('id') not in id_map)]
+                            logger.warning('Filtered CASP actions after repair: %s', json.dumps(filtered_actions, ensure_ascii=False))
                 validate_actions(actions)
+            prepared = {}
+            if self.fallback_add:
+                from casp_mem.pipeline import Rejected
+                update_actions = [a for a in actions if a.get('event') == 'UPDATE']
+                update_ids = [id_map[a['id']] for a in update_actions]
+                if len(update_ids) != len(set(update_ids)):
+                    raise ValueError('multiple updates to the same memory are ambiguous')
+                try:
+                    for mid in update_ids:
+                        prepared[mid] = self._prepare_update(mid, raw_evidence=raw_evidence, user_id=user_id)
+                except Rejected as exc:
+                    if filtered_actions:exc.filtered_invalid_actions=deepcopy(filtered_actions)
+                    if not exc.fallback_safe or any(a.get('event') == 'DELETE' for a in actions):
+                        raise
+                    payload = {**(metadata or {}), 'user_id':user_id, 'casp_fallback_add':True, 'casp_guard_reason':str(exc)}
+                    if self.score_space is not None:payload['casp_score_space'] = self.score_space
+                    try:
+                        mid = m._create_memory(raw_evidence, embeddings, payload)
+                    except Exception as error:
+                        raise PartialWriteError(f'fallback ADD write status unknown: {error}') from error
+                    return {'results':[{'id':mid,'event':'ADD','memory':raw_evidence,'fallback_add':True}],
+                            'fallback_add':True,'guard_rejected':True,'guard_reason':str(exc),
+                            **({'id_normalizations':normalizations} if normalizations else {}),
+                            **({'filtered_invalid_actions':filtered_actions} if filtered_actions else {})}
+                except Exception as exc:
+                    if filtered_actions:exc.filtered_invalid_actions=deepcopy(filtered_actions)
+                    raise
             output = []
             for action in actions:
                 try:
@@ -206,14 +267,22 @@ class Mem0Adapter:
                             raise PartialWriteError(f'ADD write status unknown; Mem0 may have written the parent before failing: {exc}') from exc
                         output.append({'id':mid,'event':event,'memory':text})
                     elif event == 'UPDATE':
-                        output.append(self.update(id_map[action['id']], raw_evidence=raw_evidence, user_id=user_id))
+                        mid = id_map[action['id']]
+                        if self.fallback_add:
+                            output.append(self.update(mid, raw_evidence=raw_evidence, user_id=user_id, _prepared=prepared[mid]))
+                        else:
+                            output.append(self.update(mid, raw_evidence=raw_evidence, user_id=user_id))
                     elif event == 'DELETE':
                         from casp_mem.integration.delete_guard import DeleteGuard
                         output.append(DeleteGuard(self).handle(id_map[action['id']], raw_evidence, user_id))
                     elif event != 'NONE':
                         raise ValueError(f'unknown Mem0 action {event}')
                 except Exception as exc:
+                    if filtered_actions:exc.filtered_invalid_actions=deepcopy(filtered_actions)
                     if output:
-                        raise PartialBatchError(output, exc) from exc
+                        partial = PartialBatchError(output, exc)
+                        if filtered_actions:partial.filtered_invalid_actions=deepcopy(filtered_actions)
+                        raise partial from exc
                     raise
-            return {'results':output}
+            return {'results':output, **({'id_normalizations':normalizations} if normalizations else {}),
+                    **({'filtered_invalid_actions':filtered_actions} if filtered_actions else {})}

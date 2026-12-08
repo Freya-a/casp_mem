@@ -1,3 +1,4 @@
+import json
 from types import SimpleNamespace
 
 import pytest
@@ -212,6 +213,297 @@ def test_repeated_invalid_action_id_never_writes(tmp_path):
     assert writes == []
 
 
+def test_single_invalid_update_maps_only_when_exact_target_is_unambiguous(tmp_path):
+    from scripts.run_casp_update import import_mem0
+    from casp_mem.integration.mem0_adapter import Mem0Adapter
+    import_mem0({'paths': {'mem0': 'mem0_v0.1.118_local'}}, tmp_path / 'mem0')
+    writes=[]
+    class LLM:
+        def __init__(self):self.calls=0
+        def generate_response(self,**kwargs):
+            self.calls+=1
+            return '{"facts":["new"]}' if self.calls==1 else '{"memory":[{"event":"UPDATE","id":"9","old_memory":"old","text":"new"}]}'
+    memory=SimpleNamespace(llm=LLM(),config=SimpleNamespace(custom_fact_extraction_prompt=None,custom_update_memory_prompt=None),
+        embedding_model=SimpleNamespace(embed=lambda *a:[0]),search=lambda *a,**k:{'results':[{'id':'real','memory':'old','score':1}]})
+    adapter=Mem0Adapter(memory,None,multi_anchor=False)
+    adapter.update=lambda memory_id,**kw:writes.append(memory_id) or {'id':memory_id,'event':'UPDATE','memory':'new'}
+    result=adapter.add('new evidence',user_id='u')
+    assert writes==['real']
+    assert result['id_normalizations']==[{'original_id':'9','normalized_id':'0','reason':'single_exact_candidate'}]
+
+
+@pytest.mark.parametrize('actions',[
+    [{'event':'DELETE','id':'9','old_memory':'old'}],
+    [{'event':'UPDATE','id':'9','old_memory':'old fragment','text':'new'}],
+])
+def test_single_candidate_never_normalizes_delete_mismatched_or_duplicate_targets(tmp_path,actions):
+    from scripts.run_casp_update import import_mem0
+    from casp_mem.integration.mem0_adapter import Mem0Adapter
+    import_mem0({'paths': {'mem0': 'mem0_v0.1.118_local'}}, tmp_path / 'mem0')
+    writes=[]
+    class LLM:
+        def __init__(self):self.calls=0
+        def generate_response(self,**kwargs):
+            self.calls+=1
+            return json.dumps({'facts':['new']}) if self.calls==1 else json.dumps({'memory':actions})
+    memory=SimpleNamespace(llm=LLM(),config=SimpleNamespace(custom_fact_extraction_prompt=None,custom_update_memory_prompt=None),
+        embedding_model=SimpleNamespace(embed=lambda *a:[0]),search=lambda *a,**k:{'results':[{'id':'real','memory':'old','score':1}]},
+        _create_memory=lambda *args:writes.append(args))
+    adapter=Mem0Adapter(memory,None,multi_anchor=False)
+    with pytest.raises(ValueError,match='invalid Mem0 action id'):adapter.add('new evidence',user_id='u')
+    assert writes==[]
+
+
+@pytest.mark.parametrize('invalid_event',['UPDATE','DELETE'])
+def test_repaired_single_valid_update_filters_only_out_of_map_actions(tmp_path,invalid_event):
+    from scripts.run_casp_update import import_mem0
+    from casp_mem.integration.mem0_adapter import Mem0Adapter
+    import_mem0({'paths': {'mem0': 'mem0_v0.1.118_local'}}, tmp_path / 'mem0')
+    writes=[];discard={'event':invalid_event,'id':'9','text':'hallucinated','old_memory':'fragment'}
+    actions=[{'event':'UPDATE','id':'0','text':'new'},discard,{'event':'ADD','id':'7','text':'new'}, {'event':'NONE','id':'8','text':'ignored'}]
+    class LLM:
+        def __init__(self):self.calls=0
+        def generate_response(self,**kwargs):
+            self.calls+=1
+            return json.dumps({'facts':['new']}) if self.calls==1 else json.dumps({'memory':actions})
+    memory=SimpleNamespace(llm=LLM(),config=SimpleNamespace(custom_fact_extraction_prompt=None,custom_update_memory_prompt=None),
+        embedding_model=SimpleNamespace(embed=lambda *a:[0]),search=lambda *a,**k:{'results':[{'id':'real','memory':'old'}]},
+        _create_memory=lambda text,*a:writes.append(('ADD',text)) or 'new-id')
+    adapter=Mem0Adapter(memory,None,multi_anchor=False)
+    adapter.update=lambda mid,**kwargs:writes.append(('UPDATE',mid,kwargs['raw_evidence'])) or {'id':mid,'event':'UPDATE','memory':'new'}
+    result=adapter.add('raw evidence',user_id='u')
+    assert writes==[('UPDATE','real','raw evidence'),('ADD','new')]
+    assert [x['event'] for x in result['results']]==['UPDATE','ADD']
+    assert result['filtered_invalid_actions']==[{'action':discard,'reason':'out_of_candidate_map_after_repair','valid_update_id':'0'}]
+    assert memory.llm.calls==3
+
+
+@pytest.mark.parametrize('actions',[
+    [{'event':'UPDATE','id':'0'}, {'event':'DELETE','id':'0'}, {'event':'DELETE','id':'9'}],
+    [{'event':'UPDATE','id':'0'}, {'event':'UPDATE','id':'0'}, {'event':'UPDATE','id':'9'}],
+    [{'event':'DELETE','id':'0'}, {'event':'UPDATE','id':'9'}],
+    [{'event':'UPDATE','id':'0'}, {'event':'UPDATE','id':None}],
+])
+def test_filter_rejects_conflicting_or_malformed_actions_without_writes(tmp_path,actions):
+    from scripts.run_casp_update import import_mem0
+    from casp_mem.integration.mem0_adapter import Mem0Adapter
+    import_mem0({'paths': {'mem0': 'mem0_v0.1.118_local'}}, tmp_path/'mem0')
+    writes=[]
+    class LLM:
+        def __init__(self):self.calls=0
+        def generate_response(self,**kwargs):
+            self.calls+=1
+            return json.dumps({'facts':['new']}) if self.calls==1 else json.dumps({'memory':actions})
+    memory=SimpleNamespace(llm=LLM(),config=SimpleNamespace(custom_fact_extraction_prompt=None,custom_update_memory_prompt=None),
+        embedding_model=SimpleNamespace(embed=lambda *a:[0]),search=lambda *a,**k:{'results':[{'id':'real','memory':'old'}]},
+        _create_memory=lambda *args:writes.append(args))
+    adapter=Mem0Adapter(memory,None,multi_anchor=False)
+    adapter.update=lambda *args,**kwargs:writes.append(args)
+    with pytest.raises(ValueError,match='invalid Mem0 action id'):adapter.add('raw evidence',user_id='u')
+    assert writes==[]
+
+
+def test_filtered_actions_are_preserved_when_casp_guard_rejects(tmp_path):
+    from scripts.run_casp_update import import_mem0
+    from casp_mem.integration.mem0_adapter import Mem0Adapter
+    from casp_mem.pipeline import Rejected
+    from scripts.run_benchmark import RealBackend
+    import_mem0({'paths': {'mem0': 'mem0_v0.1.118_local'}}, tmp_path/'mem0')
+    class LLM:
+        def __init__(self):self.calls=0
+        def generate_response(self,**kwargs):
+            self.calls+=1
+            return '{"facts":["new"]}' if self.calls==1 else '{"memory":[{"event":"UPDATE","id":"0"},{"event":"DELETE","id":"9","text":"bad"}]}'
+    memory=SimpleNamespace(llm=LLM(),config=SimpleNamespace(custom_fact_extraction_prompt=None,custom_update_memory_prompt=None),
+        embedding_model=SimpleNamespace(embed=lambda *a:[0]),search=lambda *a,**k:{'results':[{'id':'real','memory':'old'}]})
+    adapter=Mem0Adapter(memory,None,multi_anchor=False)
+    def reject(*a,**kw):raise Rejected('guard refuses')
+    adapter.update=reject
+    backend=RealBackend.__new__(RealBackend);backend.adapter=adapter;backend._usage=None;backend.method='casp'
+    result=backend.update('raw evidence','u')
+    assert result['guard_rejected'] is True
+    assert result['result']['filtered_invalid_actions'][0]['action']=={'event':'DELETE','id':'9','text':'bad'}
+
+
+def test_filtered_actions_are_preserved_when_update_raises_system_error(tmp_path):
+    from scripts.run_casp_update import import_mem0
+    from casp_mem.integration.mem0_adapter import Mem0Adapter
+    from scripts.run_benchmark import RealBackend,UpdateFailure
+    import_mem0({'paths': {'mem0': 'mem0_v0.1.118_local'}}, tmp_path/'mem0')
+    class LLM:
+        def __init__(self):self.calls=0
+        def generate_response(self,**kwargs):
+            self.calls+=1
+            return '{"facts":["new"]}' if self.calls==1 else '{"memory":[{"event":"UPDATE","id":"0"},{"event":"UPDATE","id":"9","text":"bad"}]}'
+    memory=SimpleNamespace(llm=LLM(),config=SimpleNamespace(custom_fact_extraction_prompt=None,custom_update_memory_prompt=None),
+        embedding_model=SimpleNamespace(embed=lambda *a:[0]),search=lambda *a,**k:{'results':[{'id':'real','memory':'old'}]})
+    adapter=Mem0Adapter(memory,None,multi_anchor=False)
+    def fail(*a,**kw):raise RuntimeError('storage unavailable')
+    adapter.update=fail
+    backend=RealBackend.__new__(RealBackend);backend.adapter=adapter;backend._usage=None;backend.method='casp'
+    with pytest.raises(UpdateFailure,match='storage unavailable') as exc:backend.update('raw evidence','u')
+    assert exc.value.filtered_invalid_actions[0]['action']=={'event':'UPDATE','id':'9','text':'bad'}
+
+
+def test_multiple_candidates_never_normalize_invalid_id(tmp_path):
+    from scripts.run_casp_update import import_mem0
+    from casp_mem.integration.mem0_adapter import Mem0Adapter
+    import_mem0({'paths': {'mem0': 'mem0_v0.1.118_local'}}, tmp_path / 'mem0')
+    class LLM:
+        def __init__(self):self.calls=0
+        def generate_response(self,**kwargs):
+            self.calls+=1
+            return '{"facts":["new"]}' if self.calls==1 else '{"memory":[{"event":"UPDATE","id":"9","old_memory":"old","text":"new"}]}'
+    memory=SimpleNamespace(llm=LLM(),config=SimpleNamespace(custom_fact_extraction_prompt=None,custom_update_memory_prompt=None),
+        embedding_model=SimpleNamespace(embed=lambda *a:[0]),search=lambda *a,**k:{'results':[{'id':'one','memory':'old'},{'id':'two','memory':'other'}]})
+    with pytest.raises(ValueError,match='invalid Mem0 action id'):
+        Mem0Adapter(memory,None,multi_anchor=False).add('new evidence',user_id='u')
+
+
+def test_fallback_preflights_update_before_add_and_preserves_old_memory(tmp_path):
+    from scripts.run_casp_update import import_mem0
+    from casp_mem.integration.mem0_adapter import Mem0Adapter
+    from casp_mem.pipeline import Rejected
+    import_mem0({'paths': {'mem0': 'mem0_v0.1.118_local'}}, tmp_path / 'mem0')
+    writes=[]
+    class LLM:
+        def __init__(self):self.calls=0
+        def generate_response(self,**kwargs):
+            self.calls+=1
+            return '{"facts":["new"]}' if self.calls==1 else '{"memory":[{"event":"ADD","text":"new"},{"event":"UPDATE","id":"0","text":"new"}]}'
+    class Pipeline:
+        def run(self,*args):
+            assert writes==[]
+            raise Rejected('scope uncertain',fallback_safe=True)
+    memory=SimpleNamespace(llm=LLM(),config=SimpleNamespace(custom_fact_extraction_prompt=None,custom_update_memory_prompt=None),
+        embedding_model=SimpleNamespace(embed=lambda *a:[0]),search=lambda *a,**k:{'results':[{'id':'real','memory':'old','score':1}]},
+        vector_store=SimpleNamespace(get=lambda **kw:SimpleNamespace(payload={'data':'old','user_id':'u'})),
+        _create_memory=lambda text,embeddings,metadata: writes.append((text,metadata.copy())) or 'new-id')
+    adapter=Mem0Adapter(memory,Pipeline(),multi_anchor=False,fallback_add=True)
+    result=adapter.add('new evidence',user_id='u')
+    assert writes==[('new evidence',{'user_id':'u','casp_fallback_add':True,'casp_guard_reason':'scope uncertain'})]
+    assert result['fallback_add'] is True and result['guard_rejected'] is True
+    assert result['results'][0]['event']=='ADD' and result['results'][0]['id']=='new-id'
+
+
+def test_fallback_never_converts_system_exception_into_add(tmp_path):
+    from scripts.run_casp_update import import_mem0
+    from casp_mem.integration.mem0_adapter import Mem0Adapter
+    import_mem0({'paths': {'mem0': 'mem0_v0.1.118_local'}}, tmp_path / 'mem0')
+    writes=[]
+    class LLM:
+        def __init__(self):self.calls=0
+        def generate_response(self,**kwargs):
+            self.calls+=1
+            return '{"facts":["new"]}' if self.calls==1 else '{"memory":[{"event":"UPDATE","id":"0","text":"new"}]}'
+    class Pipeline:
+        def run(self,*args):raise RuntimeError('service unavailable')
+    memory=SimpleNamespace(llm=LLM(),config=SimpleNamespace(custom_fact_extraction_prompt=None,custom_update_memory_prompt=None),
+        embedding_model=SimpleNamespace(embed=lambda *a:[0]),search=lambda *a,**k:{'results':[{'id':'real','memory':'old','score':1}]},
+        vector_store=SimpleNamespace(get=lambda **kw:SimpleNamespace(payload={'data':'old','user_id':'u'})),
+        _create_memory=lambda *args:writes.append(args))
+    with pytest.raises(RuntimeError,match='service unavailable'):
+        Mem0Adapter(memory,Pipeline(),multi_anchor=False,fallback_add=True).add('new evidence',user_id='u')
+    assert writes==[]
+
+
+def test_wrapped_system_rejection_is_not_eligible_for_fallback(tmp_path):
+    from scripts.run_casp_update import import_mem0
+    from casp_mem.integration.mem0_adapter import Mem0Adapter
+    from casp_mem.pipeline import Rejected
+    import_mem0({'paths': {'mem0': 'mem0_v0.1.118_local'}}, tmp_path / 'mem0')
+    writes=[]
+    class LLM:
+        def __init__(self):self.calls=0
+        def generate_response(self,**kwargs):
+            self.calls+=1
+            return '{"facts":["new"]}' if self.calls==1 else '{"memory":[{"event":"UPDATE","id":"0","text":"new"}]}'
+    class Pipeline:
+        def run(self,*args):raise Rejected('model truncated',fallback_safe=False)
+    memory=SimpleNamespace(llm=LLM(),config=SimpleNamespace(custom_fact_extraction_prompt=None,custom_update_memory_prompt=None),
+        embedding_model=SimpleNamespace(embed=lambda *a:[0]),search=lambda *a,**k:{'results':[{'id':'real','memory':'old'}]},
+        vector_store=SimpleNamespace(get=lambda **kw:SimpleNamespace(payload={'data':'old','user_id':'u'})),_create_memory=lambda *a:writes.append(a))
+    with pytest.raises(Rejected,match='model truncated'):
+        Mem0Adapter(memory,Pipeline(),multi_anchor=False,fallback_add=True).add('new evidence',user_id='u')
+    assert writes==[]
+
+
+def test_fallback_preflights_all_updates_before_any_batch_write(tmp_path):
+    from scripts.run_casp_update import import_mem0
+    from casp_mem.integration.mem0_adapter import Mem0Adapter
+    from casp_mem.pipeline import Rejected
+    import_mem0({'paths': {'mem0': 'mem0_v0.1.118_local'}}, tmp_path / 'mem0')
+    writes=[]; checks=[]
+    class LLM:
+        def __init__(self):self.calls=0
+        def generate_response(self,**kwargs):
+            self.calls+=1
+            return '{"facts":["new"]}' if self.calls==1 else '{"memory":[{"event":"ADD","text":"new"},{"event":"UPDATE","id":"0","text":"new"},{"event":"UPDATE","id":"1","text":"new"}]}'
+    class Pipeline:
+        def run(self,old,*args):
+            assert writes==[]
+            checks.append(old)
+            if old=='old two':raise Rejected('guard',fallback_safe=True)
+            return SimpleNamespace(text='new',anchors=[],cache=None,patches=[])
+    data={'one':'old one','two':'old two'}
+    memory=SimpleNamespace(llm=LLM(),config=SimpleNamespace(custom_fact_extraction_prompt=None,custom_update_memory_prompt=None),
+        embedding_model=SimpleNamespace(embed=lambda *a:[0]),search=lambda *a,**k:{'results':[{'id':k,'memory':v} for k,v in data.items()]},
+        vector_store=SimpleNamespace(get=lambda vector_id:SimpleNamespace(payload={'data':data[vector_id],'user_id':'u'})),
+        _create_memory=lambda text,embeddings,metadata:writes.append(text) or 'fallback')
+    result=Mem0Adapter(memory,Pipeline(),multi_anchor=False,fallback_add=True).add('new evidence',user_id='u')
+    assert checks==['old one','old two'] and writes==['new evidence']
+    assert result['fallback_add'] is True and data=={'one':'old one','two':'old two'}
+
+
+def test_fallback_write_failure_is_not_reported_as_success(tmp_path):
+    from scripts.run_casp_update import import_mem0
+    from casp_mem.integration.mem0_adapter import Mem0Adapter, PartialWriteError
+    from casp_mem.pipeline import Rejected
+    import_mem0({'paths': {'mem0': 'mem0_v0.1.118_local'}}, tmp_path / 'mem0')
+    class LLM:
+        def __init__(self):self.calls=0
+        def generate_response(self,**kwargs):
+            self.calls+=1
+            return '{"facts":["new"]}' if self.calls==1 else '{"memory":[{"event":"UPDATE","id":"0","text":"new"}]}'
+    class Pipeline:
+        def run(self,*args):raise Rejected('guard',fallback_safe=True)
+    def fail(*args):raise RuntimeError('storage down')
+    memory=SimpleNamespace(llm=LLM(),config=SimpleNamespace(custom_fact_extraction_prompt=None,custom_update_memory_prompt=None),
+        embedding_model=SimpleNamespace(embed=lambda *a:[0]),search=lambda *a,**k:{'results':[{'id':'real','memory':'old'}]},
+        vector_store=SimpleNamespace(get=lambda **kw:SimpleNamespace(payload={'data':'old','user_id':'u'})),_create_memory=fail)
+    with pytest.raises(PartialWriteError,match='write status unknown'):
+        Mem0Adapter(memory,Pipeline(),multi_anchor=False,fallback_add=True).add('new evidence',user_id='u')
+
+
+@pytest.mark.parametrize('enabled',[False,True])
+def test_real_pipeline_rejection_respects_fallback_switch(tmp_path,enabled):
+    from scripts.run_casp_update import import_mem0
+    from casp_mem.integration.mem0_adapter import Mem0Adapter
+    from casp_mem.pipeline import Pipeline,Rejected
+    import_mem0({'paths': {'mem0': 'mem0_v0.1.118_local'}}, tmp_path / 'mem0')
+    writes=[]
+    class LLM:
+        def __init__(self):self.calls=0
+        def generate_response(self,**kwargs):
+            self.calls+=1
+            return '{"facts":["new"]}' if self.calls==1 else '{"memory":[{"event":"UPDATE","id":"0","text":"new"}]}'
+    class PipelineLLM:
+        def annotate(self,text,spans,enabled):
+            return [{'id':s.id,'kind':'ASSERTION','scope':'NONE','modifies_id':None,'preconditions':[]} for s in spans]
+    nli=SimpleNamespace(score=lambda *a:{'contradiction':0,'entailment':0})
+    memory=SimpleNamespace(llm=LLM(),config=SimpleNamespace(custom_fact_extraction_prompt=None,custom_update_memory_prompt=None),
+        embedding_model=SimpleNamespace(embed=lambda *a:[0]),search=lambda *a,**k:{'results':[{'id':'real','memory':'old'}]},
+        vector_store=SimpleNamespace(get=lambda **kw:SimpleNamespace(payload={'data':'old','user_id':'u'})),
+        _create_memory=lambda text,embeddings,metadata:writes.append(text) or 'fallback')
+    adapter=Mem0Adapter(memory,Pipeline(PipelineLLM(),nli,{'preconditions':False}),multi_anchor=False,fallback_add=enabled)
+    if enabled:
+        result=adapter.add('new evidence',user_id='u')
+        assert result['fallback_add'] is True and writes==['new evidence']
+    else:
+        with pytest.raises(Rejected):adapter.add('new evidence',user_id='u')
+        assert writes==[]
+
+
 def test_patch_that_drops_unaffected_detail_is_repaired_before_use():
     old = 'I see Dr. Smith for therapy every two weeks.'
     evidence = 'I see Dr. Smith every week.'
@@ -341,3 +633,18 @@ def test_missing_detail_with_ungrounded_confirmation_is_still_rejected():
     with pytest.raises(ValueError, match='unaffected details'):
         generate(LLM(), nli, old, evidence, [Span(0, 0, len(old))],
                  [ScopeDecision(0, 'ATTR_CONFLICT', 'attitude changed')], {'patch_check': True})
+
+
+def test_reviewer_missing_verdict_can_be_overruled_only_by_grounded_obsolete_detail():
+    old='The user wakes up at 8:30 am on Saturdays.'
+    evidence='The user now wakes up at 7:30 am on Saturdays.'
+    class LLM:
+        def patches(self,*args,**kwargs):return [PatchOp(0,'REPLACE_ATTR',evidence)]
+        def review_patch_preservation(self,*args):
+            return {'verdict':'MISSING','missing':['8:30 am'],'reason':'old value missing'}
+        def classify_missing_detail(self,*args):
+            return {'verdict':'OBSOLETE','evidence_quote':'7:30 am','reason':'replaced'}
+    nli=SimpleNamespace(score=lambda *a:{'contradiction':0.4,'entailment':0.8})
+    result=generate(LLM(),nli,old,evidence,[Span(0,0,len(old))],
+                    [ScopeDecision(0,'ATTR_CONFLICT','time changed')],{'patch_check':True})
+    assert result[0].text==evidence

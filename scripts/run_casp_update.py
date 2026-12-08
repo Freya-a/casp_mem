@@ -44,7 +44,7 @@ def build(cfg, data_dir, mem0):
     }
     memory = mem0.Memory.from_config(config)
     if cfg.get('baseline'): return memory
-    llm = QwenClient(models['llm_service_url'], models['llm_served_name'])
+    llm = QwenClient(models['llm_service_url'], models['llm_served_name'], max_output_tokens=switches.get('casp_max_output_tokens'))
     nli = NLIScorer(project_path(models['nli_path']))
     anchors = None
     score_space = None
@@ -62,7 +62,7 @@ def build(cfg, data_dir, mem0):
         comparable = (isinstance(parent_vectors, qmodels.VectorParams) and isinstance(anchor_vectors, qmodels.VectorParams) and parent_vectors.distance == anchor_vectors.distance == qmodels.Distance.COSINE)
     else:
         comparable = False
-    return Mem0Adapter(memory, Pipeline(llm, nli, switches), anchors, switches.get('multi_anchor', True), comparable_scores=comparable, score_space=score_space)
+    return Mem0Adapter(memory, Pipeline(llm, nli, switches), anchors, switches.get('multi_anchor', True), comparable_scores=comparable, score_space=score_space, fallback_add=switches.get('fallback_add', False))
 
 
 def main():

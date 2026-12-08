@@ -1,0 +1,11 @@
+sample_id,selection_group,old_status,new_status,old_real_update,new_real_update,old_qa,new_qa,old_joint,new_joint,old_seconds,new_seconds,old_tokens,new_tokens,new_error
+lme-dad224aa,preservation,casp_gate_rejected,update_reported,False,True,0,1,0,1,193.4818228300137,307.4790584020084,5270,2325,
+halu-14-005-000,preservation,casp_gate_rejected,update_reported,False,True,0,1,0,1,100.91275720400154,175.5137653540005,2637,983,
+halu-04-060-001,preservation,casp_gate_rejected,update_reported,False,True,0,1,0,1,224.47006893198704,376.118857489957,6286,3102,
+lme-031748ae,invalid_id,upstream_invalid_id,upstream_invalid_id,False,False,0,0,0,0,25.026561760983896,86.45191600796534,621,621,invalid Mem0 action id '2'; allowed existing ids: ['0']
+lme-618f13b2,invalid_id,upstream_invalid_id,upstream_invalid_id,False,False,0,0,0,0,24.892266176000703,80.17855787201552,627,627,invalid Mem0 action id '4'; allowed existing ids: ['0']
+lme-extra-a346bb18,invalid_id,upstream_invalid_id,upstream_invalid_id,False,False,0,0,0,0,24.24694214700139,78.3600259720115,594,594,invalid Mem0 action id '3'; allowed existing ids: ['0']
+halu-20-057-000,invalid_id,upstream_invalid_id,upstream_invalid_id,False,False,0,0,0,0,20.348013820010237,67.11154511204222,504,504,invalid Mem0 action id '2'; allowed existing ids: ['0']
+halu-09-054-001,scope_or_timing,casp_gate_rejected,casp_gate_rejected,False,False,0,0,,,273.8755410160229,784.1959522260004,7623,7623,Rejected: review cannot lock selected spans
+lme-5831f84d,scope_or_timing,update_reported,update_reported,True,True,1,1,1,1,147.0597945319896,401.51051168399863,3899,3093,
+halu-15-059-000,scope_or_timing,update_reported,update_reported,True,True,1,0,0,1,215.01477714197244,348.2869442169904,5698,2508,

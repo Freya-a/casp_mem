@@ -1,3 +1,4 @@
+from casp_mem.errors import GuardViolation
 from casp_mem.schemas import ScopeDecision
 import logging
 import re
@@ -10,7 +11,7 @@ UNREVIEWED_REASON = 'Unselected span omitted from review; preserved by default'
 
 def _require_complete(result):
     if any(d.reason == UNREVIEWED_REASON for d in result):
-        raise ValueError('semantic review incomplete')
+        raise GuardViolation('semantic review incomplete')
     return result
 
 def review(llm, text, evidence, spans, selected):
@@ -47,15 +48,15 @@ def _terms(text):
 
 def _validate(rows, spans, selected, text=None, allow_selected_locked=False):
     if not isinstance(rows, list):
-        raise ValueError('invalid semantic review')
+        raise GuardViolation('invalid semantic review')
     result = {}
     ids = {s.id for s in spans}
     for row in rows:
         if not isinstance(row, dict) or set(row) != {'span_id', 'label', 'reason'} or type(row['span_id']) is not int or row['span_id'] not in ids or row['span_id'] in result or row['label'] not in LABELS or not isinstance(row['reason'], str) or not row['reason'].strip():
-            raise ValueError('invalid semantic review')
+            raise GuardViolation('invalid semantic review')
         result[row['span_id']] = ScopeDecision(**row)
     if not set(selected) <= set(result):
-        raise ValueError('review must cover selected spans')
+        raise GuardViolation('review must cover selected spans')
     # A selected span and its dependency neighbors can be affected together,
     # even when the optimizer did not select every neighbor.
     candidates = set(selected)
@@ -68,9 +69,9 @@ def _validate(rows, spans, selected, text=None, allow_selected_locked=False):
             break
         candidates = expanded
     if not candidates <= set(result):
-        raise ValueError('review must cover dependent candidate spans')
+        raise GuardViolation('review must cover dependent candidate spans')
     if not allow_selected_locked and any(result[i].label == 'LOCKED_INVARIANT' for i in selected):
-        raise ValueError('review cannot lock selected spans')
+        raise GuardViolation('review cannot lock selected spans')
     for span_id in sorted(ids - set(result)):
         logger.warning('Review omitted unselected span %s; filling LOCKED_INVARIANT', span_id)
         result[span_id] = ScopeDecision(span_id, 'LOCKED_INVARIANT', UNREVIEWED_REASON)

@@ -1,0 +1,12 @@
+{
+  "ids": [
+    "lme-031748ae",
+    "lme-618f13b2",
+    "lme-extra-a346bb18",
+    "halu-20-057-000"
+  ],
+  "baseline_predictions": "/home/shu1004/ld/system/casp_mem_project/results/memory_update_10_validation_20261207/predictions.jsonl",
+  "baseline_metrics": "/home/shu1004/ld/system/casp_mem_project/results/memory_update_10_validation_20261207/eval/metrics.json",
+  "dataset_sha256": "eabf237f463910ee74134fbf55bc775b89a08be89972ac5b0e90c88789a42448",
+  "fallback_add": false
+}

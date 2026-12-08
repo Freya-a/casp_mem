@@ -43,6 +43,17 @@ def test_reject_without_write_and_propagate():
     with pytest.raises(ValueError): Mem0Adapter(memory, Pipeline(), Index()).update('id', raw_evidence='', user_id='u')
 
 
+def test_update_refuses_to_overwrite_memory_changed_during_preflight():
+    memory=Memory()
+    class ConcurrentPipeline:
+        def run(self,*args):
+            memory.payload['data']='concurrent change'
+            return SimpleNamespace(text='candidate',anchors=[],cache=None,patches=[])
+    with pytest.raises(RuntimeError,match='changed during update preflight'):
+        Mem0Adapter(memory,ConcurrentPipeline(),multi_anchor=False).update('id',raw_evidence='raw input',user_id='u')
+    assert memory.writes==[] and memory.payload['data']=='concurrent change'
+
+
 def test_partial_sync_can_be_recovered():
     memory, index = Memory(), Index(True)
     adapter = Mem0Adapter(memory, Pipeline(), index)

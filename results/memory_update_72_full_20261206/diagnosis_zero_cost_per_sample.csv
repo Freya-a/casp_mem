@@ -1,0 +1,73 @@
+sample_id,source,scenario_type,casp_operation_status,casp_error,casp_rejection_reason_group,casp_updated_qa_correct,mem0_updated_qa_correct,casp_halu_label,mem0_halu_label,casp_new_fact_adopted,casp_outdated_fact_cleared,casp_coexisting_fact_retained,casp_joint_success,casp_update_seconds,casp_output_tokens,casp_thinking_calls,casp_thinking_tokens,casp_thinking_seconds,casp_non_thinking_calls,casp_non_thinking_tokens,casp_non_thinking_seconds
+lme-01493427,LongMemEval,B,casp_gate_rejected,"Rejected: patch may omit unmentioned old details in span 1: ['camera', 'collects', 'equipment', 'user', 'vintage']",patch preservation,0,0,,,0,0,1,0,139.05420756200328,3542,3,2674,95.64,6,868,31.89
+lme-031748ae,LongMemEval,A,upstream_invalid_id,invalid Mem0 action id '2'; allowed existing ids: ['0'],,0,0,,,0,0,1,0,25.026561760983896,621,0,0,0,3,621,22.34
+lme-06db6396,LongMemEval,B,casp_gate_rejected,Rejected: patch NLI contradiction,patch NLI contradiction,0,0,,,0,0,0,0,57.78818570802105,1446,3,1016,35.25,5,430,15.47
+lme-18bc8abd,LongMemEval,A,update_reported,,,1,1,,,1,1,1,1,95.7655079549877,2361,2,1748,62.08,5,613,22.37
+lme-1cea1afa,LongMemEval,A,casp_gate_rejected,Rejected: no reliable conflict seed,no reliable conflict seed,0,1,,,0,0,1,0,92.94557847001124,2539,1,2212,78.14,3,327,12.03
+lme-2133c1b5,LongMemEval,B,casp_gate_rejected,Rejected: review cannot lock selected spans,selected spans locked,0,0,,,0,0,1,0,240.85703424099484,6789,3,6130,212.24,4,659,23.71
+lme-2698e78f,LongMemEval,B,update_reported,,,1,1,,,1,,1,,82.58065887101111,2016,3,1543,54.65,5,473,16.97
+lme-26bdc477,LongMemEval,A,upstream_invalid_id,invalid Mem0 action id '4'; allowed existing ids: ['0'],,0,0,,,0,0,0,0,26.417657297977712,662,0,0,0,3,662,23.72
+lme-4b24c848,LongMemEval,A,update_reported,,,1,0,,,1,1,1,1,118.0047893729934,3089,2,2441,84.09,6,648,23.8
+lme-4d6b87c8,LongMemEval,A,casp_gate_rejected,Rejected: semantic scope uncertain,semantic scope uncertain,0,1,,,0,0,1,0,128.5292006980162,3474,2,3051,108.99,3,423,15.58
+lme-5831f84d,LongMemEval,A,update_reported,,,1,0,,,1,1,1,1,147.0597945319896,3899,3,3294,114.49,5,605,21.87
+lme-59524333,LongMemEval,B,casp_gate_rejected,Rejected: semantic scope uncertain,semantic scope uncertain,0,0,,,0,0,1,0,269.41154734397423,7341,2,6607,232.98,4,734,26.75
+lme-5c40ec5b,LongMemEval,B,upstream_invalid_id,invalid Mem0 action id '5'; allowed existing ids: ['0'],,0,0,,,0,0,,,27.891192178009078,696,0,0,0,3,696,25.4
+lme-603deb26,LongMemEval,B,casp_gate_rejected,Rejected: semantic scope uncertain,semantic scope uncertain,0,1,,,0,0,0,0,129.71802047197707,3527,2,3049,107.21,3,478,17.01
+lme-6071bd76,LongMemEval,A,casp_gate_rejected,"Rejected: patch may omit unmentioned old details in span 1: ['citrus', 'experimented', 'notes', 'user']",patch preservation,0,0,,,0,0,1,0,103.45554720997461,2543,3,1715,59.84,6,828,30.22
+lme-618f13b2,LongMemEval,B,upstream_invalid_id,invalid Mem0 action id '4'; allowed existing ids: ['0'],,0,0,,,0,0,1,0,24.892266176000703,627,0,0,0,3,627,22.55
+lme-69fee5aa,LongMemEval,A,upstream_no_update,,,1,1,,,1,0,1,0,9.917303549009375,211,0,0,0,2,211,7.86
+lme-6a1eabeb,LongMemEval,B,update_reported,,,1,1,,,1,,1,,89.14345139201032,2306,2,1769,60.97,5,537,19.04
+lme-6a27ffc2,LongMemEval,A,update_reported,,,1,1,,,1,1,1,1,61.363187921000645,1463,2,828,28.6,5,635,22.46
+lme-71315a70,LongMemEval,B,upstream_invalid_id,invalid Mem0 action id '3'; allowed existing ids: ['0'],,0,0,,,0,0,1,0,27.797345158993267,673,0,0,0,3,673,24.57
+lme-7401057b,LongMemEval,B,casp_gate_rejected,Rejected: 'text',missing patch text,0,0,,,0,0,0,0,125.03543041500961,3299,2,2606,93.0,6,693,25.77
+lme-7a87bd0c,LongMemEval,B,casp_gate_rejected,Rejected: review cannot lock selected spans,selected spans locked,0,0,,,0,0,0,0,91.62075447200914,2406,2,1735,61.99,4,671,24.5
+lme-852ce960,LongMemEval,A,casp_gate_rejected,Rejected: conflicting span 1 is unchanged; replace the outdated fact,conflicting span unchanged,0,0,,,0,0,0,0,109.93206140698749,2791,1,1901,66.36,6,890,32.1
+lme-89941a93,LongMemEval,A,casp_gate_rejected,Rejected: review cannot lock selected spans,selected spans locked,0,1,,,0,0,0,0,122.63867586001288,3088,2,2538,90.51,3,550,19.83
+lme-8fb83627,LongMemEval,B,upstream_invalid_id,invalid Mem0 action id '2'; allowed existing ids: ['0'],,0,0,,,0,0,0,0,17.726595362008084,448,0,0,0,3,448,16.28
+lme-affe2881,LongMemEval,A,update_reported,,,1,1,,,1,,1,,171.7601135710138,4478,5,3744,131.53,5,734,26.44
+lme-b01defab,LongMemEval,A,update_reported,,,1,0,,,1,1,1,1,106.77732148900395,2689,4,2126,75.73,5,563,20.54
+lme-b6019101,LongMemEval,B,update_reported,,,1,0,,,1,1,1,1,76.66656799399061,1864,3,1110,38.46,6,754,27.08
+lme-ba61f0b9,LongMemEval,C,casp_gate_rejected,Rejected: conflicting span 0 is unchanged; replace the outdated fact,conflicting span unchanged,0,0,,,0,0,0,0,173.74576677099685,4741,2,4190,146.55,5,551,19.76
+lme-c6853660,LongMemEval,B,upstream_invalid_id,invalid Mem0 action id '2'; allowed existing ids: ['0'],,0,0,,,0,0,1,0,23.146558931010077,565,0,0,0,3,565,20.66
+lme-c7dc5443,LongMemEval,A,update_reported,,,1,0,,,1,,1,,97.75653194499318,2339,4,1680,59.3,6,659,23.64
+lme-d7c942c3,LongMemEval,C,upstream_no_update,,,0,0,,,1,0,1,0,9.125850126991281,192,0,0,0,2,192,7.11
+lme-dad224aa,LongMemEval,B,casp_gate_rejected,"Rejected: patch may omit unaffected details in span 0: ['8:30 am on Saturdays']; The replacement changes the wake-up time from 8:30 am to 7:30 am, which contradicts the new evidence, thus the original detail is not preserved.",patch preservation,0,0,,,0,0,0,0,193.4818228300137,5270,3,4557,157.95,6,713,25.65
+lme-e61a7584,LongMemEval,B,casp_gate_rejected,Rejected: locked span fails local window audit,locked span local audit,0,0,,,0,0,1,0,181.27398729298147,4689,3,4021,143.03,5,668,24.0
+lme-extra-a346bb18,LongMemEval,B,upstream_invalid_id,invalid Mem0 action id '3'; allowed existing ids: ['0'],,0,0,,,1,0,1,0,24.24694214700139,594,0,0,0,3,594,21.82
+lme-f9e8c073,LongMemEval,A,update_reported,,,1,0,,,1,1,1,1,83.86975482001435,1894,2,1165,41.2,5,729,26.25
+halu-14-005-000,HaluMem-Medium,A,casp_gate_rejected,"Rejected: 4 prior action(s) completed; subsequent action failed: patch may omit unaffected details in span 0: ['was stressed']; The replacement removes the detail 'was stressed' from the old_span. The new evidence does not address Williams Daniel's mental health status, so this detail is not invalidated but is omitted in the replacement.",patch preservation,0,1,Hallucination,Correct,0,0,1,0,100.91275720400154,2637,3,2213,77.3,5,424,15.56
+halu-10-034-000,HaluMem-Medium,A,upstream_no_update,,,1,1,Omission,Omission,1,0,1,0,6.645042838004883,152,0,0,0,2,152,5.79
+halu-01-060-000,HaluMem-Medium,A,upstream_no_update,,,0,0,Hallucination,Hallucination,1,0,1,0,7.8263650000153575,172,0,0,0,2,172,6.5
+halu-06-012-001,HaluMem-Medium,B,casp_gate_rejected,Rejected: no reliable conflict seed,no reliable conflict seed,0,1,Hallucination,Hallucination,0,0,1,0,44.238423663016874,1146,1,585,20.18,3,561,20.19
+halu-18-039-002,HaluMem-Medium,B,upstream_no_update,,,1,1,Correct,Correct,1,0,1,0,8.895884219004074,206,0,0,0,2,206,7.54
+halu-04-060-001,HaluMem-Medium,B,casp_gate_rejected,Rejected: patch may omit unaffected details in span 0: ['founder']; The replacement removes the 'founder' detail which is not contradicted by the new evidence.,patch preservation,0,1,Hallucination,Correct,0,0,1,0,224.47006893198704,6286,5,5856,201.73,5,430,15.4
+halu-03-024-000,HaluMem-Medium,A,update_reported,,,0,0,Correct,Correct,1,1,1,1,120.30230575997848,3142,2,2469,84.92,5,673,23.71
+halu-19-052-000,HaluMem-Medium,B,upstream_no_update,,,1,1,Correct,Correct,1,,1,,8.449395561008714,194,0,0,0,2,194,7.13
+halu-11-003-001,HaluMem-Medium,A,upstream_no_update,,,0,0,Omission,Omission,1,0,1,0,7.444266503007384,164,0,0,0,2,164,6.29
+halu-20-026-004,HaluMem-Medium,B,upstream_no_update,,,1,1,Omission,Omission,1,0,1,0,6.535850703017786,150,0,0,0,2,150,5.64
+halu-15-059-000,HaluMem-Medium,B,update_reported,,,1,1,Hallucination,Hallucination,1,0,1,0,215.01477714197244,5698,3,4864,170.6,6,834,29.74
+halu-09-024-000,HaluMem-Medium,A,casp_gate_rejected,Rejected: no reliable conflict seed,no reliable conflict seed,0,1,Hallucination,Correct,0,0,1,0,43.049479801004054,1173,1,938,32.52,3,235,8.62
+halu-12-017-000,HaluMem-Medium,A,upstream_no_update,,,1,1,Hallucination,Hallucination,1,0,1,0,8.309591491997708,188,0,0,0,2,188,6.94
+halu-05-020-000,HaluMem-Medium,A,update_reported,,,1,0,Hallucination,Omission,1,1,1,1,62.39482232299633,1606,2,1033,35.85,7,573,20.44
+halu-07-053-000,HaluMem-Medium,B,update_reported,,,1,1,Omission,Hallucination,1,0,0,0,160.67255768101313,4288,2,3834,136.21,5,454,16.62
+halu-14-042-001,HaluMem-Medium,A,casp_gate_rejected,patch may omit unmentioned old details in span 0: ['works'],patch preservation,0,1,Hallucination,Hallucination,0,0,1,0,182.58750743899145,4951,4,4513,158.19,5,438,15.92
+halu-10-049-002,HaluMem-Medium,A,casp_gate_rejected,Rejected: invalid annotation type or scope,annotation invalid,0,0,Omission,Omission,0,0,1,0,19.582295015017735,506,0,0,0,4,506,17.96
+halu-06-025-000,HaluMem-Medium,A,upstream_no_update,,,1,1,Correct,Correct,1,0,1,0,7.662657869979739,168,0,0,0,2,168,6.41
+halu-18-017-001,HaluMem-Medium,A,casp_gate_rejected,"Rejected: Expecting ',' delimiter: line 22 column 7 (char 520)",JSON parse error,0,1,Hallucination,Hallucination,0,0,1,0,16.672209918004228,431,0,0,0,3,431,15.82
+halu-04-020-000,HaluMem-Medium,A,update_reported,,,1,1,Correct,Correct,1,1,1,1,110.45843693299685,2818,2,2195,76.76,5,623,22.75
+halu-03-057-000,HaluMem-Medium,A,update_reported,,,1,0,Correct,Hallucination,1,1,1,1,109.67217691001133,2882,3,2403,84.64,5,479,17.59
+halu-19-003-000,HaluMem-Medium,A,update_reported,,,1,1,Correct,Correct,1,1,1,1,112.44617237898638,2860,2,2335,83.66,5,525,19.25
+halu-11-039-003,HaluMem-Medium,A,upstream_no_update,,,1,1,Hallucination,Hallucination,1,,1,,11.367942219018005,255,0,0,0,2,255,9.25
+halu-20-057-000,HaluMem-Medium,B,upstream_invalid_id,invalid Mem0 action id '2'; allowed existing ids: ['0'],,0,0,Hallucination,Hallucination,0,0,1,0,20.348013820010237,504,0,0,0,3,504,18.52
+halu-09-054-001,HaluMem-Medium,A,casp_gate_rejected,Rejected: review cannot lock selected spans,selected spans locked,0,1,Hallucination,Omission,0,,1,,273.8755410160229,7623,2,7044,246.49,4,579,20.51
+halu-12-070-001,HaluMem-Medium,A,casp_gate_rejected,"Rejected: Expecting ',' delimiter: line 14 column 7 (char 366)",JSON parse error,0,1,Hallucination,Correct,0,0,1,0,16.84448827599408,434,0,0,0,3,434,15.48
+halu-07-012-001,HaluMem-Medium,A,upstream_no_update,,,0,0,Correct,Correct,1,0,1,0,8.141876466019312,182,0,0,0,2,182,6.74
+halu-14-044-000,HaluMem-Medium,A,upstream_no_update,,,1,1,Omission,Omission,1,0,1,0,6.357375368999783,141,0,0,0,2,141,5.47
+halu-10-051-001,HaluMem-Medium,A,upstream_no_update,,,1,1,Correct,Correct,1,0,,,9.173533033987042,202,0,0,0,2,202,7.52
+halu-06-034-000,HaluMem-Medium,A,upstream_no_update,,,1,1,Hallucination,Hallucination,1,0,1,0,5.221410930011189,103,0,0,0,2,103,4.08
+halu-04-044-001,HaluMem-Medium,A,casp_gate_rejected,Rejected: semantic scope uncertain,semantic scope uncertain,0,0,Omission,Omission,0,0,,,94.4853534050053,2554,2,2057,72.54,4,497,18.37
+halu-11-056-000,HaluMem-Medium,A,upstream_no_update,,,1,1,Correct,Correct,1,,1,,7.498949105007341,162,0,0,0,2,162,6.2
+halu-20-050-006,HaluMem-Medium,A,casp_gate_rejected,Rejected: no reliable conflict seed,no reliable conflict seed,0,1,Omission,Correct,0,0,0,0,97.86413164201076,2711,1,2224,76.59,3,487,17.53
+halu-07-052-002,HaluMem-Medium,A,upstream_no_update,,,1,1,Omission,Omission,1,0,1,0,7.301727973012021,162,0,0,0,2,162,6.24
+halu-04-053-000,HaluMem-Medium,A,upstream_no_update,,,0,0,Hallucination,Hallucination,1,0,1,0,10.038894725003047,225,0,0,0,2,225,8.27
+halu-20-061-006,HaluMem-Medium,A,casp_gate_rejected,Rejected: no reliable conflict seed,no reliable conflict seed,0,1,Hallucination,Correct,0,0,1,0,79.8648263119976,2149,1,1649,57.67,3,500,18.32

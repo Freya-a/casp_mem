@@ -4,8 +4,9 @@ from casp_mem.segmentation.preconditions import annotate
 from casp_mem.grounding.seed_detector import detect, top_candidates
 from casp_mem.grounding.counterfactual import sensitivities
 from casp_mem.grounding.scope_solver import solve
-from casp_mem.grounding.scope_reviewer import review, screen, resolve_temporal_shifts, resolve_independent_uncertainty, _require_complete
+from casp_mem.grounding.scope_reviewer import review, screen, resolve_temporal_shifts, resolve_independent_uncertainty, _require_complete, _validate
 import logging
+from casp_mem.errors import GuardViolation
 
 logger = logging.getLogger(__name__)
 from casp_mem.patching.patch_generator import generate
@@ -13,7 +14,10 @@ from casp_mem.patching.assembler import assemble
 from casp_mem.guard.fidelity_guard import audit
 
 class Rejected(Exception):
-    pass
+    def __init__(self, message, *, fallback_safe=False):
+        super().__init__(message)
+        self.fallback_safe = fallback_safe
+
 
 @dataclass
 class Result:
@@ -55,10 +59,10 @@ class Pipeline:
                 screened = _require_complete(screen(self.llm, old, evidence, spans, candidates))
                 screened = resolve_independent_uncertainty(self.llm, old, evidence, spans, screened, scores)
                 if any(d.label == 'UNCERTAIN' for d in screened):
-                    raise ValueError('semantic scope uncertain')
+                    raise GuardViolation('semantic scope uncertain')
                 seeds = {d.span_id for d in screened if d.span_id in candidates and d.label in {'ATTR_CONFLICT', 'CONDITION_SHIFT'}}
             if not seeds:
-                raise ValueError('no reliable conflict seed')
+                raise GuardViolation('no reliable conflict seed')
             deltas = sensitivities(self.nli, old, evidence, spans, seeds) if self.options.get('counterfactual', True) else {s.id:0.0 for s in spans}
             index = {s.id:i for i,s in enumerate(spans)}
             a = [self.options.get('modification_cost', 0.5)] * len(spans)
@@ -67,13 +71,27 @@ class Pipeline:
             edges = [(index[s.modifies_id], index[s.id], weight) for s in spans if s.modifies_id is not None]
             selected_idx = solve(a, b, edges, {index[i] for i in seeds}, self.options.get('propagation', 1.0), self.options.get('max_spans', 22))
             selected = {spans[i].id for i in selected_idx}
-            if screened is not None and all(d.label != 'LOCKED_INVARIANT' for d in screened if d.span_id in selected):
+            fast_decisions = None
+            if (self.options.get('fast_scope_review', False) and screened is None and forced_seeds is None
+                    and len(spans) == len(selected) == len(seeds) == 1
+                    and spans[0].kind == 'ASSERTION' and spans[0].modifies_id is None
+                    and scores[spans[0].id] >= self.options.get('fast_scope_threshold', .95)
+                    and callable(getattr(self.llm, 'review_fast', None))):
+                try:
+                    candidate = _require_complete(_validate(self.llm.review_fast(old, evidence, spans, selected), spans, selected, old))
+                    if all(d.label == 'ATTR_CONFLICT' for d in candidate):
+                        fast_decisions = candidate
+                except (ValueError, KeyError, TypeError):
+                    pass
+            if fast_decisions is not None:
+                decisions = fast_decisions
+            elif screened is not None and all(d.label != 'LOCKED_INVARIANT' for d in screened if d.span_id in selected):
                 decisions = screened
             else:
                 decisions = _require_complete(review(self.llm, old, evidence, spans, selected))
             decisions = resolve_independent_uncertainty(self.llm, old, evidence, spans, decisions, scores)
             if any(d.label == 'UNCERTAIN' for d in decisions):
-                raise ValueError('semantic scope uncertain')
+                raise GuardViolation('semantic scope uncertain')
             decisions = resolve_temporal_shifts(self.llm, old, evidence, spans, decisions)
             patches = generate(self.llm, self.nli, old, evidence, spans, decisions, self.options)
             if forced_seeds is not None and any(p.operation != 'PRUNE_OR_ADAPT' or p.op_mode not in {'PRUNE', 'ADAPT'} for p in patches if p.span_id in forced_seeds):
@@ -111,4 +129,4 @@ class Pipeline:
         except Rejected:
             raise
         except Exception as e:
-            raise Rejected(str(e)) from e
+            raise Rejected(str(e), fallback_safe=isinstance(e, GuardViolation)) from e

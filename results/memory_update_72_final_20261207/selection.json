@@ -1,0 +1,7 @@
+{
+  "dataset": "/home/shu1004/ld/system/casp_mem_project/dataset/memory_update_72/benchmark.jsonl",
+  "sha256": "f56ff09eabbfcd2fcb4541ee7593b1c3c07c76cfec242e18ef3d57ca066055bf",
+  "samples": 72,
+  "fallback_add": true,
+  "baseline_predictions": "/home/shu1004/ld/system/casp_mem_project/results/memory_update_72_full_20261206/mem0/predictions.jsonl"
+}

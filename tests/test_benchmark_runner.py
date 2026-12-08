@@ -232,6 +232,30 @@ def test_recoverable_update_failure_restores_memory_and_collects_all_qa(failure)
     assert r['official_qa_pred']=='generated:official?' and r['total_output_tokens']==5
 
 
+def test_completed_fallback_is_not_rolled_back_and_is_resumable(tmp_path):
+    b=Backend()
+    def update(evidence,uid):
+        b.users[uid].append({'id':'new','memory':evidence})
+        return {'guard_rejected':True,'fallback_add':True,'model_calls':[{'output_tokens':5}],
+                'result':{'fallback_add':True,'guard_rejected':True,'guard_reason':'uncertain',
+                          'results':[{'event':'ADD','id':'new','memory':evidence,'fallback_add':True}]}}
+    b.update=update
+    spec={'method':'casp'}
+    records=run_dataset([row()],'casp',tmp_path,b,spec)
+    assert records[0]['status']=='success' and records[0]['fallback_add'] is True
+    assert records[0]['guard_rejected'] is True and not records[0].get('rollback_applied')
+    assert len(records[0]['database_readback'])==2
+    before=len(b.calls);run_dataset([row()],'casp',tmp_path,b,spec);assert len(b.calls)==before
+
+
+def test_real_backend_recognizes_fallback_even_without_retain_event():
+    from scripts.run_benchmark import RealBackend
+    b=RealBackend.__new__(RealBackend);b._usage=None;b.method='casp'
+    b.adapter=type('Adapter',(),{'add':lambda self,*a,**k:{'fallback_add':True,'guard_rejected':True,'results':[{'event':'ADD','fallback_add':True}]}})()
+    outcome=b.update('e','u')
+    assert outcome['fallback_add'] is True and outcome['guard_rejected'] is True
+
+
 def test_unrelated_mem0_key_error_does_not_trigger_invalid_id_rollback():
     from scripts.run_benchmark import UpdateFailure
     b=Backend()

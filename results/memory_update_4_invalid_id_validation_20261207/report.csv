@@ -1,0 +1,163 @@
+run_id,group,metric,value,n,value_all,n_all,n_unavailable,sample_count,pending_manual_review,unavailable_reasons
+memory_update_4_invalid_id_casp,Overall,qa_accuracy,0.5,4,,,0,4,4,{}
+memory_update_4_invalid_id_casp,Overall,token_f1,0.03125,4,,,0,4,4,{}
+memory_update_4_invalid_id_casp,Overall,longmemeval_official_qa_accuracy,0.3333333333333333,3,,,0,4,4,"{""not_applicable_source"": 1}"
+memory_update_4_invalid_id_casp,Overall,halumem_official_correct_rate,0.0,1,0.0,1,0,4,4,"{""not_applicable_source"": 3}"
+memory_update_4_invalid_id_casp,Overall,halumem_official_hallucination_rate,1.0,1,1.0,1,0,4,4,"{""not_applicable_source"": 3}"
+memory_update_4_invalid_id_casp,Overall,halumem_official_omission_rate,0.0,1,0.0,1,0,4,4,"{""not_applicable_source"": 3}"
+memory_update_4_invalid_id_casp,Overall,forgetting_rate,0.0,4,,,0,4,4,{}
+memory_update_4_invalid_id_casp,Overall,invariant_span_retention,1.0,4,,,0,4,4,{}
+memory_update_4_invalid_id_casp,Overall,zero_damage_rate,1.0,4,,,0,4,4,{}
+memory_update_4_invalid_id_casp,Overall,scope_precision,1.0,2,,,2,4,4,"{""missing_or_misaligned_clause_ids"": 2}"
+memory_update_4_invalid_id_casp,Overall,scope_recall,1.0,2,,,2,4,4,"{""missing_or_misaligned_clause_ids"": 2}"
+memory_update_4_invalid_id_casp,Overall,scope_f1,1.0,2,,,2,4,4,"{""missing_or_misaligned_clause_ids"": 2}"
+memory_update_4_invalid_id_casp,Overall,guard_rejected_rate,0.5,4,,,0,4,4,{}
+memory_update_4_invalid_id_casp,Overall,output_tokens,2866.0,4,,,0,4,4,{}
+memory_update_4_invalid_id_casp,Overall,elapsed_seconds,166.46495646325639,4,,,0,4,4,{}
+memory_update_4_invalid_id_casp,Overall,new_fact_adopted,0.75,4,,,0,4,4,{}
+memory_update_4_invalid_id_casp,Overall,outdated_fact_cleared,0.5,4,,,0,4,4,{}
+memory_update_4_invalid_id_casp,Overall,coexisting_fact_retained,1.0,4,,,0,4,4,{}
+memory_update_4_invalid_id_casp,Overall,joint_update_success,0.5,4,,,0,4,4,{}
+memory_update_4_invalid_id_casp,Overall,upstream_no_update,0,4,,,0,4,4,{}
+memory_update_4_invalid_id_casp,Overall,upstream_invalid_id,0,4,,,0,4,4,{}
+memory_update_4_invalid_id_casp,Overall,casp_gate_rejected,2,4,,,0,4,4,{}
+memory_update_4_invalid_id_casp,Overall,fallback_add,0,4,,,0,4,4,{}
+memory_update_4_invalid_id_casp,Overall,update_reported,2,4,,,0,4,4,{}
+memory_update_4_invalid_id_casp,Overall,unknown,0,4,,,0,4,4,{}
+memory_update_4_invalid_id_casp,Overall,upstream_no_update_or_invalid_id,0,4,,,0,4,4,{}
+memory_update_4_invalid_id_casp,Overall,judge_failure_or_uncertain,0,4,,,0,4,4,{}
+memory_update_4_invalid_id_casp,A,qa_accuracy,1.0,1,,,0,1,1,{}
+memory_update_4_invalid_id_casp,A,token_f1,0.0,1,,,0,1,1,{}
+memory_update_4_invalid_id_casp,A,longmemeval_official_qa_accuracy,0.0,1,,,0,1,1,{}
+memory_update_4_invalid_id_casp,A,halumem_official_correct_rate,,0,,0,0,1,1,"{""not_applicable_source"": 1}"
+memory_update_4_invalid_id_casp,A,halumem_official_hallucination_rate,,0,,0,0,1,1,"{""not_applicable_source"": 1}"
+memory_update_4_invalid_id_casp,A,halumem_official_omission_rate,,0,,0,0,1,1,"{""not_applicable_source"": 1}"
+memory_update_4_invalid_id_casp,A,forgetting_rate,0.0,1,,,0,1,1,{}
+memory_update_4_invalid_id_casp,A,invariant_span_retention,1.0,1,,,0,1,1,{}
+memory_update_4_invalid_id_casp,A,zero_damage_rate,1.0,1,,,0,1,1,{}
+memory_update_4_invalid_id_casp,A,scope_precision,1.0,1,,,0,1,1,{}
+memory_update_4_invalid_id_casp,A,scope_recall,1.0,1,,,0,1,1,{}
+memory_update_4_invalid_id_casp,A,scope_f1,1.0,1,,,0,1,1,{}
+memory_update_4_invalid_id_casp,A,guard_rejected_rate,0.0,1,,,0,1,1,{}
+memory_update_4_invalid_id_casp,A,output_tokens,3344.0,1,,,0,1,1,{}
+memory_update_4_invalid_id_casp,A,elapsed_seconds,209.89311185502447,1,,,0,1,1,{}
+memory_update_4_invalid_id_casp,A,new_fact_adopted,1.0,1,,,0,1,1,{}
+memory_update_4_invalid_id_casp,A,outdated_fact_cleared,1.0,1,,,0,1,1,{}
+memory_update_4_invalid_id_casp,A,coexisting_fact_retained,1.0,1,,,0,1,1,{}
+memory_update_4_invalid_id_casp,A,joint_update_success,1.0,1,,,0,1,1,{}
+memory_update_4_invalid_id_casp,A,upstream_no_update,0,1,,,0,1,1,{}
+memory_update_4_invalid_id_casp,A,upstream_invalid_id,0,1,,,0,1,1,{}
+memory_update_4_invalid_id_casp,A,casp_gate_rejected,0,1,,,0,1,1,{}
+memory_update_4_invalid_id_casp,A,fallback_add,0,1,,,0,1,1,{}
+memory_update_4_invalid_id_casp,A,update_reported,1,1,,,0,1,1,{}
+memory_update_4_invalid_id_casp,A,unknown,0,1,,,0,1,1,{}
+memory_update_4_invalid_id_casp,A,upstream_no_update_or_invalid_id,0,1,,,0,1,1,{}
+memory_update_4_invalid_id_casp,A,judge_failure_or_uncertain,0,1,,,0,1,1,{}
+memory_update_4_invalid_id_casp,B,qa_accuracy,0.3333333333333333,3,,,0,3,3,{}
+memory_update_4_invalid_id_casp,B,token_f1,0.041666666666666664,3,,,0,3,3,{}
+memory_update_4_invalid_id_casp,B,longmemeval_official_qa_accuracy,0.5,2,,,0,3,3,"{""not_applicable_source"": 1}"
+memory_update_4_invalid_id_casp,B,halumem_official_correct_rate,0.0,1,0.0,1,0,3,3,"{""not_applicable_source"": 2}"
+memory_update_4_invalid_id_casp,B,halumem_official_hallucination_rate,1.0,1,1.0,1,0,3,3,"{""not_applicable_source"": 2}"
+memory_update_4_invalid_id_casp,B,halumem_official_omission_rate,0.0,1,0.0,1,0,3,3,"{""not_applicable_source"": 2}"
+memory_update_4_invalid_id_casp,B,forgetting_rate,0.0,3,,,0,3,3,{}
+memory_update_4_invalid_id_casp,B,invariant_span_retention,1.0,3,,,0,3,3,{}
+memory_update_4_invalid_id_casp,B,zero_damage_rate,1.0,3,,,0,3,3,{}
+memory_update_4_invalid_id_casp,B,scope_precision,1.0,1,,,2,3,3,"{""missing_or_misaligned_clause_ids"": 2}"
+memory_update_4_invalid_id_casp,B,scope_recall,1.0,1,,,2,3,3,"{""missing_or_misaligned_clause_ids"": 2}"
+memory_update_4_invalid_id_casp,B,scope_f1,1.0,1,,,2,3,3,"{""missing_or_misaligned_clause_ids"": 2}"
+memory_update_4_invalid_id_casp,B,guard_rejected_rate,0.6666666666666666,3,,,0,3,3,{}
+memory_update_4_invalid_id_casp,B,output_tokens,2706.6666666666665,3,,,0,3,3,{}
+memory_update_4_invalid_id_casp,B,elapsed_seconds,151.98890466600037,3,,,0,3,3,{}
+memory_update_4_invalid_id_casp,B,new_fact_adopted,0.6666666666666666,3,,,0,3,3,{}
+memory_update_4_invalid_id_casp,B,outdated_fact_cleared,0.3333333333333333,3,,,0,3,3,{}
+memory_update_4_invalid_id_casp,B,coexisting_fact_retained,1.0,3,,,0,3,3,{}
+memory_update_4_invalid_id_casp,B,joint_update_success,0.3333333333333333,3,,,0,3,3,{}
+memory_update_4_invalid_id_casp,B,upstream_no_update,0,3,,,0,3,3,{}
+memory_update_4_invalid_id_casp,B,upstream_invalid_id,0,3,,,0,3,3,{}
+memory_update_4_invalid_id_casp,B,casp_gate_rejected,2,3,,,0,3,3,{}
+memory_update_4_invalid_id_casp,B,fallback_add,0,3,,,0,3,3,{}
+memory_update_4_invalid_id_casp,B,update_reported,1,3,,,0,3,3,{}
+memory_update_4_invalid_id_casp,B,unknown,0,3,,,0,3,3,{}
+memory_update_4_invalid_id_casp,B,upstream_no_update_or_invalid_id,0,3,,,0,3,3,{}
+memory_update_4_invalid_id_casp,B,judge_failure_or_uncertain,0,3,,,0,3,3,{}
+memory_update_4_invalid_id_casp,C,qa_accuracy,,0,,,0,0,0,{}
+memory_update_4_invalid_id_casp,C,token_f1,,0,,,0,0,0,{}
+memory_update_4_invalid_id_casp,C,longmemeval_official_qa_accuracy,,0,,,0,0,0,{}
+memory_update_4_invalid_id_casp,C,halumem_official_correct_rate,,0,,0,0,0,0,{}
+memory_update_4_invalid_id_casp,C,halumem_official_hallucination_rate,,0,,0,0,0,0,{}
+memory_update_4_invalid_id_casp,C,halumem_official_omission_rate,,0,,0,0,0,0,{}
+memory_update_4_invalid_id_casp,C,forgetting_rate,,0,,,0,0,0,{}
+memory_update_4_invalid_id_casp,C,invariant_span_retention,,0,,,0,0,0,{}
+memory_update_4_invalid_id_casp,C,zero_damage_rate,,0,,,0,0,0,{}
+memory_update_4_invalid_id_casp,C,scope_precision,,0,,,0,0,0,{}
+memory_update_4_invalid_id_casp,C,scope_recall,,0,,,0,0,0,{}
+memory_update_4_invalid_id_casp,C,scope_f1,,0,,,0,0,0,{}
+memory_update_4_invalid_id_casp,C,guard_rejected_rate,,0,,,0,0,0,{}
+memory_update_4_invalid_id_casp,C,output_tokens,,0,,,0,0,0,{}
+memory_update_4_invalid_id_casp,C,elapsed_seconds,,0,,,0,0,0,{}
+memory_update_4_invalid_id_casp,C,new_fact_adopted,,0,,,0,0,0,{}
+memory_update_4_invalid_id_casp,C,outdated_fact_cleared,,0,,,0,0,0,{}
+memory_update_4_invalid_id_casp,C,coexisting_fact_retained,,0,,,0,0,0,{}
+memory_update_4_invalid_id_casp,C,joint_update_success,,0,,,0,0,0,{}
+memory_update_4_invalid_id_casp,C,upstream_no_update,0,0,,,0,0,0,{}
+memory_update_4_invalid_id_casp,C,upstream_invalid_id,0,0,,,0,0,0,{}
+memory_update_4_invalid_id_casp,C,casp_gate_rejected,0,0,,,0,0,0,{}
+memory_update_4_invalid_id_casp,C,fallback_add,0,0,,,0,0,0,{}
+memory_update_4_invalid_id_casp,C,update_reported,0,0,,,0,0,0,{}
+memory_update_4_invalid_id_casp,C,unknown,0,0,,,0,0,0,{}
+memory_update_4_invalid_id_casp,C,upstream_no_update_or_invalid_id,0,0,,,0,0,0,{}
+memory_update_4_invalid_id_casp,C,judge_failure_or_uncertain,0,0,,,0,0,0,{}
+memory_update_4_invalid_id_casp,source:HaluMem-Medium,qa_accuracy,0.0,1,,,0,1,1,{}
+memory_update_4_invalid_id_casp,source:HaluMem-Medium,token_f1,0.0,1,,,0,1,1,{}
+memory_update_4_invalid_id_casp,source:HaluMem-Medium,longmemeval_official_qa_accuracy,,0,,,0,1,1,"{""not_applicable_source"": 1}"
+memory_update_4_invalid_id_casp,source:HaluMem-Medium,halumem_official_correct_rate,0.0,1,0.0,1,0,1,1,{}
+memory_update_4_invalid_id_casp,source:HaluMem-Medium,halumem_official_hallucination_rate,1.0,1,1.0,1,0,1,1,{}
+memory_update_4_invalid_id_casp,source:HaluMem-Medium,halumem_official_omission_rate,0.0,1,0.0,1,0,1,1,{}
+memory_update_4_invalid_id_casp,source:HaluMem-Medium,forgetting_rate,0.0,1,,,0,1,1,{}
+memory_update_4_invalid_id_casp,source:HaluMem-Medium,invariant_span_retention,1.0,1,,,0,1,1,{}
+memory_update_4_invalid_id_casp,source:HaluMem-Medium,zero_damage_rate,1.0,1,,,0,1,1,{}
+memory_update_4_invalid_id_casp,source:HaluMem-Medium,scope_precision,,0,,,1,1,1,"{""missing_or_misaligned_clause_ids"": 1}"
+memory_update_4_invalid_id_casp,source:HaluMem-Medium,scope_recall,,0,,,1,1,1,"{""missing_or_misaligned_clause_ids"": 1}"
+memory_update_4_invalid_id_casp,source:HaluMem-Medium,scope_f1,,0,,,1,1,1,"{""missing_or_misaligned_clause_ids"": 1}"
+memory_update_4_invalid_id_casp,source:HaluMem-Medium,guard_rejected_rate,1.0,1,,,0,1,1,{}
+memory_update_4_invalid_id_casp,source:HaluMem-Medium,output_tokens,1939.0,1,,,0,1,1,{}
+memory_update_4_invalid_id_casp,source:HaluMem-Medium,elapsed_seconds,101.69895050104242,1,,,0,1,1,{}
+memory_update_4_invalid_id_casp,source:HaluMem-Medium,new_fact_adopted,0.0,1,,,0,1,1,{}
+memory_update_4_invalid_id_casp,source:HaluMem-Medium,outdated_fact_cleared,0.0,1,,,0,1,1,{}
+memory_update_4_invalid_id_casp,source:HaluMem-Medium,coexisting_fact_retained,1.0,1,,,0,1,1,{}
+memory_update_4_invalid_id_casp,source:HaluMem-Medium,joint_update_success,0.0,1,,,0,1,1,{}
+memory_update_4_invalid_id_casp,source:HaluMem-Medium,upstream_no_update,0,1,,,0,1,1,{}
+memory_update_4_invalid_id_casp,source:HaluMem-Medium,upstream_invalid_id,0,1,,,0,1,1,{}
+memory_update_4_invalid_id_casp,source:HaluMem-Medium,casp_gate_rejected,1,1,,,0,1,1,{}
+memory_update_4_invalid_id_casp,source:HaluMem-Medium,fallback_add,0,1,,,0,1,1,{}
+memory_update_4_invalid_id_casp,source:HaluMem-Medium,update_reported,0,1,,,0,1,1,{}
+memory_update_4_invalid_id_casp,source:HaluMem-Medium,unknown,0,1,,,0,1,1,{}
+memory_update_4_invalid_id_casp,source:HaluMem-Medium,upstream_no_update_or_invalid_id,0,1,,,0,1,1,{}
+memory_update_4_invalid_id_casp,source:HaluMem-Medium,judge_failure_or_uncertain,0,1,,,0,1,1,{}
+memory_update_4_invalid_id_casp,source:LongMemEval,qa_accuracy,0.6666666666666666,3,,,0,3,3,{}
+memory_update_4_invalid_id_casp,source:LongMemEval,token_f1,0.041666666666666664,3,,,0,3,3,{}
+memory_update_4_invalid_id_casp,source:LongMemEval,longmemeval_official_qa_accuracy,0.3333333333333333,3,,,0,3,3,{}
+memory_update_4_invalid_id_casp,source:LongMemEval,halumem_official_correct_rate,,0,,0,0,3,3,"{""not_applicable_source"": 3}"
+memory_update_4_invalid_id_casp,source:LongMemEval,halumem_official_hallucination_rate,,0,,0,0,3,3,"{""not_applicable_source"": 3}"
+memory_update_4_invalid_id_casp,source:LongMemEval,halumem_official_omission_rate,,0,,0,0,3,3,"{""not_applicable_source"": 3}"
+memory_update_4_invalid_id_casp,source:LongMemEval,forgetting_rate,0.0,3,,,0,3,3,{}
+memory_update_4_invalid_id_casp,source:LongMemEval,invariant_span_retention,1.0,3,,,0,3,3,{}
+memory_update_4_invalid_id_casp,source:LongMemEval,zero_damage_rate,1.0,3,,,0,3,3,{}
+memory_update_4_invalid_id_casp,source:LongMemEval,scope_precision,1.0,2,,,1,3,3,"{""missing_or_misaligned_clause_ids"": 1}"
+memory_update_4_invalid_id_casp,source:LongMemEval,scope_recall,1.0,2,,,1,3,3,"{""missing_or_misaligned_clause_ids"": 1}"
+memory_update_4_invalid_id_casp,source:LongMemEval,scope_f1,1.0,2,,,1,3,3,"{""missing_or_misaligned_clause_ids"": 1}"
+memory_update_4_invalid_id_casp,source:LongMemEval,guard_rejected_rate,0.3333333333333333,3,,,0,3,3,{}
+memory_update_4_invalid_id_casp,source:LongMemEval,output_tokens,3175.0,3,,,0,3,3,{}
+memory_update_4_invalid_id_casp,source:LongMemEval,elapsed_seconds,188.0536251173277,3,,,0,3,3,{}
+memory_update_4_invalid_id_casp,source:LongMemEval,new_fact_adopted,1.0,3,,,0,3,3,{}
+memory_update_4_invalid_id_casp,source:LongMemEval,outdated_fact_cleared,0.6666666666666666,3,,,0,3,3,{}
+memory_update_4_invalid_id_casp,source:LongMemEval,coexisting_fact_retained,1.0,3,,,0,3,3,{}
+memory_update_4_invalid_id_casp,source:LongMemEval,joint_update_success,0.6666666666666666,3,,,0,3,3,{}
+memory_update_4_invalid_id_casp,source:LongMemEval,upstream_no_update,0,3,,,0,3,3,{}
+memory_update_4_invalid_id_casp,source:LongMemEval,upstream_invalid_id,0,3,,,0,3,3,{}
+memory_update_4_invalid_id_casp,source:LongMemEval,casp_gate_rejected,1,3,,,0,3,3,{}
+memory_update_4_invalid_id_casp,source:LongMemEval,fallback_add,0,3,,,0,3,3,{}
+memory_update_4_invalid_id_casp,source:LongMemEval,update_reported,2,3,,,0,3,3,{}
+memory_update_4_invalid_id_casp,source:LongMemEval,unknown,0,3,,,0,3,3,{}
+memory_update_4_invalid_id_casp,source:LongMemEval,upstream_no_update_or_invalid_id,0,3,,,0,3,3,{}
+memory_update_4_invalid_id_casp,source:LongMemEval,judge_failure_or_uncertain,0,3,,,0,3,3,{}

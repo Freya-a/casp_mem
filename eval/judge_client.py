@@ -26,6 +26,8 @@ class CachedJudge:
                             self.completed[row['key']] = row.get('audit',row['value'])
                         elif isinstance(row,dict) and row.get('status') == 'ok' and row.get('kind') == 'halumem_official' and row.get('value') in halumem.LABELS:
                             self.completed[row['key']] = row['value']
+                        elif isinstance(row,dict) and row.get('status') == 'ok' and row.get('kind') == 'halumem_update' and row.get('value') in halumem.UPDATE_LABELS:
+                            self.completed[row['key']] = row['value']
                     except (ValueError, KeyError, TypeError, UnicodeDecodeError):
                         continue
 
@@ -69,21 +71,31 @@ class CachedJudge:
             prompt = halumem.make_prompt(question, answer, points, response)
         except (OSError, ValueError, TypeError, SyntaxError):
             return None
+        return self._judge_halu_label(prompt,halumem.VERSION,'halumem_official',halumem.LABELS,'halu_max_tokens')
+
+    def judge_halu_update(self, memories, target, original_memories):
+        try:
+            prompt=halumem.make_update_prompt(memories,target,original_memories)
+        except (OSError, ValueError, TypeError, SyntaxError):
+            return None
+        return self._judge_halu_label(prompt,halumem.UPDATE_VERSION,'halumem_update',halumem.UPDATE_LABELS,'halu_update_max_tokens')
+
+    def _judge_halu_label(self,prompt,version,kind,labels,max_key):
         cfg = {k:v for k,v in self.config.items() if k != 'api_key'}
         for k in ('base_url','model'):
             if not cfg.get(k) and cfg.get(k+'_env'):
                 cfg['resolved_'+k]=os.environ.get(cfg[k+'_env'],'')
-        key=hashlib.sha256(json.dumps({'prompt_version':halumem.VERSION,'prompt':prompt,'config':cfg,'max_tokens':cfg.get('halu_max_tokens',1536)},sort_keys=True,ensure_ascii=False).encode()).hexdigest()
+        key=hashlib.sha256(json.dumps({'prompt_version':version,'prompt':prompt,'config':cfg,'max_tokens':cfg.get(max_key,1536)},sort_keys=True,ensure_ascii=False).encode()).hexdigest()
         if key in self.completed:return self.completed[key]
         try:
-            raw=self._request(prompt,cfg.get('halu_max_tokens',1536)) if self.transport==self._request else self.transport(prompt)
-            value=halumem.parse(raw)
+            raw=self._request(prompt,cfg.get(max_key,1536)) if self.transport==self._request else self.transport(prompt)
+            value=halumem.parse(raw,labels)
             if value is None:raise ValueError('invalid HaluMem judge response')
             self.completed[key]=value
-            row={'key':key,'status':'ok','kind':'halumem_official','value':value,'prompt_version':halumem.VERSION,'raw':raw}
+            row={'key':key,'status':'ok','kind':kind,'value':value,'prompt_version':version,'raw':raw}
         except Exception as exc:
             value=None
-            row={'key':key,'status':'error','kind':'halumem_official','error_type':type(exc).__name__,'prompt_version':halumem.VERSION}
+            row={'key':key,'status':'error','kind':kind,'error_type':type(exc).__name__,'prompt_version':version}
         with self.path.open('a+b') as f:
             f.seek(0,os.SEEK_END)
             if f.tell():

@@ -1,0 +1,68 @@
+{
+  "selection": [
+    {
+      "sample_id": "lme-dad224aa",
+      "selection_group": "preservation",
+      "old_status": "casp_gate_rejected",
+      "old_reason": "patch preservation"
+    },
+    {
+      "sample_id": "halu-14-005-000",
+      "selection_group": "preservation",
+      "old_status": "casp_gate_rejected",
+      "old_reason": "patch preservation"
+    },
+    {
+      "sample_id": "halu-04-060-001",
+      "selection_group": "preservation",
+      "old_status": "casp_gate_rejected",
+      "old_reason": "patch preservation"
+    },
+    {
+      "sample_id": "lme-031748ae",
+      "selection_group": "invalid_id",
+      "old_status": "upstream_invalid_id",
+      "old_reason": ""
+    },
+    {
+      "sample_id": "lme-618f13b2",
+      "selection_group": "invalid_id",
+      "old_status": "upstream_invalid_id",
+      "old_reason": ""
+    },
+    {
+      "sample_id": "lme-extra-a346bb18",
+      "selection_group": "invalid_id",
+      "old_status": "upstream_invalid_id",
+      "old_reason": ""
+    },
+    {
+      "sample_id": "halu-20-057-000",
+      "selection_group": "invalid_id",
+      "old_status": "upstream_invalid_id",
+      "old_reason": ""
+    },
+    {
+      "sample_id": "halu-09-054-001",
+      "selection_group": "scope_or_timing",
+      "old_status": "casp_gate_rejected",
+      "old_reason": "selected spans locked"
+    },
+    {
+      "sample_id": "lme-5831f84d",
+      "selection_group": "scope_or_timing",
+      "old_status": "update_reported",
+      "old_reason": ""
+    },
+    {
+      "sample_id": "halu-15-059-000",
+      "selection_group": "scope_or_timing",
+      "old_status": "update_reported",
+      "old_reason": ""
+    }
+  ],
+  "source_dataset_sha256": "f56ff09eabbfcd2fcb4541ee7593b1c3c07c76cfec242e18ef3d57ca066055bf",
+  "subset_sha256": "7fd5bd15e5a250a820532bcdf524ea1822c8c4342c17dbf53c2f31f264d4f8de",
+  "config_sha256": "2b2e8eba43d6ce24dd920f7f3407081b3a0d4d7572176eef200764b17fd9d680",
+  "fallback_add": false
+}

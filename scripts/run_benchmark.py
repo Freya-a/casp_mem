@@ -24,10 +24,11 @@ if str(ROOT) not in sys.path:sys.path.insert(0,str(ROOT))
 
 
 class UpdateFailure(RuntimeError):
-    def __init__(self,message,model_calls,completed_actions=None):
+    def __init__(self,message,model_calls,completed_actions=None,filtered_invalid_actions=None):
         super().__init__(message)
         self.model_calls=model_calls
         self.completed_actions=completed_actions
+        self.filtered_invalid_actions=filtered_invalid_actions
 
 
 def jsonable(obj):
@@ -112,6 +113,7 @@ def run_sample(sample,method,backend,user_id):
             record['model_calls']=exc.model_calls
             record['total_output_tokens']=token_total(exc.model_calls)
             if exc.completed_actions is not None:record['completed_actions']=exc.completed_actions
+            if exc.filtered_invalid_actions is not None:record['filtered_invalid_actions']=exc.filtered_invalid_actions
             if not invalid_action_id(str(exc)):raise
             record.update(failed_phase='update',error_type=type(exc).__name__,error=str(exc))
             outcome=None;update_failed=True
@@ -125,8 +127,12 @@ def run_sample(sample,method,backend,user_id):
             if method=='casp':
                 guard=outcome.get('guard_rejected')
                 record['guard_rejected']=guard if type(guard) is bool else None
+                fallback=outcome.get('fallback_add') is True
+                if fallback:
+                    record['fallback_add']=True
+                    record['guard_reason']=outcome.get('result',{}).get('guard_reason')
                 record['pred_affected_ids'],record['scope_unavailable_reason']=scope_from_result(sample,record['result'],seed_id)
-                if guard:
+                if guard and not fallback:
                     update_failed=True
                     record.update(failed_phase='update',error_type='GuardRejected',error=outcome.get('error') or 'Guard rejected update')
         if update_failed:
@@ -271,6 +277,8 @@ class RealBackend:
     def read(self,user_id):return self.memory.get_all(user_id=user_id)['results']
     def search(self,question,user_id):
         return self.adapter.search(question,user_id=user_id) if self.adapter else self.memory.search(question,user_id=user_id)['results']
+    def search_update(self,question,user_id):
+        return self.adapter.search(question,user_id=user_id,limit=10) if self.adapter else self.memory.search(question,user_id=user_id,limit=10)['results']
     def answer(self,question,hits):
         if not isinstance(hits,list):raise ValueError('invalid retrieved hits')
         memories=[x['memory'] for x in hits if isinstance(x,dict) and isinstance(x.get('memory'),str)]
@@ -296,17 +304,19 @@ class RealBackend:
             if not isinstance(result,dict) or not isinstance(result.get('results'),list):
                 raise UpdateFailure('invalid update result',list(self._usage))
             events=result.get('results',[]) if isinstance(result,dict) else []
-            guarded=any(isinstance(x,dict) and x.get('event')=='RETAIN' and x.get('reason') for x in events) if isinstance(events,list) else False
-            return {'result':result,'model_calls':list(self._usage),'guard_rejected':bool(guarded) if self.adapter else None}
+            fallback=self.adapter is not None and result.get('fallback_add') is True
+            guarded=fallback or (any(isinstance(x,dict) and x.get('event')=='RETAIN' and x.get('reason') for x in events) if isinstance(events,list) else False)
+            return {'result':result,'model_calls':list(self._usage),'guard_rejected':bool(guarded) if self.adapter else None, 'fallback_add':fallback}
         except Rejected as exc:
             if not self.adapter:raise
-            return {'result':None,'model_calls':list(self._usage),'guard_rejected':True,'error':'Rejected: '+str(exc)}
+            filtered=getattr(exc,'filtered_invalid_actions',None)
+            return {'result':{'results':[],'filtered_invalid_actions':filtered} if filtered else None,'model_calls':list(self._usage),'guard_rejected':True,'error':'Rejected: '+str(exc)}
         except PartialBatchError as exc:
             if self.adapter and isinstance(exc.cause,Rejected):
-                return {'result':{'results':exc.completed},'model_calls':list(self._usage),'guard_rejected':True,'error':'Rejected: '+str(exc)}
-            raise UpdateFailure(str(exc),list(self._usage),completed_actions=exc.completed) from exc
+                return {'result':{'results':exc.completed, **({'filtered_invalid_actions':exc.filtered_invalid_actions} if getattr(exc,'filtered_invalid_actions',None) else {})},'model_calls':list(self._usage),'guard_rejected':True,'error':'Rejected: '+str(exc)}
+            raise UpdateFailure(str(exc),list(self._usage),completed_actions=exc.completed,filtered_invalid_actions=getattr(exc,'filtered_invalid_actions',None)) from exc
         except UpdateFailure:raise
-        except Exception as exc:raise UpdateFailure(str(exc),list(self._usage)) from exc
+        except Exception as exc:raise UpdateFailure(str(exc),list(self._usage),filtered_invalid_actions=getattr(exc,'filtered_invalid_actions',None)) from exc
         finally:self._usage=None;logger.removeHandler(handler)
 
 

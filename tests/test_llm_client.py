@@ -42,3 +42,34 @@ def test_json_does_not_salvage_nested_object_from_invalid_outer_object():
     client = make_client(SimpleNamespace(content='{"outer": {"valid": true}', model_extra={}))
     with pytest.raises(ValueError):
         client._json('instruction', {})
+
+
+def test_preservation_review_is_non_thinking_and_distinguishes_replaced_values():
+    client=make_client(SimpleNamespace(content='{}',model_extra={}))
+    captured={}
+    def call(instruction,payload,thinking=False):
+        captured.update(instruction=instruction,thinking=thinking)
+        return {'verdict':'PRESERVED','missing':[],'reason':'only time changed'}
+    client._json=call
+    client.review_patch_preservation('At 8:30.','At 7:30.','Now at 7:30.')
+    assert captured['thinking'] is False
+    assert '8:30' in captured['instruction'] and '7:30' in captured['instruction']
+    assert 'therapy' in captured['instruction'].lower()
+
+
+def test_client_rejects_truncated_json_even_when_payload_is_parseable():
+    client=make_client(SimpleNamespace(content='{"ok":true}',model_extra={}))
+    client.client.chat.completions.create=lambda **kw: SimpleNamespace(choices=[SimpleNamespace(message=SimpleNamespace(content='{"ok":true}',model_extra={}),finish_reason='length')])
+    with pytest.raises(ValueError,match='truncat'):
+        client._json('instruction',{})
+
+
+def test_client_passes_optional_casp_token_limit_without_affecting_other_clients():
+    client=make_client(SimpleNamespace(content='{"ok":true}',model_extra={}))
+    client.max_output_tokens=500; captured={}
+    def create(**kwargs):
+        captured.update(kwargs)
+        return SimpleNamespace(choices=[SimpleNamespace(message=SimpleNamespace(content='{"ok":true}',model_extra={}),finish_reason='stop')])
+    client.client.chat.completions.create=create
+    assert client._json('instruction',{})=={'ok':True}
+    assert captured['extra_body']['casp_max_new_tokens']==500

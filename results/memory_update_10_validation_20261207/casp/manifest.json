@@ -1,0 +1,8 @@
+{
+  "adapter_sha256": "2abeba6fef7c19406670004b8aed7b9c1bde73c8bb04570d1e64bdfe19db38b4",
+  "config_sha256": "6a0885ee02e1f04d403e44fbe0b430c769eb7607a9ce839c4f00bd9d17d9b9da",
+  "dataset_sha256": "7fd5bd15e5a250a820532bcdf524ea1822c8c4342c17dbf53c2f31f264d4f8de",
+  "method": "casp",
+  "runner_sha256": "8cda68b41b5af4f7327a625d43a8345aa636f3fe6d9918ed02bbd44061bc3019",
+  "schema_version": 1
+}

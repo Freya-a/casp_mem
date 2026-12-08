@@ -21,6 +21,45 @@ class FakeNLI:
         return {'contradiction': 0.95 if premise == 'Likes coffee.' and ('Likes tea' in hypothesis) else 0.0, 'entailment': 0.8}
 
 
+def test_high_confidence_fast_review_escalates_if_uncertain():
+    calls=[]
+    class LLM(FakeLLM):
+        def review_fast(self,text,evidence,spans,selected):
+            calls.append('fast')
+            return [{'span_id':s.id,'label':'UNCERTAIN','reason':'uncertain'} for s in spans]
+        def review(self,*args):
+            calls.append('thinking')
+            return super().review(*args)
+    Pipeline(LLM(),FakeNLI(),{'preconditions':False,'counterfactual':False,'patch_check':False,'fast_scope_review':True}).run('Likes tea.','Likes coffee.')
+    assert calls==['fast','thinking']
+
+
+def test_high_confidence_complete_fast_review_skips_thinking():
+    calls=[]
+    class LLM(FakeLLM):
+        def review_fast(self,*args):
+            calls.append('fast')
+            return super().review(*args)
+        def review(self,*args):
+            calls.append('thinking')
+            return super().review(*args)
+    Pipeline(LLM(),FakeNLI(),{'preconditions':False,'counterfactual':False,'patch_check':False,'fast_scope_review':True}).run('Likes tea.','Likes coffee.')
+    assert calls==['fast']
+
+
+def test_pipeline_marks_only_explicit_safety_decisions_as_fallback_safe():
+    class NoConflict(FakeNLI):
+        def score(self,*args):return {'contradiction':0,'entailment':0}
+    with pytest.raises(Rejected) as guard:
+        Pipeline(FakeLLM(),NoConflict(),{'preconditions':False}).run('old.','new.')
+    assert guard.value.fallback_safe is True
+    class BrokenLLM(FakeLLM):
+        def annotate(self,*args):raise RuntimeError('service unavailable')
+    with pytest.raises(Rejected) as failure:
+        Pipeline(BrokenLLM(),FakeNLI(),{}).run('old.','new.')
+    assert failure.value.fallback_safe is False
+
+
 def test_pipeline_replaces_and_preconditions_switch():
     llm, nli = FakeLLM(), FakeNLI()
     result = Pipeline(llm, nli, {'preconditions': False, 'counterfactual': False, 'patch_check': False}).run('Likes tea.', 'Likes coffee.')

@@ -266,6 +266,34 @@ def test_missing_annotation_fields_are_reported_unavailable(tmp_path):
         assert m(result,'Overall',key)['value'] is None
 
 
+def test_fallback_is_counted_separately_and_not_as_update(tmp_path):
+    judge=CachedJudge(tmp_path/'cache',{'mode':'mock'},lambda p:'yes')
+    result=evaluate([sample()],[{'id':'s1','fallback_add':True,'guard_rejected':True,
+        'result':{'results':[{'event':'ADD','fallback_add':True}]}}],judge)
+    assert result['per_sample'][0]['operation_status']=='fallback_add'
+    counts=result['groups']['Overall']['audit_counts']
+    assert counts['fallback_add']['count']==1
+    assert counts['casp_gate_rejected']['count']==1
+    assert counts['update_reported']['count']==0
+
+
+def test_confirmed_update_requires_changed_readback_and_excludes_rollback(tmp_path):
+    rows=[sample('a'),sample('b'),sample('c'),sample('d')]
+    initial=[{'id':'seed','memory':'old'}]
+    predictions=[
+        {'id':'a','initial_database_readback':initial,'database_readback':[{'id':'seed','memory':'new'}],'result':{'results':[{'id':'seed','event':'UPDATE'}]}},
+        {'id':'b','initial_database_readback':initial,'database_readback':initial,'result':{'results':[{'id':'seed','event':'UPDATE'}]}},
+        {'id':'c','initial_database_readback':initial,'database_readback':initial,'guard_rejected':True,'rollback_applied':True,'result':{'results':[{'id':'seed','event':'UPDATE'}]}},
+        {'id':'d','result':{'results':[{'id':'seed','event':'UPDATE'}]}},
+    ]
+    judge=CachedJudge(tmp_path/'cache',{'mode':'mock'},lambda p:'yes')
+    result=evaluate(rows,predictions,judge)
+    assert [x['confirmed_update'] for x in result['per_sample']]==[True,False,False,None]
+    counts=result['groups']['Overall']['audit_counts']
+    assert counts['confirmed_update']=={'count':1,'denominator':4}
+    assert counts['confirmed_update_unknown']=={'count':1,'denominator':4}
+
+
 def test_report_counts_preannotations_per_group(tmp_path):
     import csv
     judge=CachedJudge(tmp_path/'cache',{'mode':'mock','model':'x'},lambda p:'yes')
