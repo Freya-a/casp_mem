@@ -1,0 +1,9 @@
+{
+  "source_predictions": "/home/shu1004/ld/system/casp_mem_project/results/casp_v2_72_20261209/casp/predictions.jsonl",
+  "source_predictions_sha256": "355efc4f39077c8260e25e7f14debb1b7797102ebc4f1b43b7c1b05a7a99dda7",
+  "dataset_sha256": "f56ff09eabbfcd2fcb4541ee7593b1c3c07c76cfec242e18ef3d57ca066055bf",
+  "method": "casp",
+  "query": "original_memory_point.memory_content",
+  "limit": 10,
+  "retrieved_samples": 36
+}

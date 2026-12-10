@@ -1,0 +1,15 @@
+{
+  "adapter_sha256": "7e54ab9dd9974b49bb0e97e436b4b0288b8f5268782fd62c0d11b31860a4c937",
+  "config_sha256": "6a0885ee02e1f04d403e44fbe0b430c769eb7607a9ce839c4f00bd9d17d9b9da",
+  "dataset_sha256": "f56ff09eabbfcd2fcb4541ee7593b1c3c07c76cfec242e18ef3d57ca066055bf",
+  "memorybank_adapter_version": "memorybank-adapted-v1",
+  "memorybank_clock": "same-day-fixed-at-seed",
+  "memorybank_source_sha256": {
+    "/home/shu1004/ld/external/MemoryBank-SiliconFriend/memory_bank/memory_retrieval/forget_memory.py": "d9b6d689fbaa4cb14b65f67f36e38cbafb70475e870f4c6a6f9cbc33ae5d55d0",
+    "/home/shu1004/ld/external/MemoryBank-SiliconFriend/memory_bank/summarize_memory.py": "a78e708b41b89591dcf2bd716e718cc2b80fa5b8db50d596eedcc5e1c7a68213",
+    "/home/shu1004/ld/system/casp_mem_project/scripts/memorybank_backend.py": "bc9bcdb8f476ebbb5001cfb8c5a55250a5710f84d287fe62e703ea13afe5bb23"
+  },
+  "method": "memorybank",
+  "runner_sha256": "e249fb91e953a2a234441d2cb24b51e1dc57b9daf9cb8474bd074a5261b20280",
+  "schema_version": 1
+}

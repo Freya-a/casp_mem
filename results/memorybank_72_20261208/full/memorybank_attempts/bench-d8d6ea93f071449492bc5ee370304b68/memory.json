@@ -1,0 +1,55 @@
+{
+  "adapter_version": "memorybank-adapted-v1",
+  "user_id": "bench-d8d6ea93f071449492bc5ee370304b68",
+  "logical_date": "2026-12-09",
+  "records": [
+    {
+      "id": "ba16b114274444a6bf520edbd8493660",
+      "memory": "Donald Brown's employment status is retired. Donald Brown's life goal is to develop technology that empowers individuals with disabilities, reaching and improving the lives of 1 million people globally.",
+      "kind": "history",
+      "timestamp": "2026-12-09",
+      "memory_strength": 6,
+      "last_recall_date": "2026-12-09"
+    },
+    {
+      "id": "17fee6ab0d1e4932aae205d113d2909f",
+      "memory": "I've recently transitioned from retirement back into employment, and I'm excited about my new position at AccessTech Innovations. It's a great opportunity to apply my expertise in a dynamic environment.",
+      "kind": "history",
+      "timestamp": "2026-12-09",
+      "memory_strength": 5,
+      "last_recall_date": "2026-12-09"
+    },
+    {
+      "id": "6ccc0b61902b44c8938934931f4e7a96",
+      "memory": "**Summary:**\n\n- **Donald Brown's Background:** Retired, with a life goal of developing technology to empower individuals with disabilities, aiming to improve the lives of 1 million people globally.  \n- **Recent Employment Transition:** The user has recently returned to employment at AccessTech Innovations, expressing excitement about applying expertise in a dynamic work environment.",
+      "kind": "summary",
+      "timestamp": "2026-12-09",
+      "memory_strength": 1,
+      "last_recall_date": "2026-12-09"
+    },
+    {
+      "id": "d0508d65479a41908a9f725a0d2daf46",
+      "memory": "**Summary of User's Personality Traits and Emotions:**\n\n**Personality Traits:**\n- **Driven and Purpose-Oriented:** The user has a clear life goal of developing technology to empower individuals with disabilities, indicating a strong sense of purpose and dedication.\n- **Resilient and Adaptable:** The user recently transitioned back into employment after retirement, showing adaptability and a willingness to embrace new challenges.\n- **Passionate and Empathetic:** The user's focus on improving the lives of 1 million people globally suggests a deep sense of empathy and a passion for making a positive impact.\n\n**Emotions:**\n- **Excited and Motivated:** The user expresses excitement about returning to work and applying their expertise in a dynamic environment, indicating a positive and energized emotional state.\n- **Confident and Determined:** The user's clear goals and recent career move suggest confidence in their abilities and determination to achieve their objectives.\n\n**AI's Response Strategy:**\n- **Acknowledge and Validate:** Recognize the user's achievements and enthusiasm to build rapport and show appreciation.\n- **Encourage and Support:** Offer encouragement and support to reinforce the user's motivation and confidence.\n- **Provide Resources and Opportunities:** Suggest resources or opportunities that align with the user's goals, such as networking, professional development, or collaborative projects.\n- **Foster a Positive and Inclusive Environment:** Create an environment that values the user's contributions and encourages continued growth and innovation.",
+      "kind": "personality",
+      "timestamp": "2026-12-09",
+      "memory_strength": 1,
+      "last_recall_date": "2026-12-09"
+    },
+    {
+      "id": "b8c6e125d40c4c1fa959ab267f3f721b",
+      "memory": "On December 9, 2026, Donald Brown, a retired individual with a goal of developing technology to empower people with disabilities, is highlighted. He has recently rejoined AccessTech Innovations, expressing enthusiasm about applying his expertise in a dynamic work setting.",
+      "kind": "overall_history",
+      "timestamp": "2026-12-09",
+      "memory_strength": 1,
+      "last_recall_date": "2026-12-09"
+    },
+    {
+      "id": "f31dadabb9c34636a54ffe41b045d14a",
+      "memory": "The user is driven, resilient, and empathetic, with a strong sense of purpose and confidence. The AI should acknowledge their achievements, encourage their goals, offer relevant support, and foster a positive, inclusive environment.",
+      "kind": "overall_personality",
+      "timestamp": "2026-12-09",
+      "memory_strength": 1,
+      "last_recall_date": "2026-12-09"
+    }
+  ]
+}

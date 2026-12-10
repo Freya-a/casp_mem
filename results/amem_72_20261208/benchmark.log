@@ -1,0 +1,91 @@
+{"sample_id": "lme-01493427", "status": "success", "failed_phase": null}
+{"sample_id": "lme-031748ae", "status": "success", "failed_phase": null}
+{"sample_id": "lme-06db6396", "status": "success", "failed_phase": null}
+{"sample_id": "lme-18bc8abd", "status": "success", "failed_phase": null}
+{"sample_id": "lme-1cea1afa", "status": "success", "failed_phase": null}
+Traceback (most recent call last):
+  File "/home/shu1004/ld/system/casp_mem_project/scripts/run_benchmark.py", line 370, in <module>
+    if __name__=='__main__':main()
+  File "/home/shu1004/ld/system/casp_mem_project/scripts/run_benchmark.py", line 363, in main
+    try:records=run_dataset(samples,args.method,args.output_dir,backend,spec)
+  File "/home/shu1004/ld/system/casp_mem_project/scripts/run_benchmark.py", line 208, in run_dataset
+    record=run_sample(sample,method,backend,user_id)
+  File "/home/shu1004/ld/system/casp_mem_project/scripts/run_benchmark.py", line 99, in run_sample
+    backend.seed(sample['old_memory'],user_id)
+  File "/home/shu1004/ld/system/casp_mem_project/scripts/amem_bridge.py", line 65, in seed
+    self.close()
+  File "/home/shu1004/ld/system/casp_mem_project/scripts/amem_bridge.py", line 32, in close
+    self.process.wait(timeout=15)
+  File "/home/shu1004/anaconda3/envs/agent-memory/lib/python3.10/subprocess.py", line 1209, in wait
+    return self._wait(timeout=timeout)
+  File "/home/shu1004/anaconda3/envs/agent-memory/lib/python3.10/subprocess.py", line 1953, in _wait
+    time.sleep(delay)
+KeyboardInterrupt
+{"sample_id": "lme-2133c1b5", "status": "success", "failed_phase": null}
+{"sample_id": "lme-2698e78f", "status": "success", "failed_phase": null}
+{"sample_id": "lme-26bdc477", "status": "success", "failed_phase": null}
+{"sample_id": "lme-4b24c848", "status": "success", "failed_phase": null}
+{"sample_id": "lme-4d6b87c8", "status": "success", "failed_phase": null}
+{"sample_id": "lme-5831f84d", "status": "success", "failed_phase": null}
+{"sample_id": "lme-59524333", "status": "success", "failed_phase": null}
+{"sample_id": "lme-5c40ec5b", "status": "success", "failed_phase": null}
+{"sample_id": "lme-603deb26", "status": "success", "failed_phase": null}
+{"sample_id": "lme-6071bd76", "status": "success", "failed_phase": null}
+{"sample_id": "lme-618f13b2", "status": "success", "failed_phase": null}
+{"sample_id": "lme-69fee5aa", "status": "success", "failed_phase": null}
+{"sample_id": "lme-6a1eabeb", "status": "success", "failed_phase": null}
+{"sample_id": "lme-6a27ffc2", "status": "success", "failed_phase": null}
+{"sample_id": "lme-71315a70", "status": "success", "failed_phase": null}
+{"sample_id": "lme-7401057b", "status": "success", "failed_phase": null}
+{"sample_id": "lme-7a87bd0c", "status": "success", "failed_phase": null}
+{"sample_id": "lme-852ce960", "status": "success", "failed_phase": null}
+{"sample_id": "lme-89941a93", "status": "success", "failed_phase": null}
+{"sample_id": "lme-8fb83627", "status": "success", "failed_phase": null}
+{"sample_id": "lme-affe2881", "status": "success", "failed_phase": null}
+{"sample_id": "lme-b01defab", "status": "success", "failed_phase": null}
+{"sample_id": "lme-b6019101", "status": "success", "failed_phase": null}
+{"sample_id": "lme-ba61f0b9", "status": "success", "failed_phase": null}
+{"sample_id": "lme-c6853660", "status": "success", "failed_phase": null}
+{"sample_id": "lme-c7dc5443", "status": "success", "failed_phase": null}
+{"sample_id": "lme-d7c942c3", "status": "success", "failed_phase": null}
+{"sample_id": "lme-dad224aa", "status": "success", "failed_phase": null}
+{"sample_id": "lme-e61a7584", "status": "success", "failed_phase": null}
+{"sample_id": "lme-extra-a346bb18", "status": "success", "failed_phase": null}
+{"sample_id": "lme-f9e8c073", "status": "success", "failed_phase": null}
+{"sample_id": "halu-14-005-000", "status": "success", "failed_phase": null}
+{"sample_id": "halu-10-034-000", "status": "success", "failed_phase": null}
+{"sample_id": "halu-01-060-000", "status": "success", "failed_phase": null}
+{"sample_id": "halu-06-012-001", "status": "success", "failed_phase": null}
+{"sample_id": "halu-18-039-002", "status": "success", "failed_phase": null}
+{"sample_id": "halu-04-060-001", "status": "success", "failed_phase": null}
+{"sample_id": "halu-03-024-000", "status": "success", "failed_phase": null}
+{"sample_id": "halu-19-052-000", "status": "success", "failed_phase": null}
+{"sample_id": "halu-11-003-001", "status": "success", "failed_phase": null}
+{"sample_id": "halu-20-026-004", "status": "success", "failed_phase": null}
+{"sample_id": "halu-15-059-000", "status": "success", "failed_phase": null}
+{"sample_id": "halu-09-024-000", "status": "success", "failed_phase": null}
+{"sample_id": "halu-12-017-000", "status": "success", "failed_phase": null}
+{"sample_id": "halu-05-020-000", "status": "success", "failed_phase": null}
+{"sample_id": "halu-07-053-000", "status": "success", "failed_phase": null}
+{"sample_id": "halu-14-042-001", "status": "success", "failed_phase": null}
+{"sample_id": "halu-10-049-002", "status": "success", "failed_phase": null}
+{"sample_id": "halu-06-025-000", "status": "success", "failed_phase": null}
+{"sample_id": "halu-18-017-001", "status": "success", "failed_phase": null}
+{"sample_id": "halu-04-020-000", "status": "success", "failed_phase": null}
+{"sample_id": "halu-03-057-000", "status": "success", "failed_phase": null}
+{"sample_id": "halu-19-003-000", "status": "success", "failed_phase": null}
+{"sample_id": "halu-11-039-003", "status": "success", "failed_phase": null}
+{"sample_id": "halu-20-057-000", "status": "success", "failed_phase": null}
+{"sample_id": "halu-09-054-001", "status": "success", "failed_phase": null}
+{"sample_id": "halu-12-070-001", "status": "success", "failed_phase": null}
+{"sample_id": "halu-07-012-001", "status": "success", "failed_phase": null}
+{"sample_id": "halu-14-044-000", "status": "success", "failed_phase": null}
+{"sample_id": "halu-10-051-001", "status": "success", "failed_phase": null}
+{"sample_id": "halu-06-034-000", "status": "success", "failed_phase": null}
+{"sample_id": "halu-04-044-001", "status": "success", "failed_phase": null}
+{"sample_id": "halu-11-056-000", "status": "success", "failed_phase": null}
+{"sample_id": "halu-20-050-006", "status": "success", "failed_phase": null}
+{"sample_id": "halu-07-052-002", "status": "success", "failed_phase": null}
+{"sample_id": "halu-04-053-000", "status": "success", "failed_phase": null}
+{"sample_id": "halu-20-061-006", "status": "success", "failed_phase": null}
+{"samples": 72, "success": 72, "failed": 0, "output": "/home/shu1004/ld/system/casp_mem_project/results/amem_72_20261208/amem/predictions.jsonl"}

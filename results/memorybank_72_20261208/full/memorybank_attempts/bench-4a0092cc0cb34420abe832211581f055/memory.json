@@ -1,0 +1,55 @@
+{
+  "adapter_version": "memorybank-adapted-v1",
+  "user_id": "bench-4a0092cc0cb34420abe832211581f055",
+  "logical_date": "2026-12-09",
+  "records": [
+    {
+      "id": "b818b90425684589a4fa5ee3144f7ab0",
+      "memory": "Susan Thompson's job title is Lead Wellness Coach. Susan Thompson's life goal type is Health and Wellness.",
+      "kind": "history",
+      "timestamp": "2026-12-09",
+      "memory_strength": 6,
+      "last_recall_date": "2026-12-09"
+    },
+    {
+      "id": "a7625038967840659235df3d7c8fbf2e",
+      "memory": "I've been reflecting on my career transition into health advocacy. It's a big step from being a Lead Wellness Coach, but I'm excited about the potential to educate and inspire larger audiences about wellness.",
+      "kind": "history",
+      "timestamp": "2026-12-09",
+      "memory_strength": 5,
+      "last_recall_date": "2026-12-09"
+    },
+    {
+      "id": "5cf5c78b0f014762a992fd71fdb0488d",
+      "memory": "**Summary of the Dialogue:**\n\n- **User's Background:** The user is transitioning from the role of a Lead Wellness Coach to a career in health advocacy.  \n- **Career Transition:** The user expresses excitement about expanding their impact by educating and inspiring larger audiences on wellness topics.  \n- **Key Theme:** The dialogue highlights a personal and professional shift toward broader health advocacy, driven by a passion for wellness and a desire to influence more people.",
+      "kind": "summary",
+      "timestamp": "2026-12-09",
+      "memory_strength": 1,
+      "last_recall_date": "2026-12-09"
+    },
+    {
+      "id": "2c86fd683e354cac810193de292d22c1",
+      "memory": "**Summary of User's Personality Traits and Emotions:**\n\n**Personality Traits:**\n- **Ambitious:** The user is considering a significant career transition, indicating a drive for growth and new opportunities.\n- **Passionate:** The user is excited about the potential to \"educate and inspire larger audiences,\" showing a strong interest in health and wellness.\n- **Reflective:** The user is taking time to think about their career change, suggesting a thoughtful and deliberate approach to decision-making.\n- **Goal-Oriented:** The user has a clear life goal related to health and wellness, which aligns with their current career and future aspirations.\n\n**Emotions:**\n- **Excitement:** The user expresses enthusiasm about the potential impact of their new direction.\n- **Uncertainty:** The mention of a \"big step\" suggests some level of apprehension or self-doubt about the transition.\n- **Motivation:** The desire to educate and inspire indicates a strong sense of purpose and motivation.\n\n**AI's Response Strategy:**\n- **Empathetic Support:** Acknowledge the user's excitement and validate their feelings about the transition.\n- **Encouragement:** Reinforce the user's passion for health and wellness to boost confidence.\n- **Guidance:** Offer practical advice or resources to help them navigate the transition, such as networking, skill development, or mentorship opportunities.\n- **Reassurance:** Address any underlying uncertainty by emphasizing the value of their experience as a Lead Wellness Coach and how it can be a foundation for their new role in health advocacy.\n\nThis approach helps the user feel supported, motivated, and equipped to take the next steps in their career transition.",
+      "kind": "personality",
+      "timestamp": "2026-12-09",
+      "memory_strength": 1,
+      "last_recall_date": "2026-12-09"
+    },
+    {
+      "id": "0856ffe3b6374b4abef8eba13e1ebcb3",
+      "memory": "In December 2026, a user transitioning from a Lead Wellness Coach role discusses their excitement about moving into health advocacy, aiming to educate and inspire larger audiences, reflecting a shift toward broader wellness influence.",
+      "kind": "overall_history",
+      "timestamp": "2026-12-09",
+      "memory_strength": 1,
+      "last_recall_date": "2026-12-09"
+    },
+    {
+      "id": "aff41aa44d4f43ad81bf2610e3d31c6e",
+      "memory": "The user is ambitious, passionate, reflective, and goal-oriented, with emotions ranging from excitement to uncertainty. The AI should offer empathetic support, encouragement, practical guidance, and reassurance to help the user navigate their career transition.",
+      "kind": "overall_personality",
+      "timestamp": "2026-12-09",
+      "memory_strength": 1,
+      "last_recall_date": "2026-12-09"
+    }
+  ]
+}

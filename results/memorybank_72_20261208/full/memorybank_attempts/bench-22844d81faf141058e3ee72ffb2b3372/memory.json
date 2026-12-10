@@ -1,0 +1,55 @@
+{
+  "adapter_version": "memorybank-adapted-v1",
+  "user_id": "bench-22844d81faf141058e3ee72ffb2b3372",
+  "logical_date": "2026-12-09",
+  "records": [
+    {
+      "id": "c17a43f36a934db4ac6b03c9eda24f12",
+      "memory": "Susan Thompson's job title is Senior Wellness Coach. Susan Thompson's birth date is 1965-06-15.",
+      "kind": "history",
+      "timestamp": "2026-12-09",
+      "memory_strength": 6,
+      "last_recall_date": "2026-12-09"
+    },
+    {
+      "id": "2122a737163f4bd5a5964a7c377c9b13",
+      "memory": "I'm thrilled about my recent promotion to Lead Wellness Coach. It's been quite a journey, and I'm grateful for the support I've received along the way.",
+      "kind": "history",
+      "timestamp": "2026-12-09",
+      "memory_strength": 5,
+      "last_recall_date": "2026-12-09"
+    },
+    {
+      "id": "d9e21c8fd3d24954a7e57a9d29dc5525",
+      "memory": "**Summary of the Dialogue:**\n\n- **Key Information:**  \n  - Susan Thompson is a Senior Wellness Coach, born on June 15, 1965.  \n  - She recently received a promotion to Lead Wellness Coach, expressing gratitude for the support she has received.  \n\n**Main Themes:**  \n- Career advancement and professional recognition.  \n- Gratitude and appreciation for support in career growth.",
+      "kind": "summary",
+      "timestamp": "2026-12-09",
+      "memory_strength": 1,
+      "last_recall_date": "2026-12-09"
+    },
+    {
+      "id": "5585771f49f3426c8b48d68adea62111",
+      "memory": "**Summary of User's Personality Traits and Emotions:**\n\n**Personality Traits:**\n- **Ambitious and Goal-Oriented:** The user has achieved a promotion to Lead Wellness Coach, indicating a strong drive for career advancement.\n- **Grateful and Appreciative:** The user expresses gratitude for the support received, suggesting a positive and appreciative nature.\n- **Reflective and Resilient:** The user acknowledges the \"journey\" to the promotion, indicating a reflective mindset and the ability to overcome challenges.\n\n**Emotions:**\n- **Excited and Happy:** The user expresses excitement about the promotion, indicating a positive emotional state.\n- **Grateful and Satisfied:** The expression of gratitude reflects a sense of fulfillment and satisfaction with their career progress.\n\n**AI's Response Strategy:**\n- **Acknowledge and Validate:** Recognize the user's achievement and validate their feelings of excitement and gratitude.\n- **Offer Support and Encouragement:** Provide emotional support and encouragement to reinforce their positive emotions.\n- **Ask Open-Ended Questions:** Encourage the user to reflect further on their journey and future goals, fostering deeper engagement and self-awareness.\n\n**Example AI Response:**\n\"Congratulations on your promotion to Lead Wellness Coach! That's a fantastic achievement, and I can see how much hard work and dedication it must have taken. It's wonderful to hear you're feeling grateful for the support you've received along the way. What does this new role mean to you, and how do you plan to continue making an impact in your field?\"",
+      "kind": "personality",
+      "timestamp": "2026-12-09",
+      "memory_strength": 1,
+      "last_recall_date": "2026-12-09"
+    },
+    {
+      "id": "624d2ae4159c4511b0d71b01b5880b16",
+      "memory": "On December 9, 2026, Susan Thompson, a Senior Wellness Coach born on June 15, 1965, was promoted to Lead Wellness Coach, expressing gratitude for the support that contributed to her career advancement and professional recognition.",
+      "kind": "overall_history",
+      "timestamp": "2026-12-09",
+      "memory_strength": 1,
+      "last_recall_date": "2026-12-09"
+    },
+    {
+      "id": "4dfe8d586a6d4cd594efe07ca60fbdbe",
+      "memory": "The user is ambitious, grateful, and resilient, expressing excitement and satisfaction about their career progress. The AI should acknowledge their achievement, offer support, and encourage reflection through open-ended questions.",
+      "kind": "overall_personality",
+      "timestamp": "2026-12-09",
+      "memory_strength": 1,
+      "last_recall_date": "2026-12-09"
+    }
+  ]
+}

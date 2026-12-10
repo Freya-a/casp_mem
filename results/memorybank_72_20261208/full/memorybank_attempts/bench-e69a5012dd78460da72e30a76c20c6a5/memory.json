@@ -1,0 +1,55 @@
+{
+  "adapter_version": "memorybank-adapted-v1",
+  "user_id": "bench-e69a5012dd78460da72e30a76c20c6a5",
+  "logical_date": "2026-12-09",
+  "records": [
+    {
+      "id": "cd36212c0d6c4084b4b75b003767ca0d",
+      "memory": "Williams Daniel's mental health status was stressed. Williams Daniel's name is Williams Daniel.",
+      "kind": "history",
+      "timestamp": "2026-12-09",
+      "memory_strength": 6,
+      "last_recall_date": "2026-12-09"
+    },
+    {
+      "id": "b1976745324542168dc634476762ef94",
+      "memory": "Since my promotion to lead director at Historical Productions Ltd., I've noticed a significant improvement in my mental health. The ability to delegate tasks has reduced my stress levels and allowed me to focus more on my projects.",
+      "kind": "history",
+      "timestamp": "2026-12-09",
+      "memory_strength": 5,
+      "last_recall_date": "2026-12-09"
+    },
+    {
+      "id": "fed3255cdf3a41a2b7598714931f7428",
+      "memory": "**Summary of the Dialogue:**\n\n- **User's Initial Statement:** Mentions Williams Daniel's mental health status as being \"stressed,\" though the name is repeated without further context.  \n- **User's Follow-Up:** Shares that since being promoted to lead director at Historical Productions Ltd., they have experienced improved mental health due to better task delegation and reduced stress.  \n- **Key Themes:** Mental health improvement, role change (promotion), stress reduction, and the impact of delegation on well-being.",
+      "kind": "summary",
+      "timestamp": "2026-12-09",
+      "memory_strength": 1,
+      "last_recall_date": "2026-12-09"
+    },
+    {
+      "id": "e5056bd03fff4ecba5b8d356340ef8ed",
+      "memory": "**Summary of User's Personality Traits and Emotions:**\n\n**Personality Traits:**\n- **Ambitious and Goal-Oriented:** The user has recently been promoted to a leadership position, indicating a strong drive for career advancement.\n- **Responsible and Task-Oriented:** The user emphasizes the ability to delegate tasks, suggesting a structured and organized approach to work.\n- **Adaptive and Resilient:** The user acknowledges a significant improvement in mental health since the promotion, indicating an ability to adapt to new responsibilities and manage stress effectively.\n\n**Emotions:**\n- **Positive and Confident:** The user expresses a sense of accomplishment and satisfaction with the recent promotion and its positive impact on mental health.\n- **Relieved and Calm:** The user mentions reduced stress levels, suggesting a sense of relief and emotional stability.\n\n**AI's Response Strategy:**\n- **Acknowledge and Validate:** Recognize the user's achievements and the positive changes in their mental health.\n- **Encourage Reflection and Growth:** Ask open-ended questions to explore how the user feels about their new role and any ongoing challenges.\n- **Offer Support:** Provide reassurance and offer further assistance if the user needs it, maintaining a supportive and empathetic tone.\n- **Maintain a Positive and Constructive Tone:** Keep the conversation uplifting and focused on personal development and well-being.",
+      "kind": "personality",
+      "timestamp": "2026-12-09",
+      "memory_strength": 1,
+      "last_recall_date": "2026-12-09"
+    },
+    {
+      "id": "d21c5bf5152746b7bf3b2af2b2060e1a",
+      "memory": "On December 9, 2026, a user discusses their improved mental health following a promotion to lead director at Historical Productions Ltd., attributing the change to better task delegation and reduced stress. The conversation touches on mental health, career advancement, stress management, and the role of delegation in well-being.",
+      "kind": "overall_history",
+      "timestamp": "2026-12-09",
+      "memory_strength": 1,
+      "last_recall_date": "2026-12-09"
+    },
+    {
+      "id": "ec4a95588ac140f085cb6624bdb2ea5a",
+      "memory": "The user is ambitious, responsible, and resilient, with a positive and calm emotional state following a career promotion. The AI should acknowledge their achievements, encourage reflection, offer support, and maintain a constructive and uplifting tone.",
+      "kind": "overall_personality",
+      "timestamp": "2026-12-09",
+      "memory_strength": 1,
+      "last_recall_date": "2026-12-09"
+    }
+  ]
+}

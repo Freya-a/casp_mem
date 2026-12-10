@@ -1,0 +1,15 @@
+{
+  "adapter_sha256": "7e54ab9dd9974b49bb0e97e436b4b0288b8f5268782fd62c0d11b31860a4c937",
+  "amem_source_sha256": {
+    "/home/shu1004/ld/external/A-mem-sys/agentic_memory/llm_controller.py": "5e9be44b11194f0f2bcc7016d31795a843851ef1649b84482a4d396e37aa94b3",
+    "/home/shu1004/ld/external/A-mem-sys/agentic_memory/memory_system.py": "df3d0697ef4704bb0f94545d925732d39304a68fbb1213b0ffeccf65591b73dd",
+    "/home/shu1004/ld/external/A-mem-sys/agentic_memory/retrievers.py": "286eab1da5beeca885e9aded19e26c242623d0d85b586c27627c9ad77b0e3693",
+    "/home/shu1004/ld/system/casp_mem_project/scripts/amem_bridge.py": "cb024baa475851a10138dad21319432c189b8c1b367e1998e906b871600f9e3d",
+    "/home/shu1004/ld/system/casp_mem_project/scripts/amem_worker.py": "bc3e264c67878f514147772b100dd0b04551aaf4e8ef1570930d20bc7e138005"
+  },
+  "config_sha256": "6a0885ee02e1f04d403e44fbe0b430c769eb7607a9ce839c4f00bd9d17d9b9da",
+  "dataset_sha256": "873dc49bbbc1474ab567a4cc8554d69bd8f1d6b5b25a6408af6d1a41c84f18fb",
+  "method": "amem",
+  "runner_sha256": "cb4c34662787c1b5c8c9ec1bd2489ab4a87e086bddda404d08dc0abd514cadbb",
+  "schema_version": 1
+}

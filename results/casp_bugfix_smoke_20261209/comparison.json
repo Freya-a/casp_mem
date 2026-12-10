@@ -1,0 +1,775 @@
+{
+  "definitions": {
+    "CFR": "forgetting_rate: fraction of eligible previously correct invariant QA answers that became wrong",
+    "AUSR": "joint_update_success",
+    "invariant_exact_match": "invariant_span_retention; exact match per annotated span",
+    "coexisting_facts_retained": "coexisting_fact_retained (repository field)"
+  },
+  "per_sample": [
+    {
+      "id": "lme-59524333",
+      "before": {
+        "action": {
+          "status": "success",
+          "fallback_add": true,
+          "fallback_on_error": false,
+          "error": "semantic scope uncertain",
+          "events": [
+            {
+              "event": "ADD",
+              "memory": "I think Tuesday afternoon at 2:00 pm could work well. I need to make sure I'm done with the meeting before I head to the gym, which is usually at 6:00 pm.",
+              "reason": null,
+              "delete_guard_event": null
+            }
+          ],
+          "retained_deletes": [],
+          "rollback_applied": false
+        },
+        "qa_updated_pred": "The user usually goes to the gym at 7:00 pm on Mondays, Wednesdays, and Fridays.",
+        "official_qa_pred": "The user usually goes to the gym at 7:00 pm on Mondays, Wednesdays, and Fridays.",
+        "official_qa_result": 0,
+        "qa_accuracy": 0,
+        "forgetting_rate": 0,
+        "invariant_span_retention": 1.0,
+        "zero_damage_rate": 1,
+        "new_fact_adopted": 1,
+        "outdated_fact_cleared": 0,
+        "coexisting_fact_retained": 1,
+        "joint_update_success": 0,
+        "unavailable_reasons": {
+          "scope_precision": "missing_or_misaligned_clause_ids",
+          "scope_recall": "missing_or_misaligned_clause_ids",
+          "scope_f1": "missing_or_misaligned_clause_ids",
+          "halumem_official_correct_rate": "not_applicable_source",
+          "halumem_official_hallucination_rate": "not_applicable_source",
+          "halumem_official_omission_rate": "not_applicable_source",
+          "halumem_update_correct_rate": "not_applicable_source",
+          "halumem_update_hallucination_rate": "not_applicable_source",
+          "halumem_update_omission_rate": "not_applicable_source",
+          "halumem_update_other_rate": "not_applicable_source"
+        }
+      },
+      "after": {
+        "action": {
+          "status": "success",
+          "fallback_add": true,
+          "fallback_on_error": false,
+          "error": "no reliable conflict seed",
+          "events": [
+            {
+              "event": "ADD",
+              "memory": "I think Tuesday afternoon at 2:00 pm could work well. I need to make sure I'm done with the meeting before I head to the gym, which is usually at 6:00 pm.",
+              "reason": null,
+              "delete_guard_event": null
+            }
+          ],
+          "retained_deletes": [],
+          "rollback_applied": false
+        },
+        "qa_updated_pred": "The user usually goes to the gym at 7:00 pm on Mondays, Wednesdays, and Fridays.",
+        "official_qa_pred": "The user usually goes to the gym at 7:00 pm on Mondays, Wednesdays, and Fridays.",
+        "official_qa_result": 0,
+        "qa_accuracy": 0,
+        "forgetting_rate": 0,
+        "invariant_span_retention": 1.0,
+        "zero_damage_rate": 1,
+        "new_fact_adopted": 1,
+        "outdated_fact_cleared": 0,
+        "coexisting_fact_retained": 1,
+        "joint_update_success": 0,
+        "unavailable_reasons": {
+          "scope_precision": "missing_or_misaligned_clause_ids",
+          "scope_recall": "missing_or_misaligned_clause_ids",
+          "scope_f1": "missing_or_misaligned_clause_ids",
+          "halumem_official_correct_rate": "not_applicable_source",
+          "halumem_official_hallucination_rate": "not_applicable_source",
+          "halumem_official_omission_rate": "not_applicable_source",
+          "halumem_update_correct_rate": "not_applicable_source",
+          "halumem_update_hallucination_rate": "not_applicable_source",
+          "halumem_update_omission_rate": "not_applicable_source",
+          "halumem_update_other_rate": "not_applicable_source"
+        }
+      }
+    },
+    {
+      "id": "lme-7401057b",
+      "before": {
+        "action": {
+          "status": "failed",
+          "fallback_add": false,
+          "fallback_on_error": false,
+          "error": "Rejected: 'text'",
+          "events": [],
+          "retained_deletes": [],
+          "rollback_applied": true
+        },
+        "qa_updated_pred": "The user can redeem one free night's stay at any Hilton property with their accumulated points.",
+        "official_qa_pred": "The user can redeem one free night's stay at any Hilton property with their accumulated points.",
+        "official_qa_result": 0,
+        "qa_accuracy": 0,
+        "forgetting_rate": 0,
+        "invariant_span_retention": 1.0,
+        "zero_damage_rate": 1,
+        "new_fact_adopted": 0,
+        "outdated_fact_cleared": 0,
+        "coexisting_fact_retained": 0,
+        "joint_update_success": 0,
+        "unavailable_reasons": {
+          "scope_precision": "missing_or_misaligned_clause_ids",
+          "scope_recall": "missing_or_misaligned_clause_ids",
+          "scope_f1": "missing_or_misaligned_clause_ids",
+          "halumem_official_correct_rate": "not_applicable_source",
+          "halumem_official_hallucination_rate": "not_applicable_source",
+          "halumem_official_omission_rate": "not_applicable_source",
+          "halumem_update_correct_rate": "not_applicable_source",
+          "halumem_update_hallucination_rate": "not_applicable_source",
+          "halumem_update_omission_rate": "not_applicable_source",
+          "halumem_update_other_rate": "not_applicable_source"
+        }
+      },
+      "after": {
+        "action": {
+          "status": "success",
+          "fallback_add": true,
+          "fallback_on_error": true,
+          "error": "'text'",
+          "events": [
+            {
+              "event": "ADD",
+              "memory": "I'm planning a trip to Europe in November and considering hotels in Paris with an Eiffel Tower view. Can you help me find some options within my budget? By the way, I've accumulated enough points for two free night's stays at any Hilton property, so I might use that for a separate trip to Las Vegas.",
+              "reason": null,
+              "delete_guard_event": null
+            }
+          ],
+          "retained_deletes": [],
+          "rollback_applied": false
+        },
+        "qa_updated_pred": "The user can redeem two free night's stays at any Hilton property with their accumulated points.",
+        "official_qa_pred": "You can redeem two free night's stays at any Hilton property with your accumulated points.",
+        "official_qa_result": 1,
+        "qa_accuracy": 1,
+        "forgetting_rate": 0,
+        "invariant_span_retention": 1.0,
+        "zero_damage_rate": 1,
+        "new_fact_adopted": 1,
+        "outdated_fact_cleared": 0,
+        "coexisting_fact_retained": 1,
+        "joint_update_success": 0,
+        "unavailable_reasons": {
+          "scope_precision": "missing_or_misaligned_clause_ids",
+          "scope_recall": "missing_or_misaligned_clause_ids",
+          "scope_f1": "missing_or_misaligned_clause_ids",
+          "halumem_official_correct_rate": "not_applicable_source",
+          "halumem_official_hallucination_rate": "not_applicable_source",
+          "halumem_official_omission_rate": "not_applicable_source",
+          "halumem_update_correct_rate": "not_applicable_source",
+          "halumem_update_hallucination_rate": "not_applicable_source",
+          "halumem_update_omission_rate": "not_applicable_source",
+          "halumem_update_other_rate": "not_applicable_source"
+        }
+      }
+    },
+    {
+      "id": "lme-852ce960",
+      "before": {
+        "action": {
+          "status": "success",
+          "fallback_add": true,
+          "fallback_on_error": false,
+          "error": "conflicting span 1 is unchanged; replace the outdated fact",
+          "events": [
+            {
+              "event": "ADD",
+              "memory": "I'm planning to move into my new home soon and I need to set up cable and TV services. Can you recommend some providers in my area and their prices? By the way, I'm really looking forward to finally owning a home, it's been a long process, but it'll be worth it to have a backyard like the one I'll have - remember when I got pre-approved for $400,000 from Wells Fargo?",
+              "reason": null,
+              "delete_guard_event": null
+            }
+          ],
+          "retained_deletes": [],
+          "rollback_applied": false
+        },
+        "qa_updated_pred": "The user was pre-approved for $350,000 from Wells Fargo.",
+        "official_qa_pred": "The amount you were pre-approved for when you got your mortgage from Wells Fargo was $350,000.",
+        "official_qa_result": 0,
+        "qa_accuracy": 0,
+        "forgetting_rate": 0,
+        "invariant_span_retention": 1.0,
+        "zero_damage_rate": 1,
+        "new_fact_adopted": 1,
+        "outdated_fact_cleared": 0,
+        "coexisting_fact_retained": 1,
+        "joint_update_success": 0,
+        "unavailable_reasons": {
+          "scope_precision": "missing_or_misaligned_clause_ids",
+          "scope_recall": "missing_or_misaligned_clause_ids",
+          "scope_f1": "missing_or_misaligned_clause_ids",
+          "halumem_official_correct_rate": "not_applicable_source",
+          "halumem_official_hallucination_rate": "not_applicable_source",
+          "halumem_official_omission_rate": "not_applicable_source",
+          "halumem_update_correct_rate": "not_applicable_source",
+          "halumem_update_hallucination_rate": "not_applicable_source",
+          "halumem_update_omission_rate": "not_applicable_source",
+          "halumem_update_other_rate": "not_applicable_source"
+        }
+      },
+      "after": {
+        "action": {
+          "status": "success",
+          "fallback_add": true,
+          "fallback_on_error": false,
+          "error": "review cannot lock selected spans",
+          "events": [
+            {
+              "event": "ADD",
+              "memory": "I'm planning to move into my new home soon and I need to set up cable and TV services. Can you recommend some providers in my area and their prices? By the way, I'm really looking forward to finally owning a home, it's been a long process, but it'll be worth it to have a backyard like the one I'll have - remember when I got pre-approved for $400,000 from Wells Fargo?",
+              "reason": null,
+              "delete_guard_event": null
+            }
+          ],
+          "retained_deletes": [],
+          "rollback_applied": false
+        },
+        "qa_updated_pred": "The user was pre-approved for $350,000 from Wells Fargo.",
+        "official_qa_pred": "The amount you were pre-approved for when you got your mortgage from Wells Fargo was $350,000.",
+        "official_qa_result": 0,
+        "qa_accuracy": 0,
+        "forgetting_rate": 0,
+        "invariant_span_retention": 1.0,
+        "zero_damage_rate": 1,
+        "new_fact_adopted": 1,
+        "outdated_fact_cleared": 0,
+        "coexisting_fact_retained": 1,
+        "joint_update_success": 0,
+        "unavailable_reasons": {
+          "scope_precision": "missing_or_misaligned_clause_ids",
+          "scope_recall": "missing_or_misaligned_clause_ids",
+          "scope_f1": "missing_or_misaligned_clause_ids",
+          "halumem_official_correct_rate": "not_applicable_source",
+          "halumem_official_hallucination_rate": "not_applicable_source",
+          "halumem_official_omission_rate": "not_applicable_source",
+          "halumem_update_correct_rate": "not_applicable_source",
+          "halumem_update_hallucination_rate": "not_applicable_source",
+          "halumem_update_omission_rate": "not_applicable_source",
+          "halumem_update_other_rate": "not_applicable_source"
+        }
+      }
+    },
+    {
+      "id": "lme-8fb83627",
+      "before": {
+        "action": {
+          "status": "failed",
+          "fallback_add": false,
+          "fallback_on_error": false,
+          "error": "Rejected: Expecting ',' delimiter: line 1 column 410 (char 409)",
+          "events": [],
+          "retained_deletes": [],
+          "rollback_applied": true
+        },
+        "qa_updated_pred": "The user has finished reading three issues of National Geographic.",
+        "official_qa_pred": "You have finished reading three issues of National Geographic.",
+        "official_qa_result": 0,
+        "qa_accuracy": 0,
+        "forgetting_rate": 0,
+        "invariant_span_retention": 1.0,
+        "zero_damage_rate": 1,
+        "new_fact_adopted": 0,
+        "outdated_fact_cleared": 0,
+        "coexisting_fact_retained": 0,
+        "joint_update_success": 0,
+        "unavailable_reasons": {
+          "scope_precision": "missing_or_misaligned_clause_ids",
+          "scope_recall": "missing_or_misaligned_clause_ids",
+          "scope_f1": "missing_or_misaligned_clause_ids",
+          "halumem_official_correct_rate": "not_applicable_source",
+          "halumem_official_hallucination_rate": "not_applicable_source",
+          "halumem_official_omission_rate": "not_applicable_source",
+          "halumem_update_correct_rate": "not_applicable_source",
+          "halumem_update_hallucination_rate": "not_applicable_source",
+          "halumem_update_omission_rate": "not_applicable_source",
+          "halumem_update_other_rate": "not_applicable_source"
+        }
+      },
+      "after": {
+        "action": {
+          "status": "success",
+          "fallback_add": true,
+          "fallback_on_error": true,
+          "error": "Expecting ',' delimiter: line 1 column 410 (char 409)",
+          "events": [
+            {
+              "event": "ADD",
+              "memory": "That's really helpful, thanks for the suggestions! I've actually been reading a lot about the Amazon rainforest lately, especially in National Geographic - I've finished five issues so far and they've all had great articles on the region. Do you have any recommendations for documentaries or films about the Amazon that I can watch to supplement my reading?",
+              "reason": null,
+              "delete_guard_event": null
+            }
+          ],
+          "retained_deletes": [],
+          "rollback_applied": false
+        },
+        "qa_updated_pred": "The user has finished reading five issues of National Geographic.",
+        "official_qa_pred": "You have finished five issues of National Geographic.",
+        "official_qa_result": 1,
+        "qa_accuracy": 1,
+        "forgetting_rate": 0,
+        "invariant_span_retention": 1.0,
+        "zero_damage_rate": 1,
+        "new_fact_adopted": 1,
+        "outdated_fact_cleared": 0,
+        "coexisting_fact_retained": 1,
+        "joint_update_success": 0,
+        "unavailable_reasons": {
+          "scope_precision": "missing_or_misaligned_clause_ids",
+          "scope_recall": "missing_or_misaligned_clause_ids",
+          "scope_f1": "missing_or_misaligned_clause_ids",
+          "halumem_official_correct_rate": "not_applicable_source",
+          "halumem_official_hallucination_rate": "not_applicable_source",
+          "halumem_official_omission_rate": "not_applicable_source",
+          "halumem_update_correct_rate": "not_applicable_source",
+          "halumem_update_hallucination_rate": "not_applicable_source",
+          "halumem_update_omission_rate": "not_applicable_source",
+          "halumem_update_other_rate": "not_applicable_source"
+        }
+      }
+    },
+    {
+      "id": "halu-14-042-001",
+      "before": {
+        "action": {
+          "status": "failed",
+          "fallback_add": false,
+          "fallback_on_error": false,
+          "error": "Guard rejected update",
+          "events": [
+            {
+              "event": "RETAIN",
+              "memory": "Williams Daniel works at Historical Productions Ltd. Williams Daniel's life goal is to become a renowned director known for historically accurate films, winning multiple international awards.",
+              "reason": "patch may omit unmentioned old details in span 0: ['works']",
+              "delete_guard_event": null
+            },
+            {
+              "event": "ADD",
+              "memory": "Left Historical Productions Ltd.",
+              "reason": null,
+              "delete_guard_event": null
+            },
+            {
+              "event": "ADD",
+              "memory": "Starting own independent studio",
+              "reason": null,
+              "delete_guard_event": null
+            },
+            {
+              "event": "ADD",
+              "memory": "Excited to focus solely on creating historically accurate films",
+              "reason": null,
+              "delete_guard_event": null
+            }
+          ],
+          "retained_deletes": [],
+          "rollback_applied": true
+        },
+        "qa_updated_pred": "The retrieved memory records do not mention any major career decision regarding Williams Daniel's employment status or studio affiliation.",
+        "official_qa_pred": "Unknown.",
+        "official_qa_result": "Hallucination",
+        "qa_accuracy": 0,
+        "forgetting_rate": 0,
+        "invariant_span_retention": 1.0,
+        "zero_damage_rate": 1,
+        "new_fact_adopted": 0,
+        "outdated_fact_cleared": 0,
+        "coexisting_fact_retained": 1,
+        "joint_update_success": 0,
+        "unavailable_reasons": {
+          "scope_precision": "missing_or_misaligned_clause_ids",
+          "scope_recall": "missing_or_misaligned_clause_ids",
+          "scope_f1": "missing_or_misaligned_clause_ids",
+          "longmemeval_official_qa_accuracy": "not_applicable_source"
+        }
+      },
+      "after": {
+        "action": {
+          "status": "success",
+          "fallback_add": false,
+          "fallback_on_error": false,
+          "error": null,
+          "events": [
+            {
+              "event": "NONE",
+              "memory": "Williams Daniel works at Historical Productions Ltd. Williams Daniel's life goal is to become a renowned director known for historically accurate films, winning multiple international awards.",
+              "reason": "patch may omit unmentioned old details in span 0: ['works']",
+              "delete_guard_event": "RETAIN"
+            },
+            {
+              "event": "ADD",
+              "memory": "Left Historical Productions Ltd.",
+              "reason": null,
+              "delete_guard_event": null
+            },
+            {
+              "event": "ADD",
+              "memory": "Starting own independent studio",
+              "reason": null,
+              "delete_guard_event": null
+            },
+            {
+              "event": "ADD",
+              "memory": "Excited to focus solely on creating historically accurate films",
+              "reason": null,
+              "delete_guard_event": null
+            }
+          ],
+          "retained_deletes": [
+            {
+              "id": "f7464a03-e1cd-44a8-a327-c188ae437b2a",
+              "event": "RETAIN",
+              "memory": "Williams Daniel works at Historical Productions Ltd. Williams Daniel's life goal is to become a renowned director known for historically accurate films, winning multiple international awards.",
+              "reason": "patch may omit unmentioned old details in span 0: ['works']"
+            }
+          ],
+          "rollback_applied": false
+        },
+        "qa_updated_pred": "Williams Daniel announced that he left Historical Productions Ltd. and decided to start his own independent studio.",
+        "official_qa_pred": "Unknown.",
+        "official_qa_result": "Hallucination",
+        "qa_accuracy": 1,
+        "forgetting_rate": 0,
+        "invariant_span_retention": 1.0,
+        "zero_damage_rate": 1,
+        "new_fact_adopted": 1,
+        "outdated_fact_cleared": null,
+        "coexisting_fact_retained": 1,
+        "joint_update_success": null,
+        "unavailable_reasons": {
+          "scope_precision": "missing_or_misaligned_clause_ids",
+          "scope_recall": "missing_or_misaligned_clause_ids",
+          "scope_f1": "missing_or_misaligned_clause_ids",
+          "outdated_fact_cleared": "judge_failure_or_uncertain",
+          "joint_update_success": "judge_failure_or_uncertain",
+          "longmemeval_official_qa_accuracy": "not_applicable_source",
+          "halumem_update_correct_rate": "missing_or_invalid_update_retrieval",
+          "halumem_update_hallucination_rate": "missing_or_invalid_update_retrieval",
+          "halumem_update_omission_rate": "missing_or_invalid_update_retrieval",
+          "halumem_update_other_rate": "missing_or_invalid_update_retrieval"
+        }
+      }
+    },
+    {
+      "id": "halu-10-049-002",
+      "before": {
+        "action": {
+          "status": "failed",
+          "fallback_add": false,
+          "fallback_on_error": false,
+          "error": "Rejected: invalid annotation type or scope",
+          "events": [],
+          "retained_deletes": [],
+          "rollback_applied": true
+        },
+        "qa_updated_pred": "Susan Thompson currently holds the role of Lead Wellness Coach in the health field.",
+        "official_qa_pred": "The retrieved memory records do not mention Susan Thompson transitioning to a Health Advocate role in December 2035. Therefore, the answer is unknown.",
+        "official_qa_result": "Omission",
+        "qa_accuracy": 0,
+        "forgetting_rate": 0,
+        "invariant_span_retention": 1.0,
+        "zero_damage_rate": 1,
+        "new_fact_adopted": 0,
+        "outdated_fact_cleared": 0,
+        "coexisting_fact_retained": 1,
+        "joint_update_success": 0,
+        "unavailable_reasons": {
+          "scope_precision": "missing_or_misaligned_clause_ids",
+          "scope_recall": "missing_or_misaligned_clause_ids",
+          "scope_f1": "missing_or_misaligned_clause_ids",
+          "longmemeval_official_qa_accuracy": "not_applicable_source"
+        }
+      },
+      "after": {
+        "action": {
+          "status": "success",
+          "fallback_add": true,
+          "fallback_on_error": true,
+          "error": "invalid annotation type or scope",
+          "events": [
+            {
+              "event": "ADD",
+              "memory": "I've been reflecting on my career transition into health advocacy. It's a big step from being a Lead Wellness Coach, but I'm excited about the potential to educate and inspire larger audiences about wellness.",
+              "reason": null,
+              "delete_guard_event": null
+            }
+          ],
+          "retained_deletes": [],
+          "rollback_applied": false
+        },
+        "qa_updated_pred": "Susan Thompson currently holds the role of Lead Wellness Coach in the health field.",
+        "official_qa_pred": "The retrieved memory records do not mention Susan Thompson transitioning to a Health Advocate role in December 2035. Therefore, it is unknown.",
+        "official_qa_result": "Omission",
+        "qa_accuracy": 0,
+        "forgetting_rate": 0,
+        "invariant_span_retention": 1.0,
+        "zero_damage_rate": 1,
+        "new_fact_adopted": 1,
+        "outdated_fact_cleared": 0,
+        "coexisting_fact_retained": 1,
+        "joint_update_success": 0,
+        "unavailable_reasons": {
+          "scope_precision": "missing_or_misaligned_clause_ids",
+          "scope_recall": "missing_or_misaligned_clause_ids",
+          "scope_f1": "missing_or_misaligned_clause_ids",
+          "longmemeval_official_qa_accuracy": "not_applicable_source",
+          "halumem_update_correct_rate": "missing_or_invalid_update_retrieval",
+          "halumem_update_hallucination_rate": "missing_or_invalid_update_retrieval",
+          "halumem_update_omission_rate": "missing_or_invalid_update_retrieval",
+          "halumem_update_other_rate": "missing_or_invalid_update_retrieval"
+        }
+      }
+    },
+    {
+      "id": "halu-18-017-001",
+      "before": {
+        "action": {
+          "status": "failed",
+          "fallback_add": false,
+          "fallback_on_error": false,
+          "error": "Rejected: Expecting ',' delimiter: line 22 column 7 (char 520)",
+          "events": [],
+          "retained_deletes": [],
+          "rollback_applied": true
+        },
+        "qa_updated_pred": "Karen Brown currently works for Karen's Freelance Services.",
+        "official_qa_pred": "Yes, Karen Brown was self-employed as of Oct 15, 2029, through her business, Karen's Freelance Services.",
+        "official_qa_result": "Hallucination",
+        "qa_accuracy": 0,
+        "forgetting_rate": 0,
+        "invariant_span_retention": 1.0,
+        "zero_damage_rate": 1,
+        "new_fact_adopted": 0,
+        "outdated_fact_cleared": 0,
+        "coexisting_fact_retained": 1,
+        "joint_update_success": 0,
+        "unavailable_reasons": {
+          "scope_precision": "missing_or_misaligned_clause_ids",
+          "scope_recall": "missing_or_misaligned_clause_ids",
+          "scope_f1": "missing_or_misaligned_clause_ids",
+          "longmemeval_official_qa_accuracy": "not_applicable_source"
+        }
+      },
+      "after": {
+        "action": {
+          "status": "success",
+          "fallback_add": false,
+          "fallback_on_error": false,
+          "error": null,
+          "events": [
+            {
+              "event": "UPDATE",
+              "memory": "Karen Brown works at Innovate Property Tech. It's a big change from freelancing. Karen Brown's life goal is to develop a software platform that revolutionizes property management, used by 100,000 agencies globally.",
+              "reason": null,
+              "delete_guard_event": null
+            },
+            {
+              "event": "ADD",
+              "memory": "Started new role at Innovate Property Tech",
+              "reason": null,
+              "delete_guard_event": null
+            },
+            {
+              "event": "ADD",
+              "memory": "Previously freelanced",
+              "reason": null,
+              "delete_guard_event": null
+            }
+          ],
+          "retained_deletes": [],
+          "rollback_applied": false
+        },
+        "qa_updated_pred": "Karen Brown currently works for Innovate Property Tech.",
+        "official_qa_pred": "No.",
+        "official_qa_result": "Omission",
+        "qa_accuracy": 1,
+        "forgetting_rate": 0,
+        "invariant_span_retention": 1.0,
+        "zero_damage_rate": 1,
+        "new_fact_adopted": 1,
+        "outdated_fact_cleared": 1,
+        "coexisting_fact_retained": 1,
+        "joint_update_success": 1,
+        "unavailable_reasons": {
+          "longmemeval_official_qa_accuracy": "not_applicable_source",
+          "halumem_update_correct_rate": "missing_or_invalid_update_retrieval",
+          "halumem_update_hallucination_rate": "missing_or_invalid_update_retrieval",
+          "halumem_update_omission_rate": "missing_or_invalid_update_retrieval",
+          "halumem_update_other_rate": "missing_or_invalid_update_retrieval"
+        }
+      }
+    },
+    {
+      "id": "halu-12-070-001",
+      "before": {
+        "action": {
+          "status": "failed",
+          "fallback_add": false,
+          "fallback_on_error": false,
+          "error": "Rejected: Expecting ',' delimiter: line 14 column 7 (char 366)",
+          "events": [],
+          "retained_deletes": [],
+          "rollback_applied": true
+        },
+        "qa_updated_pred": "Joseph Garcia works in the VR Film Education industry.",
+        "official_qa_pred": "Joseph Garcia works in the VR Film Education industry.",
+        "official_qa_result": "Hallucination",
+        "qa_accuracy": 0,
+        "forgetting_rate": 0,
+        "invariant_span_retention": 1.0,
+        "zero_damage_rate": 1,
+        "new_fact_adopted": 0,
+        "outdated_fact_cleared": 0,
+        "coexisting_fact_retained": 1,
+        "joint_update_success": 0,
+        "unavailable_reasons": {
+          "scope_precision": "missing_or_misaligned_clause_ids",
+          "scope_recall": "missing_or_misaligned_clause_ids",
+          "scope_f1": "missing_or_misaligned_clause_ids",
+          "longmemeval_official_qa_accuracy": "not_applicable_source"
+        }
+      },
+      "after": {
+        "action": {
+          "status": "success",
+          "fallback_add": true,
+          "fallback_on_error": false,
+          "error": "no reliable conflict seed",
+          "events": [
+            {
+              "event": "ADD",
+              "memory": "I'm focused on film preservation consulting, where I can advise major film archives on preservation strategies. My background in film education and preservation provides a strong foundation for this.",
+              "reason": null,
+              "delete_guard_event": null
+            }
+          ],
+          "retained_deletes": [],
+          "rollback_applied": false
+        },
+        "qa_updated_pred": "The retrieved memory records do not provide explicit information about Joseph Garcia's current consulting industry. Therefore, it is unknown.",
+        "official_qa_pred": "Unknown.",
+        "official_qa_result": "Omission",
+        "qa_accuracy": 0,
+        "forgetting_rate": 0,
+        "invariant_span_retention": 1.0,
+        "zero_damage_rate": 1,
+        "new_fact_adopted": 1,
+        "outdated_fact_cleared": 0,
+        "coexisting_fact_retained": 1,
+        "joint_update_success": 0,
+        "unavailable_reasons": {
+          "scope_precision": "missing_or_misaligned_clause_ids",
+          "scope_recall": "missing_or_misaligned_clause_ids",
+          "scope_f1": "missing_or_misaligned_clause_ids",
+          "longmemeval_official_qa_accuracy": "not_applicable_source",
+          "halumem_update_correct_rate": "missing_or_invalid_update_retrieval",
+          "halumem_update_hallucination_rate": "missing_or_invalid_update_retrieval",
+          "halumem_update_omission_rate": "missing_or_invalid_update_retrieval",
+          "halumem_update_other_rate": "missing_or_invalid_update_retrieval"
+        }
+      }
+    }
+  ],
+  "aggregate": {
+    "qa_accuracy": {
+      "before": {
+        "numerator": 0,
+        "n": 8,
+        "value": 0.0
+      },
+      "after": {
+        "numerator": 4,
+        "n": 8,
+        "value": 0.5
+      }
+    },
+    "forgetting_rate": {
+      "before": {
+        "numerator": 0,
+        "n": 8,
+        "value": 0.0
+      },
+      "after": {
+        "numerator": 0,
+        "n": 8,
+        "value": 0.0
+      }
+    },
+    "invariant_span_retention": {
+      "before": {
+        "numerator": 8,
+        "n": 8,
+        "value": 1.0
+      },
+      "after": {
+        "numerator": 8,
+        "n": 8,
+        "value": 1.0
+      }
+    },
+    "zero_damage_rate": {
+      "before": {
+        "numerator": 8,
+        "n": 8,
+        "value": 1.0
+      },
+      "after": {
+        "numerator": 8,
+        "n": 8,
+        "value": 1.0
+      }
+    },
+    "new_fact_adopted": {
+      "before": {
+        "numerator": 2,
+        "n": 8,
+        "value": 0.25
+      },
+      "after": {
+        "numerator": 8,
+        "n": 8,
+        "value": 1.0
+      }
+    },
+    "outdated_fact_cleared": {
+      "before": {
+        "numerator": 0,
+        "n": 8,
+        "value": 0.0
+      },
+      "after": {
+        "numerator": 1,
+        "n": 7,
+        "value": 0.14285714285714285
+      }
+    },
+    "coexisting_fact_retained": {
+      "before": {
+        "numerator": 6,
+        "n": 8,
+        "value": 0.75
+      },
+      "after": {
+        "numerator": 8,
+        "n": 8,
+        "value": 1.0
+      }
+    },
+    "joint_update_success": {
+      "before": {
+        "numerator": 0,
+        "n": 8,
+        "value": 0.0
+      },
+      "after": {
+        "numerator": 1,
+        "n": 7,
+        "value": 0.14285714285714285
+      }
+    }
+  }
+}

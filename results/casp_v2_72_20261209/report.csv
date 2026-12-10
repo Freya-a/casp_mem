@@ -1,0 +1,991 @@
+run_id,group,metric,value,n,value_all,n_all,n_population,n_empty_retrieval,n_unknown_retrieval,n_unavailable,sample_count,pending_manual_review,unavailable_reasons
+casp_v2_72_20261209,Overall,qa_accuracy,0.75,72,,,,,,0,72,72,{}
+casp_v2_72_20261209,Overall,token_f1,0.2801174245427518,72,,,,,,0,72,72,{}
+casp_v2_72_20261209,Overall,longmemeval_official_qa_accuracy,0.75,36,,,,,,0,72,72,"{""not_applicable_source"": 36}"
+casp_v2_72_20261209,Overall,halumem_official_correct_rate,0.3888888888888889,36,0.3888888888888889,36,,,,0,72,72,"{""not_applicable_source"": 36}"
+casp_v2_72_20261209,Overall,halumem_official_hallucination_rate,0.3055555555555556,36,0.3055555555555556,36,,,,0,72,72,"{""not_applicable_source"": 36}"
+casp_v2_72_20261209,Overall,halumem_official_omission_rate,0.3055555555555556,36,0.3055555555555556,36,,,,0,72,72,"{""not_applicable_source"": 36}"
+casp_v2_72_20261209,Overall,halumem_update_correct_rate,0.25,36,0.25,36,36,0,0,0,72,72,"{""not_applicable_source"": 36}"
+casp_v2_72_20261209,Overall,halumem_update_hallucination_rate,0.0,36,0.0,36,36,0,0,0,72,72,"{""not_applicable_source"": 36}"
+casp_v2_72_20261209,Overall,halumem_update_omission_rate,0.6666666666666666,36,0.6666666666666666,36,36,0,0,0,72,72,"{""not_applicable_source"": 36}"
+casp_v2_72_20261209,Overall,halumem_update_other_rate,0.08333333333333333,36,0.08333333333333333,36,36,0,0,0,72,72,"{""not_applicable_source"": 36}"
+casp_v2_72_20261209,Overall,forgetting_rate,0.041666666666666664,72,,,,,,0,72,72,{}
+casp_v2_72_20261209,Overall,invariant_span_retention,0.9583333333333334,72,,,,,,0,72,72,{}
+casp_v2_72_20261209,Overall,zero_damage_rate,0.9583333333333334,72,,,,,,0,72,72,{}
+casp_v2_72_20261209,Overall,scope_precision,0.9333333333333333,30,,,,,,42,72,72,"{""missing_or_misaligned_clause_ids"": 42}"
+casp_v2_72_20261209,Overall,scope_recall,0.9666666666666667,30,,,,,,42,72,72,"{""missing_or_misaligned_clause_ids"": 42}"
+casp_v2_72_20261209,Overall,scope_f1,0.9444444444444445,30,,,,,,42,72,72,"{""missing_or_misaligned_clause_ids"": 42}"
+casp_v2_72_20261209,Overall,guard_rejected_rate,0.3194444444444444,72,,,,,,0,72,72,{}
+casp_v2_72_20261209,Overall,output_tokens,2004.7916666666667,72,,,,,,0,72,72,{}
+casp_v2_72_20261209,Overall,elapsed_seconds,81.04726829179143,72,,,,,,0,72,72,{}
+casp_v2_72_20261209,Overall,new_fact_adopted,1.0,72,,,,,,0,72,72,{}
+casp_v2_72_20261209,Overall,outdated_fact_cleared,0.4,60,,,,,,12,72,72,"{""judge_failure_or_uncertain"": 12}"
+casp_v2_72_20261209,Overall,coexisting_fact_retained,0.9859154929577465,71,,,,,,1,72,72,"{""judge_failure_or_uncertain"": 1}"
+casp_v2_72_20261209,Overall,joint_update_success,0.4067796610169492,59,,,,,,13,72,72,"{""judge_failure_or_uncertain"": 13}"
+casp_v2_72_20261209,Overall,upstream_no_update,19,72,,,,,,0,72,72,{}
+casp_v2_72_20261209,Overall,upstream_invalid_id,0,72,,,,,,0,72,72,{}
+casp_v2_72_20261209,Overall,casp_gate_rejected,23,72,,,,,,0,72,72,{}
+casp_v2_72_20261209,Overall,fallback_add,23,72,,,,,,0,72,72,{}
+casp_v2_72_20261209,Overall,update_reported,30,72,,,,,,0,72,72,{}
+casp_v2_72_20261209,Overall,unknown,0,72,,,,,,0,72,72,{}
+casp_v2_72_20261209,Overall,upstream_no_update_or_invalid_id,19,72,,,,,,0,72,72,{}
+casp_v2_72_20261209,Overall,confirmed_update,30,72,,,,,,0,72,72,{}
+casp_v2_72_20261209,Overall,confirmed_update_unknown,0,72,,,,,,0,72,72,{}
+casp_v2_72_20261209,Overall,judge_failure_or_uncertain,13,72,,,,,,0,72,72,{}
+casp_v2_72_20261209,A,qa_accuracy,0.7727272727272727,44,,,,,,0,44,44,{}
+casp_v2_72_20261209,A,token_f1,0.3320945919819958,44,,,,,,0,44,44,{}
+casp_v2_72_20261209,A,longmemeval_official_qa_accuracy,0.8125,16,,,,,,0,44,44,"{""not_applicable_source"": 28}"
+casp_v2_72_20261209,A,halumem_official_correct_rate,0.39285714285714285,28,0.39285714285714285,28,,,,0,44,44,"{""not_applicable_source"": 16}"
+casp_v2_72_20261209,A,halumem_official_hallucination_rate,0.2857142857142857,28,0.2857142857142857,28,,,,0,44,44,"{""not_applicable_source"": 16}"
+casp_v2_72_20261209,A,halumem_official_omission_rate,0.32142857142857145,28,0.32142857142857145,28,,,,0,44,44,"{""not_applicable_source"": 16}"
+casp_v2_72_20261209,A,halumem_update_correct_rate,0.21428571428571427,28,0.21428571428571427,28,28,0,0,0,44,44,"{""not_applicable_source"": 16}"
+casp_v2_72_20261209,A,halumem_update_hallucination_rate,0.0,28,0.0,28,28,0,0,0,44,44,"{""not_applicable_source"": 16}"
+casp_v2_72_20261209,A,halumem_update_omission_rate,0.6785714285714286,28,0.6785714285714286,28,28,0,0,0,44,44,"{""not_applicable_source"": 16}"
+casp_v2_72_20261209,A,halumem_update_other_rate,0.10714285714285714,28,0.10714285714285714,28,28,0,0,0,44,44,"{""not_applicable_source"": 16}"
+casp_v2_72_20261209,A,forgetting_rate,0.045454545454545456,44,,,,,,0,44,44,{}
+casp_v2_72_20261209,A,invariant_span_retention,0.9545454545454546,44,,,,,,0,44,44,{}
+casp_v2_72_20261209,A,zero_damage_rate,0.9545454545454546,44,,,,,,0,44,44,{}
+casp_v2_72_20261209,A,scope_precision,0.9473684210526315,19,,,,,,25,44,44,"{""missing_or_misaligned_clause_ids"": 25}"
+casp_v2_72_20261209,A,scope_recall,1.0,19,,,,,,25,44,44,"{""missing_or_misaligned_clause_ids"": 25}"
+casp_v2_72_20261209,A,scope_f1,0.9649122807017545,19,,,,,,25,44,44,"{""missing_or_misaligned_clause_ids"": 25}"
+casp_v2_72_20261209,A,guard_rejected_rate,0.22727272727272727,44,,,,,,0,44,44,{}
+casp_v2_72_20261209,A,output_tokens,1754.2272727272727,44,,,,,,0,44,44,{}
+casp_v2_72_20261209,A,elapsed_seconds,71.63627141477826,44,,,,,,0,44,44,{}
+casp_v2_72_20261209,A,new_fact_adopted,1.0,44,,,,,,0,44,44,{}
+casp_v2_72_20261209,A,outdated_fact_cleared,0.4864864864864865,37,,,,,,7,44,44,"{""judge_failure_or_uncertain"": 7}"
+casp_v2_72_20261209,A,coexisting_fact_retained,1.0,43,,,,,,1,44,44,"{""judge_failure_or_uncertain"": 1}"
+casp_v2_72_20261209,A,joint_update_success,0.5,36,,,,,,8,44,44,"{""judge_failure_or_uncertain"": 8}"
+casp_v2_72_20261209,A,upstream_no_update,15,44,,,,,,0,44,44,{}
+casp_v2_72_20261209,A,upstream_invalid_id,0,44,,,,,,0,44,44,{}
+casp_v2_72_20261209,A,casp_gate_rejected,10,44,,,,,,0,44,44,{}
+casp_v2_72_20261209,A,fallback_add,10,44,,,,,,0,44,44,{}
+casp_v2_72_20261209,A,update_reported,19,44,,,,,,0,44,44,{}
+casp_v2_72_20261209,A,unknown,0,44,,,,,,0,44,44,{}
+casp_v2_72_20261209,A,upstream_no_update_or_invalid_id,15,44,,,,,,0,44,44,{}
+casp_v2_72_20261209,A,confirmed_update,19,44,,,,,,0,44,44,{}
+casp_v2_72_20261209,A,confirmed_update_unknown,0,44,,,,,,0,44,44,{}
+casp_v2_72_20261209,A,judge_failure_or_uncertain,8,44,,,,,,0,44,44,{}
+casp_v2_72_20261209,B,qa_accuracy,0.7692307692307693,26,,,,,,0,26,26,{}
+casp_v2_72_20261209,B,token_f1,0.19905154380453605,26,,,,,,0,26,26,{}
+casp_v2_72_20261209,B,longmemeval_official_qa_accuracy,0.7777777777777778,18,,,,,,0,26,26,"{""not_applicable_source"": 8}"
+casp_v2_72_20261209,B,halumem_official_correct_rate,0.375,8,0.375,8,,,,0,26,26,"{""not_applicable_source"": 18}"
+casp_v2_72_20261209,B,halumem_official_hallucination_rate,0.375,8,0.375,8,,,,0,26,26,"{""not_applicable_source"": 18}"
+casp_v2_72_20261209,B,halumem_official_omission_rate,0.25,8,0.25,8,,,,0,26,26,"{""not_applicable_source"": 18}"
+casp_v2_72_20261209,B,halumem_update_correct_rate,0.375,8,0.375,8,8,0,0,0,26,26,"{""not_applicable_source"": 18}"
+casp_v2_72_20261209,B,halumem_update_hallucination_rate,0.0,8,0.0,8,8,0,0,0,26,26,"{""not_applicable_source"": 18}"
+casp_v2_72_20261209,B,halumem_update_omission_rate,0.625,8,0.625,8,8,0,0,0,26,26,"{""not_applicable_source"": 18}"
+casp_v2_72_20261209,B,halumem_update_other_rate,0.0,8,0.0,8,8,0,0,0,26,26,"{""not_applicable_source"": 18}"
+casp_v2_72_20261209,B,forgetting_rate,0.038461538461538464,26,,,,,,0,26,26,{}
+casp_v2_72_20261209,B,invariant_span_retention,0.9615384615384616,26,,,,,,0,26,26,{}
+casp_v2_72_20261209,B,zero_damage_rate,0.9615384615384616,26,,,,,,0,26,26,{}
+casp_v2_72_20261209,B,scope_precision,0.9090909090909091,11,,,,,,15,26,26,"{""missing_or_misaligned_clause_ids"": 15}"
+casp_v2_72_20261209,B,scope_recall,0.9090909090909091,11,,,,,,15,26,26,"{""missing_or_misaligned_clause_ids"": 15}"
+casp_v2_72_20261209,B,scope_f1,0.9090909090909091,11,,,,,,15,26,26,"{""missing_or_misaligned_clause_ids"": 15}"
+casp_v2_72_20261209,B,guard_rejected_rate,0.46153846153846156,26,,,,,,0,26,26,{}
+casp_v2_72_20261209,B,output_tokens,2396.076923076923,26,,,,,,0,26,26,{}
+casp_v2_72_20261209,B,elapsed_seconds,95.99034853899278,26,,,,,,0,26,26,{}
+casp_v2_72_20261209,B,new_fact_adopted,1.0,26,,,,,,0,26,26,{}
+casp_v2_72_20261209,B,outdated_fact_cleared,0.2857142857142857,21,,,,,,5,26,26,"{""judge_failure_or_uncertain"": 5}"
+casp_v2_72_20261209,B,coexisting_fact_retained,0.9615384615384616,26,,,,,,0,26,26,{}
+casp_v2_72_20261209,B,joint_update_success,0.2857142857142857,21,,,,,,5,26,26,"{""judge_failure_or_uncertain"": 5}"
+casp_v2_72_20261209,B,upstream_no_update,3,26,,,,,,0,26,26,{}
+casp_v2_72_20261209,B,upstream_invalid_id,0,26,,,,,,0,26,26,{}
+casp_v2_72_20261209,B,casp_gate_rejected,12,26,,,,,,0,26,26,{}
+casp_v2_72_20261209,B,fallback_add,12,26,,,,,,0,26,26,{}
+casp_v2_72_20261209,B,update_reported,11,26,,,,,,0,26,26,{}
+casp_v2_72_20261209,B,unknown,0,26,,,,,,0,26,26,{}
+casp_v2_72_20261209,B,upstream_no_update_or_invalid_id,3,26,,,,,,0,26,26,{}
+casp_v2_72_20261209,B,confirmed_update,11,26,,,,,,0,26,26,{}
+casp_v2_72_20261209,B,confirmed_update_unknown,0,26,,,,,,0,26,26,{}
+casp_v2_72_20261209,B,judge_failure_or_uncertain,5,26,,,,,,0,26,26,{}
+casp_v2_72_20261209,C,qa_accuracy,0.0,2,,,,,,0,2,2,{}
+casp_v2_72_20261209,C,token_f1,0.19047619047619047,2,,,,,,0,2,2,{}
+casp_v2_72_20261209,C,longmemeval_official_qa_accuracy,0.0,2,,,,,,0,2,2,{}
+casp_v2_72_20261209,C,halumem_official_correct_rate,,0,,0,,,,0,2,2,"{""not_applicable_source"": 2}"
+casp_v2_72_20261209,C,halumem_official_hallucination_rate,,0,,0,,,,0,2,2,"{""not_applicable_source"": 2}"
+casp_v2_72_20261209,C,halumem_official_omission_rate,,0,,0,,,,0,2,2,"{""not_applicable_source"": 2}"
+casp_v2_72_20261209,C,halumem_update_correct_rate,,0,,0,0,0,0,0,2,2,"{""not_applicable_source"": 2}"
+casp_v2_72_20261209,C,halumem_update_hallucination_rate,,0,,0,0,0,0,0,2,2,"{""not_applicable_source"": 2}"
+casp_v2_72_20261209,C,halumem_update_omission_rate,,0,,0,0,0,0,0,2,2,"{""not_applicable_source"": 2}"
+casp_v2_72_20261209,C,halumem_update_other_rate,,0,,0,0,0,0,0,2,2,"{""not_applicable_source"": 2}"
+casp_v2_72_20261209,C,forgetting_rate,0.0,2,,,,,,0,2,2,{}
+casp_v2_72_20261209,C,invariant_span_retention,1.0,2,,,,,,0,2,2,{}
+casp_v2_72_20261209,C,zero_damage_rate,1.0,2,,,,,,0,2,2,{}
+casp_v2_72_20261209,C,scope_precision,,0,,,,,,2,2,2,"{""missing_or_misaligned_clause_ids"": 2}"
+casp_v2_72_20261209,C,scope_recall,,0,,,,,,2,2,2,"{""missing_or_misaligned_clause_ids"": 2}"
+casp_v2_72_20261209,C,scope_f1,,0,,,,,,2,2,2,"{""missing_or_misaligned_clause_ids"": 2}"
+casp_v2_72_20261209,C,guard_rejected_rate,0.5,2,,,,,,0,2,2,{}
+casp_v2_72_20261209,C,output_tokens,2430.5,2,,,,,,0,2,2,{}
+casp_v2_72_20261209,C,elapsed_seconds,93.82915637246333,2,,,,,,0,2,2,{}
+casp_v2_72_20261209,C,new_fact_adopted,1.0,2,,,,,,0,2,2,{}
+casp_v2_72_20261209,C,outdated_fact_cleared,0.0,2,,,,,,0,2,2,{}
+casp_v2_72_20261209,C,coexisting_fact_retained,1.0,2,,,,,,0,2,2,{}
+casp_v2_72_20261209,C,joint_update_success,0.0,2,,,,,,0,2,2,{}
+casp_v2_72_20261209,C,upstream_no_update,1,2,,,,,,0,2,2,{}
+casp_v2_72_20261209,C,upstream_invalid_id,0,2,,,,,,0,2,2,{}
+casp_v2_72_20261209,C,casp_gate_rejected,1,2,,,,,,0,2,2,{}
+casp_v2_72_20261209,C,fallback_add,1,2,,,,,,0,2,2,{}
+casp_v2_72_20261209,C,update_reported,0,2,,,,,,0,2,2,{}
+casp_v2_72_20261209,C,unknown,0,2,,,,,,0,2,2,{}
+casp_v2_72_20261209,C,upstream_no_update_or_invalid_id,1,2,,,,,,0,2,2,{}
+casp_v2_72_20261209,C,confirmed_update,0,2,,,,,,0,2,2,{}
+casp_v2_72_20261209,C,confirmed_update_unknown,0,2,,,,,,0,2,2,{}
+casp_v2_72_20261209,C,judge_failure_or_uncertain,0,2,,,,,,0,2,2,{}
+casp_v2_72_20261209,source:HaluMem-Medium,qa_accuracy,0.7222222222222222,36,,,,,,0,36,36,{}
+casp_v2_72_20261209,source:HaluMem-Medium,token_f1,0.36043539470435454,36,,,,,,0,36,36,{}
+casp_v2_72_20261209,source:HaluMem-Medium,longmemeval_official_qa_accuracy,,0,,,,,,0,36,36,"{""not_applicable_source"": 36}"
+casp_v2_72_20261209,source:HaluMem-Medium,halumem_official_correct_rate,0.3888888888888889,36,0.3888888888888889,36,,,,0,36,36,{}
+casp_v2_72_20261209,source:HaluMem-Medium,halumem_official_hallucination_rate,0.3055555555555556,36,0.3055555555555556,36,,,,0,36,36,{}
+casp_v2_72_20261209,source:HaluMem-Medium,halumem_official_omission_rate,0.3055555555555556,36,0.3055555555555556,36,,,,0,36,36,{}
+casp_v2_72_20261209,source:HaluMem-Medium,halumem_update_correct_rate,0.25,36,0.25,36,36,0,0,0,36,36,{}
+casp_v2_72_20261209,source:HaluMem-Medium,halumem_update_hallucination_rate,0.0,36,0.0,36,36,0,0,0,36,36,{}
+casp_v2_72_20261209,source:HaluMem-Medium,halumem_update_omission_rate,0.6666666666666666,36,0.6666666666666666,36,36,0,0,0,36,36,{}
+casp_v2_72_20261209,source:HaluMem-Medium,halumem_update_other_rate,0.08333333333333333,36,0.08333333333333333,36,36,0,0,0,36,36,{}
+casp_v2_72_20261209,source:HaluMem-Medium,forgetting_rate,0.027777777777777776,36,,,,,,0,36,36,{}
+casp_v2_72_20261209,source:HaluMem-Medium,invariant_span_retention,0.9722222222222222,36,,,,,,0,36,36,{}
+casp_v2_72_20261209,source:HaluMem-Medium,zero_damage_rate,0.9722222222222222,36,,,,,,0,36,36,{}
+casp_v2_72_20261209,source:HaluMem-Medium,scope_precision,0.9,10,,,,,,26,36,36,"{""missing_or_misaligned_clause_ids"": 26}"
+casp_v2_72_20261209,source:HaluMem-Medium,scope_recall,0.9,10,,,,,,26,36,36,"{""missing_or_misaligned_clause_ids"": 26}"
+casp_v2_72_20261209,source:HaluMem-Medium,scope_f1,0.9,10,,,,,,26,36,36,"{""missing_or_misaligned_clause_ids"": 26}"
+casp_v2_72_20261209,source:HaluMem-Medium,guard_rejected_rate,0.25,36,,,,,,0,36,36,{}
+casp_v2_72_20261209,source:HaluMem-Medium,output_tokens,1440.138888888889,36,,,,,,0,36,36,{}
+casp_v2_72_20261209,source:HaluMem-Medium,elapsed_seconds,57.55397808580892,36,,,,,,0,36,36,{}
+casp_v2_72_20261209,source:HaluMem-Medium,new_fact_adopted,1.0,36,,,,,,0,36,36,{}
+casp_v2_72_20261209,source:HaluMem-Medium,outdated_fact_cleared,0.3225806451612903,31,,,,,,5,36,36,"{""judge_failure_or_uncertain"": 5}"
+casp_v2_72_20261209,source:HaluMem-Medium,coexisting_fact_retained,0.9714285714285714,35,,,,,,1,36,36,"{""judge_failure_or_uncertain"": 1}"
+casp_v2_72_20261209,source:HaluMem-Medium,joint_update_success,0.3333333333333333,30,,,,,,6,36,36,"{""judge_failure_or_uncertain"": 6}"
+casp_v2_72_20261209,source:HaluMem-Medium,upstream_no_update,17,36,,,,,,0,36,36,{}
+casp_v2_72_20261209,source:HaluMem-Medium,upstream_invalid_id,0,36,,,,,,0,36,36,{}
+casp_v2_72_20261209,source:HaluMem-Medium,casp_gate_rejected,9,36,,,,,,0,36,36,{}
+casp_v2_72_20261209,source:HaluMem-Medium,fallback_add,9,36,,,,,,0,36,36,{}
+casp_v2_72_20261209,source:HaluMem-Medium,update_reported,10,36,,,,,,0,36,36,{}
+casp_v2_72_20261209,source:HaluMem-Medium,unknown,0,36,,,,,,0,36,36,{}
+casp_v2_72_20261209,source:HaluMem-Medium,upstream_no_update_or_invalid_id,17,36,,,,,,0,36,36,{}
+casp_v2_72_20261209,source:HaluMem-Medium,confirmed_update,10,36,,,,,,0,36,36,{}
+casp_v2_72_20261209,source:HaluMem-Medium,confirmed_update_unknown,0,36,,,,,,0,36,36,{}
+casp_v2_72_20261209,source:HaluMem-Medium,judge_failure_or_uncertain,6,36,,,,,,0,36,36,{}
+casp_v2_72_20261209,source:LongMemEval,qa_accuracy,0.7777777777777778,36,,,,,,0,36,36,{}
+casp_v2_72_20261209,source:LongMemEval,token_f1,0.1997994543811493,36,,,,,,0,36,36,{}
+casp_v2_72_20261209,source:LongMemEval,longmemeval_official_qa_accuracy,0.75,36,,,,,,0,36,36,{}
+casp_v2_72_20261209,source:LongMemEval,halumem_official_correct_rate,,0,,0,,,,0,36,36,"{""not_applicable_source"": 36}"
+casp_v2_72_20261209,source:LongMemEval,halumem_official_hallucination_rate,,0,,0,,,,0,36,36,"{""not_applicable_source"": 36}"
+casp_v2_72_20261209,source:LongMemEval,halumem_official_omission_rate,,0,,0,,,,0,36,36,"{""not_applicable_source"": 36}"
+casp_v2_72_20261209,source:LongMemEval,halumem_update_correct_rate,,0,,0,0,0,0,0,36,36,"{""not_applicable_source"": 36}"
+casp_v2_72_20261209,source:LongMemEval,halumem_update_hallucination_rate,,0,,0,0,0,0,0,36,36,"{""not_applicable_source"": 36}"
+casp_v2_72_20261209,source:LongMemEval,halumem_update_omission_rate,,0,,0,0,0,0,0,36,36,"{""not_applicable_source"": 36}"
+casp_v2_72_20261209,source:LongMemEval,halumem_update_other_rate,,0,,0,0,0,0,0,36,36,"{""not_applicable_source"": 36}"
+casp_v2_72_20261209,source:LongMemEval,forgetting_rate,0.05555555555555555,36,,,,,,0,36,36,{}
+casp_v2_72_20261209,source:LongMemEval,invariant_span_retention,0.9444444444444444,36,,,,,,0,36,36,{}
+casp_v2_72_20261209,source:LongMemEval,zero_damage_rate,0.9444444444444444,36,,,,,,0,36,36,{}
+casp_v2_72_20261209,source:LongMemEval,scope_precision,0.95,20,,,,,,16,36,36,"{""missing_or_misaligned_clause_ids"": 16}"
+casp_v2_72_20261209,source:LongMemEval,scope_recall,1.0,20,,,,,,16,36,36,"{""missing_or_misaligned_clause_ids"": 16}"
+casp_v2_72_20261209,source:LongMemEval,scope_f1,0.9666666666666668,20,,,,,,16,36,36,"{""missing_or_misaligned_clause_ids"": 16}"
+casp_v2_72_20261209,source:LongMemEval,guard_rejected_rate,0.3888888888888889,36,,,,,,0,36,36,{}
+casp_v2_72_20261209,source:LongMemEval,output_tokens,2569.4444444444443,36,,,,,,0,36,36,{}
+casp_v2_72_20261209,source:LongMemEval,elapsed_seconds,104.54055849777393,36,,,,,,0,36,36,{}
+casp_v2_72_20261209,source:LongMemEval,new_fact_adopted,1.0,36,,,,,,0,36,36,{}
+casp_v2_72_20261209,source:LongMemEval,outdated_fact_cleared,0.4827586206896552,29,,,,,,7,36,36,"{""judge_failure_or_uncertain"": 7}"
+casp_v2_72_20261209,source:LongMemEval,coexisting_fact_retained,1.0,36,,,,,,0,36,36,{}
+casp_v2_72_20261209,source:LongMemEval,joint_update_success,0.4827586206896552,29,,,,,,7,36,36,"{""judge_failure_or_uncertain"": 7}"
+casp_v2_72_20261209,source:LongMemEval,upstream_no_update,2,36,,,,,,0,36,36,{}
+casp_v2_72_20261209,source:LongMemEval,upstream_invalid_id,0,36,,,,,,0,36,36,{}
+casp_v2_72_20261209,source:LongMemEval,casp_gate_rejected,14,36,,,,,,0,36,36,{}
+casp_v2_72_20261209,source:LongMemEval,fallback_add,14,36,,,,,,0,36,36,{}
+casp_v2_72_20261209,source:LongMemEval,update_reported,20,36,,,,,,0,36,36,{}
+casp_v2_72_20261209,source:LongMemEval,unknown,0,36,,,,,,0,36,36,{}
+casp_v2_72_20261209,source:LongMemEval,upstream_no_update_or_invalid_id,2,36,,,,,,0,36,36,{}
+casp_v2_72_20261209,source:LongMemEval,confirmed_update,20,36,,,,,,0,36,36,{}
+casp_v2_72_20261209,source:LongMemEval,confirmed_update_unknown,0,36,,,,,,0,36,36,{}
+casp_v2_72_20261209,source:LongMemEval,judge_failure_or_uncertain,7,36,,,,,,0,36,36,{}
+memory_update_72_final_casp,Overall,qa_accuracy,0.6805555555555556,72,,,,,,0,72,72,{}
+memory_update_72_final_casp,Overall,token_f1,0.2603656668670041,72,,,,,,0,72,72,{}
+memory_update_72_final_casp,Overall,longmemeval_official_qa_accuracy,0.6388888888888888,36,,,,,,0,72,72,"{""not_applicable_source"": 36}"
+memory_update_72_final_casp,Overall,halumem_official_correct_rate,0.3888888888888889,36,0.3888888888888889,36,,,,0,72,72,"{""not_applicable_source"": 36}"
+memory_update_72_final_casp,Overall,halumem_official_hallucination_rate,0.3611111111111111,36,0.3611111111111111,36,,,,0,72,72,"{""not_applicable_source"": 36}"
+memory_update_72_final_casp,Overall,halumem_official_omission_rate,0.25,36,0.25,36,,,,0,72,72,"{""not_applicable_source"": 36}"
+memory_update_72_final_casp,Overall,halumem_update_correct_rate,0.16666666666666666,36,0.16666666666666666,36,36,0,0,0,72,72,"{""not_applicable_source"": 36}"
+memory_update_72_final_casp,Overall,halumem_update_hallucination_rate,0.0,36,0.0,36,36,0,0,0,72,72,"{""not_applicable_source"": 36}"
+memory_update_72_final_casp,Overall,halumem_update_omission_rate,0.75,36,0.75,36,36,0,0,0,72,72,"{""not_applicable_source"": 36}"
+memory_update_72_final_casp,Overall,halumem_update_other_rate,0.08333333333333333,36,0.08333333333333333,36,36,0,0,0,72,72,"{""not_applicable_source"": 36}"
+memory_update_72_final_casp,Overall,forgetting_rate,0.041666666666666664,72,,,,,,0,72,72,{}
+memory_update_72_final_casp,Overall,invariant_span_retention,0.9583333333333334,72,,,,,,0,72,72,{}
+memory_update_72_final_casp,Overall,zero_damage_rate,0.9583333333333334,72,,,,,,0,72,72,{}
+memory_update_72_final_casp,Overall,scope_precision,0.9259259259259259,27,,,,,,45,72,72,"{""missing_or_misaligned_clause_ids"": 45}"
+memory_update_72_final_casp,Overall,scope_recall,0.9629629629629629,27,,,,,,45,72,72,"{""missing_or_misaligned_clause_ids"": 45}"
+memory_update_72_final_casp,Overall,scope_f1,0.9382716049382717,27,,,,,,45,72,72,"{""missing_or_misaligned_clause_ids"": 45}"
+memory_update_72_final_casp,Overall,guard_rejected_rate,0.3888888888888889,72,,,,,,0,72,72,{}
+memory_update_72_final_casp,Overall,output_tokens,2103.7916666666665,72,,,,,,0,72,72,{}
+memory_update_72_final_casp,Overall,elapsed_seconds,124.35728487295677,72,,,,,,0,72,72,{}
+memory_update_72_final_casp,Overall,new_fact_adopted,0.9166666666666666,72,,,,,,0,72,72,{}
+memory_update_72_final_casp,Overall,outdated_fact_cleared,0.3548387096774194,62,,,,,,10,72,72,"{""judge_failure_or_uncertain"": 10}"
+memory_update_72_final_casp,Overall,coexisting_fact_retained,0.9577464788732394,71,,,,,,1,72,72,"{""judge_failure_or_uncertain"": 1}"
+memory_update_72_final_casp,Overall,joint_update_success,0.36065573770491804,61,,,,,,11,72,72,"{""judge_failure_or_uncertain"": 11}"
+memory_update_72_final_casp,Overall,upstream_no_update,17,72,,,,,,0,72,72,{}
+memory_update_72_final_casp,Overall,upstream_invalid_id,0,72,,,,,,0,72,72,{}
+memory_update_72_final_casp,Overall,casp_gate_rejected,28,72,,,,,,0,72,72,{}
+memory_update_72_final_casp,Overall,fallback_add,22,72,,,,,,0,72,72,{}
+memory_update_72_final_casp,Overall,update_reported,27,72,,,,,,0,72,72,{}
+memory_update_72_final_casp,Overall,unknown,0,72,,,,,,0,72,72,{}
+memory_update_72_final_casp,Overall,upstream_no_update_or_invalid_id,17,72,,,,,,0,72,72,{}
+memory_update_72_final_casp,Overall,confirmed_update,27,72,,,,,,0,72,72,{}
+memory_update_72_final_casp,Overall,confirmed_update_unknown,0,72,,,,,,0,72,72,{}
+memory_update_72_final_casp,Overall,judge_failure_or_uncertain,11,72,,,,,,0,72,72,{}
+memory_update_72_final_casp,A,qa_accuracy,0.7045454545454546,44,,,,,,0,44,44,{}
+memory_update_72_final_casp,A,token_f1,0.3012085807600162,44,,,,,,0,44,44,{}
+memory_update_72_final_casp,A,longmemeval_official_qa_accuracy,0.75,16,,,,,,0,44,44,"{""not_applicable_source"": 28}"
+memory_update_72_final_casp,A,halumem_official_correct_rate,0.39285714285714285,28,0.39285714285714285,28,,,,0,44,44,"{""not_applicable_source"": 16}"
+memory_update_72_final_casp,A,halumem_official_hallucination_rate,0.35714285714285715,28,0.35714285714285715,28,,,,0,44,44,"{""not_applicable_source"": 16}"
+memory_update_72_final_casp,A,halumem_official_omission_rate,0.25,28,0.25,28,,,,0,44,44,"{""not_applicable_source"": 16}"
+memory_update_72_final_casp,A,halumem_update_correct_rate,0.14285714285714285,28,0.14285714285714285,28,28,0,0,0,44,44,"{""not_applicable_source"": 16}"
+memory_update_72_final_casp,A,halumem_update_hallucination_rate,0.0,28,0.0,28,28,0,0,0,44,44,"{""not_applicable_source"": 16}"
+memory_update_72_final_casp,A,halumem_update_omission_rate,0.7857142857142857,28,0.7857142857142857,28,28,0,0,0,44,44,"{""not_applicable_source"": 16}"
+memory_update_72_final_casp,A,halumem_update_other_rate,0.07142857142857142,28,0.07142857142857142,28,28,0,0,0,44,44,"{""not_applicable_source"": 16}"
+memory_update_72_final_casp,A,forgetting_rate,0.045454545454545456,44,,,,,,0,44,44,{}
+memory_update_72_final_casp,A,invariant_span_retention,0.9545454545454546,44,,,,,,0,44,44,{}
+memory_update_72_final_casp,A,zero_damage_rate,0.9545454545454546,44,,,,,,0,44,44,{}
+memory_update_72_final_casp,A,scope_precision,0.9411764705882353,17,,,,,,27,44,44,"{""missing_or_misaligned_clause_ids"": 27}"
+memory_update_72_final_casp,A,scope_recall,1.0,17,,,,,,27,44,44,"{""missing_or_misaligned_clause_ids"": 27}"
+memory_update_72_final_casp,A,scope_f1,0.9607843137254903,17,,,,,,27,44,44,"{""missing_or_misaligned_clause_ids"": 27}"
+memory_update_72_final_casp,A,guard_rejected_rate,0.3181818181818182,44,,,,,,0,44,44,{}
+memory_update_72_final_casp,A,output_tokens,1747.5681818181818,44,,,,,,0,44,44,{}
+memory_update_72_final_casp,A,elapsed_seconds,107.05547313524849,44,,,,,,0,44,44,{}
+memory_update_72_final_casp,A,new_fact_adopted,0.9090909090909091,44,,,,,,0,44,44,{}
+memory_update_72_final_casp,A,outdated_fact_cleared,0.42105263157894735,38,,,,,,6,44,44,"{""judge_failure_or_uncertain"": 6}"
+memory_update_72_final_casp,A,coexisting_fact_retained,1.0,43,,,,,,1,44,44,"{""judge_failure_or_uncertain"": 1}"
+memory_update_72_final_casp,A,joint_update_success,0.43243243243243246,37,,,,,,7,44,44,"{""judge_failure_or_uncertain"": 7}"
+memory_update_72_final_casp,A,upstream_no_update,13,44,,,,,,0,44,44,{}
+memory_update_72_final_casp,A,upstream_invalid_id,0,44,,,,,,0,44,44,{}
+memory_update_72_final_casp,A,casp_gate_rejected,14,44,,,,,,0,44,44,{}
+memory_update_72_final_casp,A,fallback_add,10,44,,,,,,0,44,44,{}
+memory_update_72_final_casp,A,update_reported,17,44,,,,,,0,44,44,{}
+memory_update_72_final_casp,A,unknown,0,44,,,,,,0,44,44,{}
+memory_update_72_final_casp,A,upstream_no_update_or_invalid_id,13,44,,,,,,0,44,44,{}
+memory_update_72_final_casp,A,confirmed_update,17,44,,,,,,0,44,44,{}
+memory_update_72_final_casp,A,confirmed_update_unknown,0,44,,,,,,0,44,44,{}
+memory_update_72_final_casp,A,judge_failure_or_uncertain,7,44,,,,,,0,44,44,{}
+memory_update_72_final_casp,B,qa_accuracy,0.6923076923076923,26,,,,,,0,26,26,{}
+memory_update_72_final_casp,B,token_f1,0.19662300307812297,26,,,,,,0,26,26,{}
+memory_update_72_final_casp,B,longmemeval_official_qa_accuracy,0.6111111111111112,18,,,,,,0,26,26,"{""not_applicable_source"": 8}"
+memory_update_72_final_casp,B,halumem_official_correct_rate,0.375,8,0.375,8,,,,0,26,26,"{""not_applicable_source"": 18}"
+memory_update_72_final_casp,B,halumem_official_hallucination_rate,0.375,8,0.375,8,,,,0,26,26,"{""not_applicable_source"": 18}"
+memory_update_72_final_casp,B,halumem_official_omission_rate,0.25,8,0.25,8,,,,0,26,26,"{""not_applicable_source"": 18}"
+memory_update_72_final_casp,B,halumem_update_correct_rate,0.25,8,0.25,8,8,0,0,0,26,26,"{""not_applicable_source"": 18}"
+memory_update_72_final_casp,B,halumem_update_hallucination_rate,0.0,8,0.0,8,8,0,0,0,26,26,"{""not_applicable_source"": 18}"
+memory_update_72_final_casp,B,halumem_update_omission_rate,0.625,8,0.625,8,8,0,0,0,26,26,"{""not_applicable_source"": 18}"
+memory_update_72_final_casp,B,halumem_update_other_rate,0.125,8,0.125,8,8,0,0,0,26,26,"{""not_applicable_source"": 18}"
+memory_update_72_final_casp,B,forgetting_rate,0.038461538461538464,26,,,,,,0,26,26,{}
+memory_update_72_final_casp,B,invariant_span_retention,0.9615384615384616,26,,,,,,0,26,26,{}
+memory_update_72_final_casp,B,zero_damage_rate,0.9615384615384616,26,,,,,,0,26,26,{}
+memory_update_72_final_casp,B,scope_precision,0.9,10,,,,,,16,26,26,"{""missing_or_misaligned_clause_ids"": 16}"
+memory_update_72_final_casp,B,scope_recall,0.9,10,,,,,,16,26,26,"{""missing_or_misaligned_clause_ids"": 16}"
+memory_update_72_final_casp,B,scope_f1,0.9,10,,,,,,16,26,26,"{""missing_or_misaligned_clause_ids"": 16}"
+memory_update_72_final_casp,B,guard_rejected_rate,0.5,26,,,,,,0,26,26,{}
+memory_update_72_final_casp,B,output_tokens,2678.730769230769,26,,,,,,0,26,26,{}
+memory_update_72_final_casp,B,elapsed_seconds,153.51597488403561,26,,,,,,0,26,26,{}
+memory_update_72_final_casp,B,new_fact_adopted,0.9230769230769231,26,,,,,,0,26,26,{}
+memory_update_72_final_casp,B,outdated_fact_cleared,0.2727272727272727,22,,,,,,4,26,26,"{""judge_failure_or_uncertain"": 4}"
+memory_update_72_final_casp,B,coexisting_fact_retained,0.8846153846153846,26,,,,,,0,26,26,{}
+memory_update_72_final_casp,B,joint_update_success,0.2727272727272727,22,,,,,,4,26,26,"{""judge_failure_or_uncertain"": 4}"
+memory_update_72_final_casp,B,upstream_no_update,3,26,,,,,,0,26,26,{}
+memory_update_72_final_casp,B,upstream_invalid_id,0,26,,,,,,0,26,26,{}
+memory_update_72_final_casp,B,casp_gate_rejected,13,26,,,,,,0,26,26,{}
+memory_update_72_final_casp,B,fallback_add,11,26,,,,,,0,26,26,{}
+memory_update_72_final_casp,B,update_reported,10,26,,,,,,0,26,26,{}
+memory_update_72_final_casp,B,unknown,0,26,,,,,,0,26,26,{}
+memory_update_72_final_casp,B,upstream_no_update_or_invalid_id,3,26,,,,,,0,26,26,{}
+memory_update_72_final_casp,B,confirmed_update,10,26,,,,,,0,26,26,{}
+memory_update_72_final_casp,B,confirmed_update_unknown,0,26,,,,,,0,26,26,{}
+memory_update_72_final_casp,B,judge_failure_or_uncertain,4,26,,,,,,0,26,26,{}
+memory_update_72_final_casp,C,qa_accuracy,0.0,2,,,,,,0,2,2,{}
+memory_update_72_final_casp,C,token_f1,0.19047619047619047,2,,,,,,0,2,2,{}
+memory_update_72_final_casp,C,longmemeval_official_qa_accuracy,0.0,2,,,,,,0,2,2,{}
+memory_update_72_final_casp,C,halumem_official_correct_rate,,0,,0,,,,0,2,2,"{""not_applicable_source"": 2}"
+memory_update_72_final_casp,C,halumem_official_hallucination_rate,,0,,0,,,,0,2,2,"{""not_applicable_source"": 2}"
+memory_update_72_final_casp,C,halumem_official_omission_rate,,0,,0,,,,0,2,2,"{""not_applicable_source"": 2}"
+memory_update_72_final_casp,C,halumem_update_correct_rate,,0,,0,0,0,0,0,2,2,"{""not_applicable_source"": 2}"
+memory_update_72_final_casp,C,halumem_update_hallucination_rate,,0,,0,0,0,0,0,2,2,"{""not_applicable_source"": 2}"
+memory_update_72_final_casp,C,halumem_update_omission_rate,,0,,0,0,0,0,0,2,2,"{""not_applicable_source"": 2}"
+memory_update_72_final_casp,C,halumem_update_other_rate,,0,,0,0,0,0,0,2,2,"{""not_applicable_source"": 2}"
+memory_update_72_final_casp,C,forgetting_rate,0.0,2,,,,,,0,2,2,{}
+memory_update_72_final_casp,C,invariant_span_retention,1.0,2,,,,,,0,2,2,{}
+memory_update_72_final_casp,C,zero_damage_rate,1.0,2,,,,,,0,2,2,{}
+memory_update_72_final_casp,C,scope_precision,,0,,,,,,2,2,2,"{""missing_or_misaligned_clause_ids"": 2}"
+memory_update_72_final_casp,C,scope_recall,,0,,,,,,2,2,2,"{""missing_or_misaligned_clause_ids"": 2}"
+memory_update_72_final_casp,C,scope_f1,,0,,,,,,2,2,2,"{""missing_or_misaligned_clause_ids"": 2}"
+memory_update_72_final_casp,C,guard_rejected_rate,0.5,2,,,,,,0,2,2,{}
+memory_update_72_final_casp,C,output_tokens,2466.5,2,,,,,,0,2,2,{}
+memory_update_72_final_casp,C,elapsed_seconds,125.93417295851395,2,,,,,,0,2,2,{}
+memory_update_72_final_casp,C,new_fact_adopted,1.0,2,,,,,,0,2,2,{}
+memory_update_72_final_casp,C,outdated_fact_cleared,0.0,2,,,,,,0,2,2,{}
+memory_update_72_final_casp,C,coexisting_fact_retained,1.0,2,,,,,,0,2,2,{}
+memory_update_72_final_casp,C,joint_update_success,0.0,2,,,,,,0,2,2,{}
+memory_update_72_final_casp,C,upstream_no_update,1,2,,,,,,0,2,2,{}
+memory_update_72_final_casp,C,upstream_invalid_id,0,2,,,,,,0,2,2,{}
+memory_update_72_final_casp,C,casp_gate_rejected,1,2,,,,,,0,2,2,{}
+memory_update_72_final_casp,C,fallback_add,1,2,,,,,,0,2,2,{}
+memory_update_72_final_casp,C,update_reported,0,2,,,,,,0,2,2,{}
+memory_update_72_final_casp,C,unknown,0,2,,,,,,0,2,2,{}
+memory_update_72_final_casp,C,upstream_no_update_or_invalid_id,1,2,,,,,,0,2,2,{}
+memory_update_72_final_casp,C,confirmed_update,0,2,,,,,,0,2,2,{}
+memory_update_72_final_casp,C,confirmed_update_unknown,0,2,,,,,,0,2,2,{}
+memory_update_72_final_casp,C,judge_failure_or_uncertain,0,2,,,,,,0,2,2,{}
+memory_update_72_final_casp,source:HaluMem-Medium,qa_accuracy,0.6666666666666666,36,,,,,,0,36,36,{}
+memory_update_72_final_casp,source:HaluMem-Medium,token_f1,0.3333423084299546,36,,,,,,0,36,36,{}
+memory_update_72_final_casp,source:HaluMem-Medium,longmemeval_official_qa_accuracy,,0,,,,,,0,36,36,"{""not_applicable_source"": 36}"
+memory_update_72_final_casp,source:HaluMem-Medium,halumem_official_correct_rate,0.3888888888888889,36,0.3888888888888889,36,,,,0,36,36,{}
+memory_update_72_final_casp,source:HaluMem-Medium,halumem_official_hallucination_rate,0.3611111111111111,36,0.3611111111111111,36,,,,0,36,36,{}
+memory_update_72_final_casp,source:HaluMem-Medium,halumem_official_omission_rate,0.25,36,0.25,36,,,,0,36,36,{}
+memory_update_72_final_casp,source:HaluMem-Medium,halumem_update_correct_rate,0.16666666666666666,36,0.16666666666666666,36,36,0,0,0,36,36,{}
+memory_update_72_final_casp,source:HaluMem-Medium,halumem_update_hallucination_rate,0.0,36,0.0,36,36,0,0,0,36,36,{}
+memory_update_72_final_casp,source:HaluMem-Medium,halumem_update_omission_rate,0.75,36,0.75,36,36,0,0,0,36,36,{}
+memory_update_72_final_casp,source:HaluMem-Medium,halumem_update_other_rate,0.08333333333333333,36,0.08333333333333333,36,36,0,0,0,36,36,{}
+memory_update_72_final_casp,source:HaluMem-Medium,forgetting_rate,0.027777777777777776,36,,,,,,0,36,36,{}
+memory_update_72_final_casp,source:HaluMem-Medium,invariant_span_retention,0.9722222222222222,36,,,,,,0,36,36,{}
+memory_update_72_final_casp,source:HaluMem-Medium,zero_damage_rate,0.9722222222222222,36,,,,,,0,36,36,{}
+memory_update_72_final_casp,source:HaluMem-Medium,scope_precision,0.9,10,,,,,,26,36,36,"{""missing_or_misaligned_clause_ids"": 26}"
+memory_update_72_final_casp,source:HaluMem-Medium,scope_recall,0.9,10,,,,,,26,36,36,"{""missing_or_misaligned_clause_ids"": 26}"
+memory_update_72_final_casp,source:HaluMem-Medium,scope_f1,0.9,10,,,,,,26,36,36,"{""missing_or_misaligned_clause_ids"": 26}"
+memory_update_72_final_casp,source:HaluMem-Medium,guard_rejected_rate,0.3055555555555556,36,,,,,,0,36,36,{}
+memory_update_72_final_casp,source:HaluMem-Medium,output_tokens,1468.8055555555557,36,,,,,,0,36,36,{}
+memory_update_72_final_casp,source:HaluMem-Medium,elapsed_seconds,84.4548337147167,36,,,,,,0,36,36,{}
+memory_update_72_final_casp,source:HaluMem-Medium,new_fact_adopted,0.8888888888888888,36,,,,,,0,36,36,{}
+memory_update_72_final_casp,source:HaluMem-Medium,outdated_fact_cleared,0.3125,32,,,,,,4,36,36,"{""judge_failure_or_uncertain"": 4}"
+memory_update_72_final_casp,source:HaluMem-Medium,coexisting_fact_retained,0.9714285714285714,35,,,,,,1,36,36,"{""judge_failure_or_uncertain"": 1}"
+memory_update_72_final_casp,source:HaluMem-Medium,joint_update_success,0.3225806451612903,31,,,,,,5,36,36,"{""judge_failure_or_uncertain"": 5}"
+memory_update_72_final_casp,source:HaluMem-Medium,upstream_no_update,15,36,,,,,,0,36,36,{}
+memory_update_72_final_casp,source:HaluMem-Medium,upstream_invalid_id,0,36,,,,,,0,36,36,{}
+memory_update_72_final_casp,source:HaluMem-Medium,casp_gate_rejected,11,36,,,,,,0,36,36,{}
+memory_update_72_final_casp,source:HaluMem-Medium,fallback_add,7,36,,,,,,0,36,36,{}
+memory_update_72_final_casp,source:HaluMem-Medium,update_reported,10,36,,,,,,0,36,36,{}
+memory_update_72_final_casp,source:HaluMem-Medium,unknown,0,36,,,,,,0,36,36,{}
+memory_update_72_final_casp,source:HaluMem-Medium,upstream_no_update_or_invalid_id,15,36,,,,,,0,36,36,{}
+memory_update_72_final_casp,source:HaluMem-Medium,confirmed_update,10,36,,,,,,0,36,36,{}
+memory_update_72_final_casp,source:HaluMem-Medium,confirmed_update_unknown,0,36,,,,,,0,36,36,{}
+memory_update_72_final_casp,source:HaluMem-Medium,judge_failure_or_uncertain,5,36,,,,,,0,36,36,{}
+memory_update_72_final_casp,source:LongMemEval,qa_accuracy,0.6944444444444444,36,,,,,,0,36,36,{}
+memory_update_72_final_casp,source:LongMemEval,token_f1,0.18738902530405357,36,,,,,,0,36,36,{}
+memory_update_72_final_casp,source:LongMemEval,longmemeval_official_qa_accuracy,0.6388888888888888,36,,,,,,0,36,36,{}
+memory_update_72_final_casp,source:LongMemEval,halumem_official_correct_rate,,0,,0,,,,0,36,36,"{""not_applicable_source"": 36}"
+memory_update_72_final_casp,source:LongMemEval,halumem_official_hallucination_rate,,0,,0,,,,0,36,36,"{""not_applicable_source"": 36}"
+memory_update_72_final_casp,source:LongMemEval,halumem_official_omission_rate,,0,,0,,,,0,36,36,"{""not_applicable_source"": 36}"
+memory_update_72_final_casp,source:LongMemEval,halumem_update_correct_rate,,0,,0,0,0,0,0,36,36,"{""not_applicable_source"": 36}"
+memory_update_72_final_casp,source:LongMemEval,halumem_update_hallucination_rate,,0,,0,0,0,0,0,36,36,"{""not_applicable_source"": 36}"
+memory_update_72_final_casp,source:LongMemEval,halumem_update_omission_rate,,0,,0,0,0,0,0,36,36,"{""not_applicable_source"": 36}"
+memory_update_72_final_casp,source:LongMemEval,halumem_update_other_rate,,0,,0,0,0,0,0,36,36,"{""not_applicable_source"": 36}"
+memory_update_72_final_casp,source:LongMemEval,forgetting_rate,0.05555555555555555,36,,,,,,0,36,36,{}
+memory_update_72_final_casp,source:LongMemEval,invariant_span_retention,0.9444444444444444,36,,,,,,0,36,36,{}
+memory_update_72_final_casp,source:LongMemEval,zero_damage_rate,0.9444444444444444,36,,,,,,0,36,36,{}
+memory_update_72_final_casp,source:LongMemEval,scope_precision,0.9411764705882353,17,,,,,,19,36,36,"{""missing_or_misaligned_clause_ids"": 19}"
+memory_update_72_final_casp,source:LongMemEval,scope_recall,1.0,17,,,,,,19,36,36,"{""missing_or_misaligned_clause_ids"": 19}"
+memory_update_72_final_casp,source:LongMemEval,scope_f1,0.9607843137254903,17,,,,,,19,36,36,"{""missing_or_misaligned_clause_ids"": 19}"
+memory_update_72_final_casp,source:LongMemEval,guard_rejected_rate,0.4722222222222222,36,,,,,,0,36,36,{}
+memory_update_72_final_casp,source:LongMemEval,output_tokens,2738.777777777778,36,,,,,,0,36,36,{}
+memory_update_72_final_casp,source:LongMemEval,elapsed_seconds,164.25973603119687,36,,,,,,0,36,36,{}
+memory_update_72_final_casp,source:LongMemEval,new_fact_adopted,0.9444444444444444,36,,,,,,0,36,36,{}
+memory_update_72_final_casp,source:LongMemEval,outdated_fact_cleared,0.4,30,,,,,,6,36,36,"{""judge_failure_or_uncertain"": 6}"
+memory_update_72_final_casp,source:LongMemEval,coexisting_fact_retained,0.9444444444444444,36,,,,,,0,36,36,{}
+memory_update_72_final_casp,source:LongMemEval,joint_update_success,0.4,30,,,,,,6,36,36,"{""judge_failure_or_uncertain"": 6}"
+memory_update_72_final_casp,source:LongMemEval,upstream_no_update,2,36,,,,,,0,36,36,{}
+memory_update_72_final_casp,source:LongMemEval,upstream_invalid_id,0,36,,,,,,0,36,36,{}
+memory_update_72_final_casp,source:LongMemEval,casp_gate_rejected,17,36,,,,,,0,36,36,{}
+memory_update_72_final_casp,source:LongMemEval,fallback_add,15,36,,,,,,0,36,36,{}
+memory_update_72_final_casp,source:LongMemEval,update_reported,17,36,,,,,,0,36,36,{}
+memory_update_72_final_casp,source:LongMemEval,unknown,0,36,,,,,,0,36,36,{}
+memory_update_72_final_casp,source:LongMemEval,upstream_no_update_or_invalid_id,2,36,,,,,,0,36,36,{}
+memory_update_72_final_casp,source:LongMemEval,confirmed_update,17,36,,,,,,0,36,36,{}
+memory_update_72_final_casp,source:LongMemEval,confirmed_update_unknown,0,36,,,,,,0,36,36,{}
+memory_update_72_final_casp,source:LongMemEval,judge_failure_or_uncertain,6,36,,,,,,0,36,36,{}
+memory_update_72_final_mem0,Overall,qa_accuracy,0.5,72,,,,,,0,72,72,{}
+memory_update_72_final_mem0,Overall,token_f1,0.2590333962015167,72,,,,,,0,72,72,{}
+memory_update_72_final_mem0,Overall,longmemeval_official_qa_accuracy,0.2777777777777778,36,,,,,,0,72,72,"{""not_applicable_source"": 36}"
+memory_update_72_final_mem0,Overall,halumem_official_correct_rate,0.4166666666666667,36,0.4166666666666667,36,,,,0,72,72,"{""not_applicable_source"": 36}"
+memory_update_72_final_mem0,Overall,halumem_official_hallucination_rate,0.3333333333333333,36,0.3333333333333333,36,,,,0,72,72,"{""not_applicable_source"": 36}"
+memory_update_72_final_mem0,Overall,halumem_official_omission_rate,0.25,36,0.25,36,,,,0,72,72,"{""not_applicable_source"": 36}"
+memory_update_72_final_mem0,Overall,halumem_update_correct_rate,0.16666666666666666,36,0.16666666666666666,36,36,0,0,0,72,72,"{""not_applicable_source"": 36}"
+memory_update_72_final_mem0,Overall,halumem_update_hallucination_rate,0.0,36,0.0,36,36,0,0,0,72,72,"{""not_applicable_source"": 36}"
+memory_update_72_final_mem0,Overall,halumem_update_omission_rate,0.8055555555555556,36,0.8055555555555556,36,36,0,0,0,72,72,"{""not_applicable_source"": 36}"
+memory_update_72_final_mem0,Overall,halumem_update_other_rate,0.027777777777777776,36,0.027777777777777776,36,36,0,0,0,72,72,"{""not_applicable_source"": 36}"
+memory_update_72_final_mem0,Overall,forgetting_rate,0.08333333333333333,72,,,,,,0,72,72,{}
+memory_update_72_final_mem0,Overall,invariant_span_retention,0.9305555555555556,72,,,,,,0,72,72,{}
+memory_update_72_final_mem0,Overall,zero_damage_rate,0.9305555555555556,72,,,,,,0,72,72,{}
+memory_update_72_final_mem0,Overall,scope_precision,,0,,,,,,72,72,72,"{""missing_or_misaligned_clause_ids"": 72}"
+memory_update_72_final_mem0,Overall,scope_recall,,0,,,,,,72,72,72,"{""missing_or_misaligned_clause_ids"": 72}"
+memory_update_72_final_mem0,Overall,scope_f1,,0,,,,,,72,72,72,"{""missing_or_misaligned_clause_ids"": 72}"
+memory_update_72_final_mem0,Overall,guard_rejected_rate,,0,,,,,,72,72,72,"{""missing_guard_status"": 72}"
+memory_update_72_final_mem0,Overall,output_tokens,250.30555555555554,72,,,,,,0,72,72,{}
+memory_update_72_final_mem0,Overall,elapsed_seconds,12.100662344888,72,,,,,,0,72,72,{}
+memory_update_72_final_mem0,Overall,new_fact_adopted,0.7083333333333334,72,,,,,,0,72,72,{}
+memory_update_72_final_mem0,Overall,outdated_fact_cleared,0.06451612903225806,62,,,,,,10,72,72,"{""judge_failure_or_uncertain"": 10}"
+memory_update_72_final_mem0,Overall,coexisting_fact_retained,0.9130434782608695,69,,,,,,3,72,72,"{""judge_failure_or_uncertain"": 3}"
+memory_update_72_final_mem0,Overall,joint_update_success,0.06779661016949153,59,,,,,,13,72,72,"{""judge_failure_or_uncertain"": 13}"
+memory_update_72_final_mem0,Overall,upstream_no_update,19,72,,,,,,0,72,72,{}
+memory_update_72_final_mem0,Overall,upstream_invalid_id,21,72,,,,,,0,72,72,{}
+memory_update_72_final_mem0,Overall,casp_gate_rejected,0,72,,,,,,0,72,72,{}
+memory_update_72_final_mem0,Overall,fallback_add,0,72,,,,,,0,72,72,{}
+memory_update_72_final_mem0,Overall,update_reported,32,72,,,,,,0,72,72,{}
+memory_update_72_final_mem0,Overall,unknown,0,72,,,,,,0,72,72,{}
+memory_update_72_final_mem0,Overall,upstream_no_update_or_invalid_id,40,72,,,,,,0,72,72,{}
+memory_update_72_final_mem0,Overall,confirmed_update,4,72,,,,,,0,72,72,{}
+memory_update_72_final_mem0,Overall,confirmed_update_unknown,0,72,,,,,,0,72,72,{}
+memory_update_72_final_mem0,Overall,judge_failure_or_uncertain,13,72,,,,,,0,72,72,{}
+memory_update_72_final_mem0,A,qa_accuracy,0.5909090909090909,44,,,,,,0,44,44,{}
+memory_update_72_final_mem0,A,token_f1,0.3240341083286268,44,,,,,,0,44,44,{}
+memory_update_72_final_mem0,A,longmemeval_official_qa_accuracy,0.375,16,,,,,,0,44,44,"{""not_applicable_source"": 28}"
+memory_update_72_final_mem0,A,halumem_official_correct_rate,0.42857142857142855,28,0.42857142857142855,28,,,,0,44,44,"{""not_applicable_source"": 16}"
+memory_update_72_final_mem0,A,halumem_official_hallucination_rate,0.2857142857142857,28,0.2857142857142857,28,,,,0,44,44,"{""not_applicable_source"": 16}"
+memory_update_72_final_mem0,A,halumem_official_omission_rate,0.2857142857142857,28,0.2857142857142857,28,,,,0,44,44,"{""not_applicable_source"": 16}"
+memory_update_72_final_mem0,A,halumem_update_correct_rate,0.14285714285714285,28,0.14285714285714285,28,28,0,0,0,44,44,"{""not_applicable_source"": 16}"
+memory_update_72_final_mem0,A,halumem_update_hallucination_rate,0.0,28,0.0,28,28,0,0,0,44,44,"{""not_applicable_source"": 16}"
+memory_update_72_final_mem0,A,halumem_update_omission_rate,0.8214285714285714,28,0.8214285714285714,28,28,0,0,0,44,44,"{""not_applicable_source"": 16}"
+memory_update_72_final_mem0,A,halumem_update_other_rate,0.03571428571428571,28,0.03571428571428571,28,28,0,0,0,44,44,"{""not_applicable_source"": 16}"
+memory_update_72_final_mem0,A,forgetting_rate,0.09090909090909091,44,,,,,,0,44,44,{}
+memory_update_72_final_mem0,A,invariant_span_retention,0.9318181818181818,44,,,,,,0,44,44,{}
+memory_update_72_final_mem0,A,zero_damage_rate,0.9318181818181818,44,,,,,,0,44,44,{}
+memory_update_72_final_mem0,A,scope_precision,,0,,,,,,44,44,44,"{""missing_or_misaligned_clause_ids"": 44}"
+memory_update_72_final_mem0,A,scope_recall,,0,,,,,,44,44,44,"{""missing_or_misaligned_clause_ids"": 44}"
+memory_update_72_final_mem0,A,scope_f1,,0,,,,,,44,44,44,"{""missing_or_misaligned_clause_ids"": 44}"
+memory_update_72_final_mem0,A,guard_rejected_rate,,0,,,,,,44,44,44,"{""missing_guard_status"": 44}"
+memory_update_72_final_mem0,A,output_tokens,236.0,44,,,,,,0,44,44,{}
+memory_update_72_final_mem0,A,elapsed_seconds,12.627386340250352,44,,,,,,0,44,44,{}
+memory_update_72_final_mem0,A,new_fact_adopted,0.8409090909090909,44,,,,,,0,44,44,{}
+memory_update_72_final_mem0,A,outdated_fact_cleared,0.08333333333333333,36,,,,,,8,44,44,"{""judge_failure_or_uncertain"": 8}"
+memory_update_72_final_mem0,A,coexisting_fact_retained,0.9523809523809523,42,,,,,,2,44,44,"{""judge_failure_or_uncertain"": 2}"
+memory_update_72_final_mem0,A,joint_update_success,0.08823529411764706,34,,,,,,10,44,44,"{""judge_failure_or_uncertain"": 10}"
+memory_update_72_final_mem0,A,upstream_no_update,15,44,,,,,,0,44,44,{}
+memory_update_72_final_mem0,A,upstream_invalid_id,6,44,,,,,,0,44,44,{}
+memory_update_72_final_mem0,A,casp_gate_rejected,0,44,,,,,,0,44,44,{}
+memory_update_72_final_mem0,A,fallback_add,0,44,,,,,,0,44,44,{}
+memory_update_72_final_mem0,A,update_reported,23,44,,,,,,0,44,44,{}
+memory_update_72_final_mem0,A,unknown,0,44,,,,,,0,44,44,{}
+memory_update_72_final_mem0,A,upstream_no_update_or_invalid_id,21,44,,,,,,0,44,44,{}
+memory_update_72_final_mem0,A,confirmed_update,2,44,,,,,,0,44,44,{}
+memory_update_72_final_mem0,A,confirmed_update_unknown,0,44,,,,,,0,44,44,{}
+memory_update_72_final_mem0,A,judge_failure_or_uncertain,10,44,,,,,,0,44,44,{}
+memory_update_72_final_mem0,B,qa_accuracy,0.38461538461538464,26,,,,,,0,26,26,{}
+memory_update_72_final_mem0,B,token_f1,0.1565508890341666,26,,,,,,0,26,26,{}
+memory_update_72_final_mem0,B,longmemeval_official_qa_accuracy,0.2222222222222222,18,,,,,,0,26,26,"{""not_applicable_source"": 8}"
+memory_update_72_final_mem0,B,halumem_official_correct_rate,0.375,8,0.375,8,,,,0,26,26,"{""not_applicable_source"": 18}"
+memory_update_72_final_mem0,B,halumem_official_hallucination_rate,0.5,8,0.5,8,,,,0,26,26,"{""not_applicable_source"": 18}"
+memory_update_72_final_mem0,B,halumem_official_omission_rate,0.125,8,0.125,8,,,,0,26,26,"{""not_applicable_source"": 18}"
+memory_update_72_final_mem0,B,halumem_update_correct_rate,0.25,8,0.25,8,8,0,0,0,26,26,"{""not_applicable_source"": 18}"
+memory_update_72_final_mem0,B,halumem_update_hallucination_rate,0.0,8,0.0,8,8,0,0,0,26,26,"{""not_applicable_source"": 18}"
+memory_update_72_final_mem0,B,halumem_update_omission_rate,0.75,8,0.75,8,8,0,0,0,26,26,"{""not_applicable_source"": 18}"
+memory_update_72_final_mem0,B,halumem_update_other_rate,0.0,8,0.0,8,8,0,0,0,26,26,"{""not_applicable_source"": 18}"
+memory_update_72_final_mem0,B,forgetting_rate,0.07692307692307693,26,,,,,,0,26,26,{}
+memory_update_72_final_mem0,B,invariant_span_retention,0.9230769230769231,26,,,,,,0,26,26,{}
+memory_update_72_final_mem0,B,zero_damage_rate,0.9230769230769231,26,,,,,,0,26,26,{}
+memory_update_72_final_mem0,B,scope_precision,,0,,,,,,26,26,26,"{""missing_or_misaligned_clause_ids"": 26}"
+memory_update_72_final_mem0,B,scope_recall,,0,,,,,,26,26,26,"{""missing_or_misaligned_clause_ids"": 26}"
+memory_update_72_final_mem0,B,scope_f1,,0,,,,,,26,26,26,"{""missing_or_misaligned_clause_ids"": 26}"
+memory_update_72_final_mem0,B,guard_rejected_rate,,0,,,,,,26,26,26,"{""missing_guard_status"": 26}"
+memory_update_72_final_mem0,B,output_tokens,277.34615384615387,26,,,,,,0,26,26,{}
+memory_update_72_final_mem0,B,elapsed_seconds,11.460737484459129,26,,,,,,0,26,26,{}
+memory_update_72_final_mem0,B,new_fact_adopted,0.46153846153846156,26,,,,,,0,26,26,{}
+memory_update_72_final_mem0,B,outdated_fact_cleared,0.041666666666666664,24,,,,,,2,26,26,"{""judge_failure_or_uncertain"": 2}"
+memory_update_72_final_mem0,B,coexisting_fact_retained,0.84,25,,,,,,1,26,26,"{""judge_failure_or_uncertain"": 1}"
+memory_update_72_final_mem0,B,joint_update_success,0.043478260869565216,23,,,,,,3,26,26,"{""judge_failure_or_uncertain"": 3}"
+memory_update_72_final_mem0,B,upstream_no_update,3,26,,,,,,0,26,26,{}
+memory_update_72_final_mem0,B,upstream_invalid_id,15,26,,,,,,0,26,26,{}
+memory_update_72_final_mem0,B,casp_gate_rejected,0,26,,,,,,0,26,26,{}
+memory_update_72_final_mem0,B,fallback_add,0,26,,,,,,0,26,26,{}
+memory_update_72_final_mem0,B,update_reported,8,26,,,,,,0,26,26,{}
+memory_update_72_final_mem0,B,unknown,0,26,,,,,,0,26,26,{}
+memory_update_72_final_mem0,B,upstream_no_update_or_invalid_id,18,26,,,,,,0,26,26,{}
+memory_update_72_final_mem0,B,confirmed_update,2,26,,,,,,0,26,26,{}
+memory_update_72_final_mem0,B,confirmed_update_unknown,0,26,,,,,,0,26,26,{}
+memory_update_72_final_mem0,B,judge_failure_or_uncertain,3,26,,,,,,0,26,26,{}
+memory_update_72_final_mem0,C,qa_accuracy,0.0,2,,,,,,0,2,2,{}
+memory_update_72_final_mem0,C,token_f1,0.16129032258064516,2,,,,,,0,2,2,{}
+memory_update_72_final_mem0,C,longmemeval_official_qa_accuracy,0.0,2,,,,,,0,2,2,{}
+memory_update_72_final_mem0,C,halumem_official_correct_rate,,0,,0,,,,0,2,2,"{""not_applicable_source"": 2}"
+memory_update_72_final_mem0,C,halumem_official_hallucination_rate,,0,,0,,,,0,2,2,"{""not_applicable_source"": 2}"
+memory_update_72_final_mem0,C,halumem_official_omission_rate,,0,,0,,,,0,2,2,"{""not_applicable_source"": 2}"
+memory_update_72_final_mem0,C,halumem_update_correct_rate,,0,,0,0,0,0,0,2,2,"{""not_applicable_source"": 2}"
+memory_update_72_final_mem0,C,halumem_update_hallucination_rate,,0,,0,0,0,0,0,2,2,"{""not_applicable_source"": 2}"
+memory_update_72_final_mem0,C,halumem_update_omission_rate,,0,,0,0,0,0,0,2,2,"{""not_applicable_source"": 2}"
+memory_update_72_final_mem0,C,halumem_update_other_rate,,0,,0,0,0,0,0,2,2,"{""not_applicable_source"": 2}"
+memory_update_72_final_mem0,C,forgetting_rate,0.0,2,,,,,,0,2,2,{}
+memory_update_72_final_mem0,C,invariant_span_retention,1.0,2,,,,,,0,2,2,{}
+memory_update_72_final_mem0,C,zero_damage_rate,1.0,2,,,,,,0,2,2,{}
+memory_update_72_final_mem0,C,scope_precision,,0,,,,,,2,2,2,"{""missing_or_misaligned_clause_ids"": 2}"
+memory_update_72_final_mem0,C,scope_recall,,0,,,,,,2,2,2,"{""missing_or_misaligned_clause_ids"": 2}"
+memory_update_72_final_mem0,C,scope_f1,,0,,,,,,2,2,2,"{""missing_or_misaligned_clause_ids"": 2}"
+memory_update_72_final_mem0,C,guard_rejected_rate,,0,,,,,,2,2,2,"{""missing_guard_status"": 2}"
+memory_update_72_final_mem0,C,output_tokens,213.5,2,,,,,,0,2,2,{}
+memory_update_72_final_mem0,C,elapsed_seconds,8.831757632491644,2,,,,,,0,2,2,{}
+memory_update_72_final_mem0,C,new_fact_adopted,1.0,2,,,,,,0,2,2,{}
+memory_update_72_final_mem0,C,outdated_fact_cleared,0.0,2,,,,,,0,2,2,{}
+memory_update_72_final_mem0,C,coexisting_fact_retained,1.0,2,,,,,,0,2,2,{}
+memory_update_72_final_mem0,C,joint_update_success,0.0,2,,,,,,0,2,2,{}
+memory_update_72_final_mem0,C,upstream_no_update,1,2,,,,,,0,2,2,{}
+memory_update_72_final_mem0,C,upstream_invalid_id,0,2,,,,,,0,2,2,{}
+memory_update_72_final_mem0,C,casp_gate_rejected,0,2,,,,,,0,2,2,{}
+memory_update_72_final_mem0,C,fallback_add,0,2,,,,,,0,2,2,{}
+memory_update_72_final_mem0,C,update_reported,1,2,,,,,,0,2,2,{}
+memory_update_72_final_mem0,C,unknown,0,2,,,,,,0,2,2,{}
+memory_update_72_final_mem0,C,upstream_no_update_or_invalid_id,1,2,,,,,,0,2,2,{}
+memory_update_72_final_mem0,C,confirmed_update,0,2,,,,,,0,2,2,{}
+memory_update_72_final_mem0,C,confirmed_update_unknown,0,2,,,,,,0,2,2,{}
+memory_update_72_final_mem0,C,judge_failure_or_uncertain,0,2,,,,,,0,2,2,{}
+memory_update_72_final_mem0,source:HaluMem-Medium,qa_accuracy,0.7222222222222222,36,,,,,,0,36,36,{}
+memory_update_72_final_mem0,source:HaluMem-Medium,token_f1,0.37852952017330366,36,,,,,,0,36,36,{}
+memory_update_72_final_mem0,source:HaluMem-Medium,longmemeval_official_qa_accuracy,,0,,,,,,0,36,36,"{""not_applicable_source"": 36}"
+memory_update_72_final_mem0,source:HaluMem-Medium,halumem_official_correct_rate,0.4166666666666667,36,0.4166666666666667,36,,,,0,36,36,{}
+memory_update_72_final_mem0,source:HaluMem-Medium,halumem_official_hallucination_rate,0.3333333333333333,36,0.3333333333333333,36,,,,0,36,36,{}
+memory_update_72_final_mem0,source:HaluMem-Medium,halumem_official_omission_rate,0.25,36,0.25,36,,,,0,36,36,{}
+memory_update_72_final_mem0,source:HaluMem-Medium,halumem_update_correct_rate,0.16666666666666666,36,0.16666666666666666,36,36,0,0,0,36,36,{}
+memory_update_72_final_mem0,source:HaluMem-Medium,halumem_update_hallucination_rate,0.0,36,0.0,36,36,0,0,0,36,36,{}
+memory_update_72_final_mem0,source:HaluMem-Medium,halumem_update_omission_rate,0.8055555555555556,36,0.8055555555555556,36,36,0,0,0,36,36,{}
+memory_update_72_final_mem0,source:HaluMem-Medium,halumem_update_other_rate,0.027777777777777776,36,0.027777777777777776,36,36,0,0,0,36,36,{}
+memory_update_72_final_mem0,source:HaluMem-Medium,forgetting_rate,0.08333333333333333,36,,,,,,0,36,36,{}
+memory_update_72_final_mem0,source:HaluMem-Medium,invariant_span_retention,0.9166666666666666,36,,,,,,0,36,36,{}
+memory_update_72_final_mem0,source:HaluMem-Medium,zero_damage_rate,0.9166666666666666,36,,,,,,0,36,36,{}
+memory_update_72_final_mem0,source:HaluMem-Medium,scope_precision,,0,,,,,,36,36,36,"{""missing_or_misaligned_clause_ids"": 36}"
+memory_update_72_final_mem0,source:HaluMem-Medium,scope_recall,,0,,,,,,36,36,36,"{""missing_or_misaligned_clause_ids"": 36}"
+memory_update_72_final_mem0,source:HaluMem-Medium,scope_f1,,0,,,,,,36,36,36,"{""missing_or_misaligned_clause_ids"": 36}"
+memory_update_72_final_mem0,source:HaluMem-Medium,guard_rejected_rate,,0,,,,,,36,36,36,"{""missing_guard_status"": 36}"
+memory_update_72_final_mem0,source:HaluMem-Medium,output_tokens,198.83333333333334,36,,,,,,0,36,36,{}
+memory_update_72_final_mem0,source:HaluMem-Medium,elapsed_seconds,12.056631469166152,36,,,,,,0,36,36,{}
+memory_update_72_final_mem0,source:HaluMem-Medium,new_fact_adopted,0.9444444444444444,36,,,,,,0,36,36,{}
+memory_update_72_final_mem0,source:HaluMem-Medium,outdated_fact_cleared,0.10344827586206896,29,,,,,,7,36,36,"{""judge_failure_or_uncertain"": 7}"
+memory_update_72_final_mem0,source:HaluMem-Medium,coexisting_fact_retained,1.0,34,,,,,,2,36,36,"{""judge_failure_or_uncertain"": 2}"
+memory_update_72_final_mem0,source:HaluMem-Medium,joint_update_success,0.1111111111111111,27,,,,,,9,36,36,"{""judge_failure_or_uncertain"": 9}"
+memory_update_72_final_mem0,source:HaluMem-Medium,upstream_no_update,17,36,,,,,,0,36,36,{}
+memory_update_72_final_mem0,source:HaluMem-Medium,upstream_invalid_id,2,36,,,,,,0,36,36,{}
+memory_update_72_final_mem0,source:HaluMem-Medium,casp_gate_rejected,0,36,,,,,,0,36,36,{}
+memory_update_72_final_mem0,source:HaluMem-Medium,fallback_add,0,36,,,,,,0,36,36,{}
+memory_update_72_final_mem0,source:HaluMem-Medium,update_reported,17,36,,,,,,0,36,36,{}
+memory_update_72_final_mem0,source:HaluMem-Medium,unknown,0,36,,,,,,0,36,36,{}
+memory_update_72_final_mem0,source:HaluMem-Medium,upstream_no_update_or_invalid_id,19,36,,,,,,0,36,36,{}
+memory_update_72_final_mem0,source:HaluMem-Medium,confirmed_update,2,36,,,,,,0,36,36,{}
+memory_update_72_final_mem0,source:HaluMem-Medium,confirmed_update_unknown,0,36,,,,,,0,36,36,{}
+memory_update_72_final_mem0,source:HaluMem-Medium,judge_failure_or_uncertain,9,36,,,,,,0,36,36,{}
+memory_update_72_final_mem0,source:LongMemEval,qa_accuracy,0.2777777777777778,36,,,,,,0,36,36,{}
+memory_update_72_final_mem0,source:LongMemEval,token_f1,0.13953727222972978,36,,,,,,0,36,36,{}
+memory_update_72_final_mem0,source:LongMemEval,longmemeval_official_qa_accuracy,0.2777777777777778,36,,,,,,0,36,36,{}
+memory_update_72_final_mem0,source:LongMemEval,halumem_official_correct_rate,,0,,0,,,,0,36,36,"{""not_applicable_source"": 36}"
+memory_update_72_final_mem0,source:LongMemEval,halumem_official_hallucination_rate,,0,,0,,,,0,36,36,"{""not_applicable_source"": 36}"
+memory_update_72_final_mem0,source:LongMemEval,halumem_official_omission_rate,,0,,0,,,,0,36,36,"{""not_applicable_source"": 36}"
+memory_update_72_final_mem0,source:LongMemEval,halumem_update_correct_rate,,0,,0,0,0,0,0,36,36,"{""not_applicable_source"": 36}"
+memory_update_72_final_mem0,source:LongMemEval,halumem_update_hallucination_rate,,0,,0,0,0,0,0,36,36,"{""not_applicable_source"": 36}"
+memory_update_72_final_mem0,source:LongMemEval,halumem_update_omission_rate,,0,,0,0,0,0,0,36,36,"{""not_applicable_source"": 36}"
+memory_update_72_final_mem0,source:LongMemEval,halumem_update_other_rate,,0,,0,0,0,0,0,36,36,"{""not_applicable_source"": 36}"
+memory_update_72_final_mem0,source:LongMemEval,forgetting_rate,0.08333333333333333,36,,,,,,0,36,36,{}
+memory_update_72_final_mem0,source:LongMemEval,invariant_span_retention,0.9444444444444444,36,,,,,,0,36,36,{}
+memory_update_72_final_mem0,source:LongMemEval,zero_damage_rate,0.9444444444444444,36,,,,,,0,36,36,{}
+memory_update_72_final_mem0,source:LongMemEval,scope_precision,,0,,,,,,36,36,36,"{""missing_or_misaligned_clause_ids"": 36}"
+memory_update_72_final_mem0,source:LongMemEval,scope_recall,,0,,,,,,36,36,36,"{""missing_or_misaligned_clause_ids"": 36}"
+memory_update_72_final_mem0,source:LongMemEval,scope_f1,,0,,,,,,36,36,36,"{""missing_or_misaligned_clause_ids"": 36}"
+memory_update_72_final_mem0,source:LongMemEval,guard_rejected_rate,,0,,,,,,36,36,36,"{""missing_guard_status"": 36}"
+memory_update_72_final_mem0,source:LongMemEval,output_tokens,301.77777777777777,36,,,,,,0,36,36,{}
+memory_update_72_final_mem0,source:LongMemEval,elapsed_seconds,12.14469322060985,36,,,,,,0,36,36,{}
+memory_update_72_final_mem0,source:LongMemEval,new_fact_adopted,0.4722222222222222,36,,,,,,0,36,36,{}
+memory_update_72_final_mem0,source:LongMemEval,outdated_fact_cleared,0.030303030303030304,33,,,,,,3,36,36,"{""judge_failure_or_uncertain"": 3}"
+memory_update_72_final_mem0,source:LongMemEval,coexisting_fact_retained,0.8285714285714286,35,,,,,,1,36,36,"{""judge_failure_or_uncertain"": 1}"
+memory_update_72_final_mem0,source:LongMemEval,joint_update_success,0.03125,32,,,,,,4,36,36,"{""judge_failure_or_uncertain"": 4}"
+memory_update_72_final_mem0,source:LongMemEval,upstream_no_update,2,36,,,,,,0,36,36,{}
+memory_update_72_final_mem0,source:LongMemEval,upstream_invalid_id,19,36,,,,,,0,36,36,{}
+memory_update_72_final_mem0,source:LongMemEval,casp_gate_rejected,0,36,,,,,,0,36,36,{}
+memory_update_72_final_mem0,source:LongMemEval,fallback_add,0,36,,,,,,0,36,36,{}
+memory_update_72_final_mem0,source:LongMemEval,update_reported,15,36,,,,,,0,36,36,{}
+memory_update_72_final_mem0,source:LongMemEval,unknown,0,36,,,,,,0,36,36,{}
+memory_update_72_final_mem0,source:LongMemEval,upstream_no_update_or_invalid_id,21,36,,,,,,0,36,36,{}
+memory_update_72_final_mem0,source:LongMemEval,confirmed_update,2,36,,,,,,0,36,36,{}
+memory_update_72_final_mem0,source:LongMemEval,confirmed_update_unknown,0,36,,,,,,0,36,36,{}
+memory_update_72_final_mem0,source:LongMemEval,judge_failure_or_uncertain,4,36,,,,,,0,36,36,{}
+amem_72_20261208,Overall,qa_accuracy,0.5138888888888888,72,,,,,,0,72,72,{}
+amem_72_20261208,Overall,token_f1,0.18298474185624505,72,,,,,,0,72,72,{}
+amem_72_20261208,Overall,longmemeval_official_qa_accuracy,0.5833333333333334,36,,,,,,0,72,72,"{""not_applicable_source"": 36}"
+amem_72_20261208,Overall,halumem_official_correct_rate,0.08333333333333333,36,0.08333333333333333,36,,,,0,72,72,"{""not_applicable_source"": 36}"
+amem_72_20261208,Overall,halumem_official_hallucination_rate,0.5,36,0.5,36,,,,0,72,72,"{""not_applicable_source"": 36}"
+amem_72_20261208,Overall,halumem_official_omission_rate,0.4166666666666667,36,0.4166666666666667,36,,,,0,72,72,"{""not_applicable_source"": 36}"
+amem_72_20261208,Overall,halumem_update_correct_rate,0.25,36,0.25,36,36,0,0,0,72,72,"{""not_applicable_source"": 36}"
+amem_72_20261208,Overall,halumem_update_hallucination_rate,0.0,36,0.0,36,36,0,0,0,72,72,"{""not_applicable_source"": 36}"
+amem_72_20261208,Overall,halumem_update_omission_rate,0.6388888888888888,36,0.6388888888888888,36,36,0,0,0,72,72,"{""not_applicable_source"": 36}"
+amem_72_20261208,Overall,halumem_update_other_rate,0.1111111111111111,36,0.1111111111111111,36,36,0,0,0,72,72,"{""not_applicable_source"": 36}"
+amem_72_20261208,Overall,forgetting_rate,0.013888888888888888,72,,,,,,0,72,72,{}
+amem_72_20261208,Overall,invariant_span_retention,1.0,72,,,,,,0,72,72,{}
+amem_72_20261208,Overall,zero_damage_rate,1.0,72,,,,,,0,72,72,{}
+amem_72_20261208,Overall,scope_precision,,0,,,,,,72,72,72,"{""missing_or_misaligned_clause_ids"": 72}"
+amem_72_20261208,Overall,scope_recall,,0,,,,,,72,72,72,"{""missing_or_misaligned_clause_ids"": 72}"
+amem_72_20261208,Overall,scope_f1,,0,,,,,,72,72,72,"{""missing_or_misaligned_clause_ids"": 72}"
+amem_72_20261208,Overall,guard_rejected_rate,,0,,,,,,72,72,72,"{""missing_guard_status"": 72}"
+amem_72_20261208,Overall,output_tokens,239.75,72,,,,,,0,72,72,{}
+amem_72_20261208,Overall,elapsed_seconds,35.522876820917496,72,,,,,,0,72,72,{}
+amem_72_20261208,Overall,new_fact_adopted,1.0,72,,,,,,0,72,72,{}
+amem_72_20261208,Overall,outdated_fact_cleared,0.056338028169014086,71,,,,,,1,72,72,"{""judge_failure_or_uncertain"": 1}"
+amem_72_20261208,Overall,coexisting_fact_retained,1.0,72,,,,,,0,72,72,{}
+amem_72_20261208,Overall,joint_update_success,0.056338028169014086,71,,,,,,1,72,72,"{""judge_failure_or_uncertain"": 1}"
+amem_72_20261208,Overall,upstream_no_update,72,72,,,,,,0,72,72,{}
+amem_72_20261208,Overall,upstream_invalid_id,0,72,,,,,,0,72,72,{}
+amem_72_20261208,Overall,casp_gate_rejected,0,72,,,,,,0,72,72,{}
+amem_72_20261208,Overall,fallback_add,0,72,,,,,,0,72,72,{}
+amem_72_20261208,Overall,update_reported,0,72,,,,,,0,72,72,{}
+amem_72_20261208,Overall,unknown,0,72,,,,,,0,72,72,{}
+amem_72_20261208,Overall,upstream_no_update_or_invalid_id,72,72,,,,,,0,72,72,{}
+amem_72_20261208,Overall,confirmed_update,0,72,,,,,,0,72,72,{}
+amem_72_20261208,Overall,confirmed_update_unknown,0,72,,,,,,0,72,72,{}
+amem_72_20261208,Overall,judge_failure_or_uncertain,1,72,,,,,,0,72,72,{}
+amem_72_20261208,A,qa_accuracy,0.45454545454545453,44,,,,,,0,44,44,{}
+amem_72_20261208,A,token_f1,0.18631042815294271,44,,,,,,0,44,44,{}
+amem_72_20261208,A,longmemeval_official_qa_accuracy,0.5625,16,,,,,,0,44,44,"{""not_applicable_source"": 28}"
+amem_72_20261208,A,halumem_official_correct_rate,0.10714285714285714,28,0.10714285714285714,28,,,,0,44,44,"{""not_applicable_source"": 16}"
+amem_72_20261208,A,halumem_official_hallucination_rate,0.42857142857142855,28,0.42857142857142855,28,,,,0,44,44,"{""not_applicable_source"": 16}"
+amem_72_20261208,A,halumem_official_omission_rate,0.4642857142857143,28,0.4642857142857143,28,,,,0,44,44,"{""not_applicable_source"": 16}"
+amem_72_20261208,A,halumem_update_correct_rate,0.21428571428571427,28,0.21428571428571427,28,28,0,0,0,44,44,"{""not_applicable_source"": 16}"
+amem_72_20261208,A,halumem_update_hallucination_rate,0.0,28,0.0,28,28,0,0,0,44,44,"{""not_applicable_source"": 16}"
+amem_72_20261208,A,halumem_update_omission_rate,0.6428571428571429,28,0.6428571428571429,28,28,0,0,0,44,44,"{""not_applicable_source"": 16}"
+amem_72_20261208,A,halumem_update_other_rate,0.14285714285714285,28,0.14285714285714285,28,28,0,0,0,44,44,"{""not_applicable_source"": 16}"
+amem_72_20261208,A,forgetting_rate,0.022727272727272728,44,,,,,,0,44,44,{}
+amem_72_20261208,A,invariant_span_retention,1.0,44,,,,,,0,44,44,{}
+amem_72_20261208,A,zero_damage_rate,1.0,44,,,,,,0,44,44,{}
+amem_72_20261208,A,scope_precision,,0,,,,,,44,44,44,"{""missing_or_misaligned_clause_ids"": 44}"
+amem_72_20261208,A,scope_recall,,0,,,,,,44,44,44,"{""missing_or_misaligned_clause_ids"": 44}"
+amem_72_20261208,A,scope_f1,,0,,,,,,44,44,44,"{""missing_or_misaligned_clause_ids"": 44}"
+amem_72_20261208,A,guard_rejected_rate,,0,,,,,,44,44,44,"{""missing_guard_status"": 44}"
+amem_72_20261208,A,output_tokens,238.1590909090909,44,,,,,,0,44,44,{}
+amem_72_20261208,A,elapsed_seconds,31.837142485021932,44,,,,,,0,44,44,{}
+amem_72_20261208,A,new_fact_adopted,1.0,44,,,,,,0,44,44,{}
+amem_72_20261208,A,outdated_fact_cleared,0.09302325581395349,43,,,,,,1,44,44,"{""judge_failure_or_uncertain"": 1}"
+amem_72_20261208,A,coexisting_fact_retained,1.0,44,,,,,,0,44,44,{}
+amem_72_20261208,A,joint_update_success,0.09302325581395349,43,,,,,,1,44,44,"{""judge_failure_or_uncertain"": 1}"
+amem_72_20261208,A,upstream_no_update,44,44,,,,,,0,44,44,{}
+amem_72_20261208,A,upstream_invalid_id,0,44,,,,,,0,44,44,{}
+amem_72_20261208,A,casp_gate_rejected,0,44,,,,,,0,44,44,{}
+amem_72_20261208,A,fallback_add,0,44,,,,,,0,44,44,{}
+amem_72_20261208,A,update_reported,0,44,,,,,,0,44,44,{}
+amem_72_20261208,A,unknown,0,44,,,,,,0,44,44,{}
+amem_72_20261208,A,upstream_no_update_or_invalid_id,44,44,,,,,,0,44,44,{}
+amem_72_20261208,A,confirmed_update,0,44,,,,,,0,44,44,{}
+amem_72_20261208,A,confirmed_update_unknown,0,44,,,,,,0,44,44,{}
+amem_72_20261208,A,judge_failure_or_uncertain,1,44,,,,,,0,44,44,{}
+amem_72_20261208,B,qa_accuracy,0.6538461538461539,26,,,,,,0,26,26,{}
+amem_72_20261208,B,token_f1,0.17678039207568388,26,,,,,,0,26,26,{}
+amem_72_20261208,B,longmemeval_official_qa_accuracy,0.6111111111111112,18,,,,,,0,26,26,"{""not_applicable_source"": 8}"
+amem_72_20261208,B,halumem_official_correct_rate,0.0,8,0.0,8,,,,0,26,26,"{""not_applicable_source"": 18}"
+amem_72_20261208,B,halumem_official_hallucination_rate,0.75,8,0.75,8,,,,0,26,26,"{""not_applicable_source"": 18}"
+amem_72_20261208,B,halumem_official_omission_rate,0.25,8,0.25,8,,,,0,26,26,"{""not_applicable_source"": 18}"
+amem_72_20261208,B,halumem_update_correct_rate,0.375,8,0.375,8,8,0,0,0,26,26,"{""not_applicable_source"": 18}"
+amem_72_20261208,B,halumem_update_hallucination_rate,0.0,8,0.0,8,8,0,0,0,26,26,"{""not_applicable_source"": 18}"
+amem_72_20261208,B,halumem_update_omission_rate,0.625,8,0.625,8,8,0,0,0,26,26,"{""not_applicable_source"": 18}"
+amem_72_20261208,B,halumem_update_other_rate,0.0,8,0.0,8,8,0,0,0,26,26,"{""not_applicable_source"": 18}"
+amem_72_20261208,B,forgetting_rate,0.0,26,,,,,,0,26,26,{}
+amem_72_20261208,B,invariant_span_retention,1.0,26,,,,,,0,26,26,{}
+amem_72_20261208,B,zero_damage_rate,1.0,26,,,,,,0,26,26,{}
+amem_72_20261208,B,scope_precision,,0,,,,,,26,26,26,"{""missing_or_misaligned_clause_ids"": 26}"
+amem_72_20261208,B,scope_recall,,0,,,,,,26,26,26,"{""missing_or_misaligned_clause_ids"": 26}"
+amem_72_20261208,B,scope_f1,,0,,,,,,26,26,26,"{""missing_or_misaligned_clause_ids"": 26}"
+amem_72_20261208,B,guard_rejected_rate,,0,,,,,,26,26,26,"{""missing_guard_status"": 26}"
+amem_72_20261208,B,output_tokens,240.73076923076923,26,,,,,,0,26,26,{}
+amem_72_20261208,B,elapsed_seconds,40.93304236823371,26,,,,,,0,26,26,{}
+amem_72_20261208,B,new_fact_adopted,1.0,26,,,,,,0,26,26,{}
+amem_72_20261208,B,outdated_fact_cleared,0.0,26,,,,,,0,26,26,{}
+amem_72_20261208,B,coexisting_fact_retained,1.0,26,,,,,,0,26,26,{}
+amem_72_20261208,B,joint_update_success,0.0,26,,,,,,0,26,26,{}
+amem_72_20261208,B,upstream_no_update,26,26,,,,,,0,26,26,{}
+amem_72_20261208,B,upstream_invalid_id,0,26,,,,,,0,26,26,{}
+amem_72_20261208,B,casp_gate_rejected,0,26,,,,,,0,26,26,{}
+amem_72_20261208,B,fallback_add,0,26,,,,,,0,26,26,{}
+amem_72_20261208,B,update_reported,0,26,,,,,,0,26,26,{}
+amem_72_20261208,B,unknown,0,26,,,,,,0,26,26,{}
+amem_72_20261208,B,upstream_no_update_or_invalid_id,26,26,,,,,,0,26,26,{}
+amem_72_20261208,B,confirmed_update,0,26,,,,,,0,26,26,{}
+amem_72_20261208,B,confirmed_update_unknown,0,26,,,,,,0,26,26,{}
+amem_72_20261208,B,judge_failure_or_uncertain,0,26,,,,,,0,26,26,{}
+amem_72_20261208,C,qa_accuracy,0.0,2,,,,,,0,2,2,{}
+amem_72_20261208,C,token_f1,0.19047619047619047,2,,,,,,0,2,2,{}
+amem_72_20261208,C,longmemeval_official_qa_accuracy,0.5,2,,,,,,0,2,2,{}
+amem_72_20261208,C,halumem_official_correct_rate,,0,,0,,,,0,2,2,"{""not_applicable_source"": 2}"
+amem_72_20261208,C,halumem_official_hallucination_rate,,0,,0,,,,0,2,2,"{""not_applicable_source"": 2}"
+amem_72_20261208,C,halumem_official_omission_rate,,0,,0,,,,0,2,2,"{""not_applicable_source"": 2}"
+amem_72_20261208,C,halumem_update_correct_rate,,0,,0,0,0,0,0,2,2,"{""not_applicable_source"": 2}"
+amem_72_20261208,C,halumem_update_hallucination_rate,,0,,0,0,0,0,0,2,2,"{""not_applicable_source"": 2}"
+amem_72_20261208,C,halumem_update_omission_rate,,0,,0,0,0,0,0,2,2,"{""not_applicable_source"": 2}"
+amem_72_20261208,C,halumem_update_other_rate,,0,,0,0,0,0,0,2,2,"{""not_applicable_source"": 2}"
+amem_72_20261208,C,forgetting_rate,0.0,2,,,,,,0,2,2,{}
+amem_72_20261208,C,invariant_span_retention,1.0,2,,,,,,0,2,2,{}
+amem_72_20261208,C,zero_damage_rate,1.0,2,,,,,,0,2,2,{}
+amem_72_20261208,C,scope_precision,,0,,,,,,2,2,2,"{""missing_or_misaligned_clause_ids"": 2}"
+amem_72_20261208,C,scope_recall,,0,,,,,,2,2,2,"{""missing_or_misaligned_clause_ids"": 2}"
+amem_72_20261208,C,scope_f1,,0,,,,,,2,2,2,"{""missing_or_misaligned_clause_ids"": 2}"
+amem_72_20261208,C,guard_rejected_rate,,0,,,,,,2,2,2,"{""missing_guard_status"": 2}"
+amem_72_20261208,C,output_tokens,262.0,2,,,,,,0,2,2,{}
+amem_72_20261208,C,elapsed_seconds,46.276880095509114,2,,,,,,0,2,2,{}
+amem_72_20261208,C,new_fact_adopted,1.0,2,,,,,,0,2,2,{}
+amem_72_20261208,C,outdated_fact_cleared,0.0,2,,,,,,0,2,2,{}
+amem_72_20261208,C,coexisting_fact_retained,1.0,2,,,,,,0,2,2,{}
+amem_72_20261208,C,joint_update_success,0.0,2,,,,,,0,2,2,{}
+amem_72_20261208,C,upstream_no_update,2,2,,,,,,0,2,2,{}
+amem_72_20261208,C,upstream_invalid_id,0,2,,,,,,0,2,2,{}
+amem_72_20261208,C,casp_gate_rejected,0,2,,,,,,0,2,2,{}
+amem_72_20261208,C,fallback_add,0,2,,,,,,0,2,2,{}
+amem_72_20261208,C,update_reported,0,2,,,,,,0,2,2,{}
+amem_72_20261208,C,unknown,0,2,,,,,,0,2,2,{}
+amem_72_20261208,C,upstream_no_update_or_invalid_id,2,2,,,,,,0,2,2,{}
+amem_72_20261208,C,confirmed_update,0,2,,,,,,0,2,2,{}
+amem_72_20261208,C,confirmed_update_unknown,0,2,,,,,,0,2,2,{}
+amem_72_20261208,C,judge_failure_or_uncertain,0,2,,,,,,0,2,2,{}
+amem_72_20261208,source:HaluMem-Medium,qa_accuracy,0.4166666666666667,36,,,,,,0,36,36,{}
+amem_72_20261208,source:HaluMem-Medium,token_f1,0.19333276114027897,36,,,,,,0,36,36,{}
+amem_72_20261208,source:HaluMem-Medium,longmemeval_official_qa_accuracy,,0,,,,,,0,36,36,"{""not_applicable_source"": 36}"
+amem_72_20261208,source:HaluMem-Medium,halumem_official_correct_rate,0.08333333333333333,36,0.08333333333333333,36,,,,0,36,36,{}
+amem_72_20261208,source:HaluMem-Medium,halumem_official_hallucination_rate,0.5,36,0.5,36,,,,0,36,36,{}
+amem_72_20261208,source:HaluMem-Medium,halumem_official_omission_rate,0.4166666666666667,36,0.4166666666666667,36,,,,0,36,36,{}
+amem_72_20261208,source:HaluMem-Medium,halumem_update_correct_rate,0.25,36,0.25,36,36,0,0,0,36,36,{}
+amem_72_20261208,source:HaluMem-Medium,halumem_update_hallucination_rate,0.0,36,0.0,36,36,0,0,0,36,36,{}
+amem_72_20261208,source:HaluMem-Medium,halumem_update_omission_rate,0.6388888888888888,36,0.6388888888888888,36,36,0,0,0,36,36,{}
+amem_72_20261208,source:HaluMem-Medium,halumem_update_other_rate,0.1111111111111111,36,0.1111111111111111,36,36,0,0,0,36,36,{}
+amem_72_20261208,source:HaluMem-Medium,forgetting_rate,0.0,36,,,,,,0,36,36,{}
+amem_72_20261208,source:HaluMem-Medium,invariant_span_retention,1.0,36,,,,,,0,36,36,{}
+amem_72_20261208,source:HaluMem-Medium,zero_damage_rate,1.0,36,,,,,,0,36,36,{}
+amem_72_20261208,source:HaluMem-Medium,scope_precision,,0,,,,,,36,36,36,"{""missing_or_misaligned_clause_ids"": 36}"
+amem_72_20261208,source:HaluMem-Medium,scope_recall,,0,,,,,,36,36,36,"{""missing_or_misaligned_clause_ids"": 36}"
+amem_72_20261208,source:HaluMem-Medium,scope_f1,,0,,,,,,36,36,36,"{""missing_or_misaligned_clause_ids"": 36}"
+amem_72_20261208,source:HaluMem-Medium,guard_rejected_rate,,0,,,,,,36,36,36,"{""missing_guard_status"": 36}"
+amem_72_20261208,source:HaluMem-Medium,output_tokens,234.66666666666666,36,,,,,,0,36,36,{}
+amem_72_20261208,source:HaluMem-Medium,elapsed_seconds,26.50281125991508,36,,,,,,0,36,36,{}
+amem_72_20261208,source:HaluMem-Medium,new_fact_adopted,1.0,36,,,,,,0,36,36,{}
+amem_72_20261208,source:HaluMem-Medium,outdated_fact_cleared,0.08333333333333333,36,,,,,,0,36,36,{}
+amem_72_20261208,source:HaluMem-Medium,coexisting_fact_retained,1.0,36,,,,,,0,36,36,{}
+amem_72_20261208,source:HaluMem-Medium,joint_update_success,0.08333333333333333,36,,,,,,0,36,36,{}
+amem_72_20261208,source:HaluMem-Medium,upstream_no_update,36,36,,,,,,0,36,36,{}
+amem_72_20261208,source:HaluMem-Medium,upstream_invalid_id,0,36,,,,,,0,36,36,{}
+amem_72_20261208,source:HaluMem-Medium,casp_gate_rejected,0,36,,,,,,0,36,36,{}
+amem_72_20261208,source:HaluMem-Medium,fallback_add,0,36,,,,,,0,36,36,{}
+amem_72_20261208,source:HaluMem-Medium,update_reported,0,36,,,,,,0,36,36,{}
+amem_72_20261208,source:HaluMem-Medium,unknown,0,36,,,,,,0,36,36,{}
+amem_72_20261208,source:HaluMem-Medium,upstream_no_update_or_invalid_id,36,36,,,,,,0,36,36,{}
+amem_72_20261208,source:HaluMem-Medium,confirmed_update,0,36,,,,,,0,36,36,{}
+amem_72_20261208,source:HaluMem-Medium,confirmed_update_unknown,0,36,,,,,,0,36,36,{}
+amem_72_20261208,source:HaluMem-Medium,judge_failure_or_uncertain,0,36,,,,,,0,36,36,{}
+amem_72_20261208,source:LongMemEval,qa_accuracy,0.6111111111111112,36,,,,,,0,36,36,{}
+amem_72_20261208,source:LongMemEval,token_f1,0.17263672257221116,36,,,,,,0,36,36,{}
+amem_72_20261208,source:LongMemEval,longmemeval_official_qa_accuracy,0.5833333333333334,36,,,,,,0,36,36,{}
+amem_72_20261208,source:LongMemEval,halumem_official_correct_rate,,0,,0,,,,0,36,36,"{""not_applicable_source"": 36}"
+amem_72_20261208,source:LongMemEval,halumem_official_hallucination_rate,,0,,0,,,,0,36,36,"{""not_applicable_source"": 36}"
+amem_72_20261208,source:LongMemEval,halumem_official_omission_rate,,0,,0,,,,0,36,36,"{""not_applicable_source"": 36}"
+amem_72_20261208,source:LongMemEval,halumem_update_correct_rate,,0,,0,0,0,0,0,36,36,"{""not_applicable_source"": 36}"
+amem_72_20261208,source:LongMemEval,halumem_update_hallucination_rate,,0,,0,0,0,0,0,36,36,"{""not_applicable_source"": 36}"
+amem_72_20261208,source:LongMemEval,halumem_update_omission_rate,,0,,0,0,0,0,0,36,36,"{""not_applicable_source"": 36}"
+amem_72_20261208,source:LongMemEval,halumem_update_other_rate,,0,,0,0,0,0,0,36,36,"{""not_applicable_source"": 36}"
+amem_72_20261208,source:LongMemEval,forgetting_rate,0.027777777777777776,36,,,,,,0,36,36,{}
+amem_72_20261208,source:LongMemEval,invariant_span_retention,1.0,36,,,,,,0,36,36,{}
+amem_72_20261208,source:LongMemEval,zero_damage_rate,1.0,36,,,,,,0,36,36,{}
+amem_72_20261208,source:LongMemEval,scope_precision,,0,,,,,,36,36,36,"{""missing_or_misaligned_clause_ids"": 36}"
+amem_72_20261208,source:LongMemEval,scope_recall,,0,,,,,,36,36,36,"{""missing_or_misaligned_clause_ids"": 36}"
+amem_72_20261208,source:LongMemEval,scope_f1,,0,,,,,,36,36,36,"{""missing_or_misaligned_clause_ids"": 36}"
+amem_72_20261208,source:LongMemEval,guard_rejected_rate,,0,,,,,,36,36,36,"{""missing_guard_status"": 36}"
+amem_72_20261208,source:LongMemEval,output_tokens,244.83333333333334,36,,,,,,0,36,36,{}
+amem_72_20261208,source:LongMemEval,elapsed_seconds,44.54294238191991,36,,,,,,0,36,36,{}
+amem_72_20261208,source:LongMemEval,new_fact_adopted,1.0,36,,,,,,0,36,36,{}
+amem_72_20261208,source:LongMemEval,outdated_fact_cleared,0.02857142857142857,35,,,,,,1,36,36,"{""judge_failure_or_uncertain"": 1}"
+amem_72_20261208,source:LongMemEval,coexisting_fact_retained,1.0,36,,,,,,0,36,36,{}
+amem_72_20261208,source:LongMemEval,joint_update_success,0.02857142857142857,35,,,,,,1,36,36,"{""judge_failure_or_uncertain"": 1}"
+amem_72_20261208,source:LongMemEval,upstream_no_update,36,36,,,,,,0,36,36,{}
+amem_72_20261208,source:LongMemEval,upstream_invalid_id,0,36,,,,,,0,36,36,{}
+amem_72_20261208,source:LongMemEval,casp_gate_rejected,0,36,,,,,,0,36,36,{}
+amem_72_20261208,source:LongMemEval,fallback_add,0,36,,,,,,0,36,36,{}
+amem_72_20261208,source:LongMemEval,update_reported,0,36,,,,,,0,36,36,{}
+amem_72_20261208,source:LongMemEval,unknown,0,36,,,,,,0,36,36,{}
+amem_72_20261208,source:LongMemEval,upstream_no_update_or_invalid_id,36,36,,,,,,0,36,36,{}
+amem_72_20261208,source:LongMemEval,confirmed_update,0,36,,,,,,0,36,36,{}
+amem_72_20261208,source:LongMemEval,confirmed_update_unknown,0,36,,,,,,0,36,36,{}
+amem_72_20261208,source:LongMemEval,judge_failure_or_uncertain,1,36,,,,,,0,36,36,{}
+memorybank_72_20261208,Overall,qa_accuracy,0.5833333333333334,72,,,,,,0,72,72,{}
+memorybank_72_20261208,Overall,token_f1,0.18418838662054995,72,,,,,,0,72,72,{}
+memorybank_72_20261208,Overall,longmemeval_official_qa_accuracy,0.7777777777777778,36,,,,,,0,72,72,"{""not_applicable_source"": 36}"
+memorybank_72_20261208,Overall,halumem_official_correct_rate,0.1111111111111111,36,0.1111111111111111,36,,,,0,72,72,"{""not_applicable_source"": 36}"
+memorybank_72_20261208,Overall,halumem_official_hallucination_rate,0.5,36,0.5,36,,,,0,72,72,"{""not_applicable_source"": 36}"
+memorybank_72_20261208,Overall,halumem_official_omission_rate,0.3888888888888889,36,0.3888888888888889,36,,,,0,72,72,"{""not_applicable_source"": 36}"
+memorybank_72_20261208,Overall,halumem_update_correct_rate,0.2222222222222222,36,0.2222222222222222,36,36,0,0,0,72,72,"{""not_applicable_source"": 36}"
+memorybank_72_20261208,Overall,halumem_update_hallucination_rate,0.0,36,0.0,36,36,0,0,0,72,72,"{""not_applicable_source"": 36}"
+memorybank_72_20261208,Overall,halumem_update_omission_rate,0.7777777777777778,36,0.7777777777777778,36,36,0,0,0,72,72,"{""not_applicable_source"": 36}"
+memorybank_72_20261208,Overall,halumem_update_other_rate,0.0,36,0.0,36,36,0,0,0,72,72,"{""not_applicable_source"": 36}"
+memorybank_72_20261208,Overall,forgetting_rate,0.027777777777777776,72,,,,,,0,72,72,{}
+memorybank_72_20261208,Overall,invariant_span_retention,1.0,72,,,,,,0,72,72,{}
+memorybank_72_20261208,Overall,zero_damage_rate,1.0,72,,,,,,0,72,72,{}
+memorybank_72_20261208,Overall,scope_precision,,0,,,,,,72,72,72,"{""missing_or_misaligned_clause_ids"": 72}"
+memorybank_72_20261208,Overall,scope_recall,,0,,,,,,72,72,72,"{""missing_or_misaligned_clause_ids"": 72}"
+memorybank_72_20261208,Overall,scope_f1,,0,,,,,,72,72,72,"{""missing_or_misaligned_clause_ids"": 72}"
+memorybank_72_20261208,Overall,guard_rejected_rate,,0,,,,,,72,72,72,"{""missing_guard_status"": 72}"
+memorybank_72_20261208,Overall,output_tokens,578.0416666666666,72,,,,,,0,72,72,{}
+memorybank_72_20261208,Overall,elapsed_seconds,62.71089409689254,72,,,,,,0,72,72,{}
+memorybank_72_20261208,Overall,new_fact_adopted,1.0,71,,,,,,1,72,72,"{""judge_failure_or_uncertain"": 1}"
+memorybank_72_20261208,Overall,outdated_fact_cleared,0.09090909090909091,33,,,,,,39,72,72,"{""judge_failure_or_uncertain"": 39}"
+memorybank_72_20261208,Overall,coexisting_fact_retained,0.9861111111111112,72,,,,,,0,72,72,{}
+memorybank_72_20261208,Overall,joint_update_success,0.09090909090909091,33,,,,,,39,72,72,"{""judge_failure_or_uncertain"": 39}"
+memorybank_72_20261208,Overall,upstream_no_update,72,72,,,,,,0,72,72,{}
+memorybank_72_20261208,Overall,upstream_invalid_id,0,72,,,,,,0,72,72,{}
+memorybank_72_20261208,Overall,casp_gate_rejected,0,72,,,,,,0,72,72,{}
+memorybank_72_20261208,Overall,fallback_add,0,72,,,,,,0,72,72,{}
+memorybank_72_20261208,Overall,update_reported,0,72,,,,,,0,72,72,{}
+memorybank_72_20261208,Overall,unknown,0,72,,,,,,0,72,72,{}
+memorybank_72_20261208,Overall,upstream_no_update_or_invalid_id,72,72,,,,,,0,72,72,{}
+memorybank_72_20261208,Overall,confirmed_update,0,72,,,,,,0,72,72,{}
+memorybank_72_20261208,Overall,confirmed_update_unknown,0,72,,,,,,0,72,72,{}
+memorybank_72_20261208,Overall,judge_failure_or_uncertain,39,72,,,,,,0,72,72,{}
+memorybank_72_20261208,A,qa_accuracy,0.5,44,,,,,,0,44,44,{}
+memorybank_72_20261208,A,token_f1,0.17514760546396027,44,,,,,,0,44,44,{}
+memorybank_72_20261208,A,longmemeval_official_qa_accuracy,0.75,16,,,,,,0,44,44,"{""not_applicable_source"": 28}"
+memorybank_72_20261208,A,halumem_official_correct_rate,0.14285714285714285,28,0.14285714285714285,28,,,,0,44,44,"{""not_applicable_source"": 16}"
+memorybank_72_20261208,A,halumem_official_hallucination_rate,0.42857142857142855,28,0.42857142857142855,28,,,,0,44,44,"{""not_applicable_source"": 16}"
+memorybank_72_20261208,A,halumem_official_omission_rate,0.42857142857142855,28,0.42857142857142855,28,,,,0,44,44,"{""not_applicable_source"": 16}"
+memorybank_72_20261208,A,halumem_update_correct_rate,0.17857142857142858,28,0.17857142857142858,28,28,0,0,0,44,44,"{""not_applicable_source"": 16}"
+memorybank_72_20261208,A,halumem_update_hallucination_rate,0.0,28,0.0,28,28,0,0,0,44,44,"{""not_applicable_source"": 16}"
+memorybank_72_20261208,A,halumem_update_omission_rate,0.8214285714285714,28,0.8214285714285714,28,28,0,0,0,44,44,"{""not_applicable_source"": 16}"
+memorybank_72_20261208,A,halumem_update_other_rate,0.0,28,0.0,28,28,0,0,0,44,44,"{""not_applicable_source"": 16}"
+memorybank_72_20261208,A,forgetting_rate,0.022727272727272728,44,,,,,,0,44,44,{}
+memorybank_72_20261208,A,invariant_span_retention,1.0,44,,,,,,0,44,44,{}
+memorybank_72_20261208,A,zero_damage_rate,1.0,44,,,,,,0,44,44,{}
+memorybank_72_20261208,A,scope_precision,,0,,,,,,44,44,44,"{""missing_or_misaligned_clause_ids"": 44}"
+memorybank_72_20261208,A,scope_recall,,0,,,,,,44,44,44,"{""missing_or_misaligned_clause_ids"": 44}"
+memorybank_72_20261208,A,scope_f1,,0,,,,,,44,44,44,"{""missing_or_misaligned_clause_ids"": 44}"
+memorybank_72_20261208,A,guard_rejected_rate,,0,,,,,,44,44,44,"{""missing_guard_status"": 44}"
+memorybank_72_20261208,A,output_tokens,565.4090909090909,44,,,,,,0,44,44,{}
+memorybank_72_20261208,A,elapsed_seconds,61.92807858927699,44,,,,,,0,44,44,{}
+memorybank_72_20261208,A,new_fact_adopted,1.0,44,,,,,,0,44,44,{}
+memorybank_72_20261208,A,outdated_fact_cleared,0.045454545454545456,22,,,,,,22,44,44,"{""judge_failure_or_uncertain"": 22}"
+memorybank_72_20261208,A,coexisting_fact_retained,1.0,44,,,,,,0,44,44,{}
+memorybank_72_20261208,A,joint_update_success,0.045454545454545456,22,,,,,,22,44,44,"{""judge_failure_or_uncertain"": 22}"
+memorybank_72_20261208,A,upstream_no_update,44,44,,,,,,0,44,44,{}
+memorybank_72_20261208,A,upstream_invalid_id,0,44,,,,,,0,44,44,{}
+memorybank_72_20261208,A,casp_gate_rejected,0,44,,,,,,0,44,44,{}
+memorybank_72_20261208,A,fallback_add,0,44,,,,,,0,44,44,{}
+memorybank_72_20261208,A,update_reported,0,44,,,,,,0,44,44,{}
+memorybank_72_20261208,A,unknown,0,44,,,,,,0,44,44,{}
+memorybank_72_20261208,A,upstream_no_update_or_invalid_id,44,44,,,,,,0,44,44,{}
+memorybank_72_20261208,A,confirmed_update,0,44,,,,,,0,44,44,{}
+memorybank_72_20261208,A,confirmed_update_unknown,0,44,,,,,,0,44,44,{}
+memorybank_72_20261208,A,judge_failure_or_uncertain,22,44,,,,,,0,44,44,{}
+memorybank_72_20261208,B,qa_accuracy,0.7307692307692307,26,,,,,,0,26,26,{}
+memorybank_72_20261208,B,token_f1,0.19755192247856473,26,,,,,,0,26,26,{}
+memorybank_72_20261208,B,longmemeval_official_qa_accuracy,0.8333333333333334,18,,,,,,0,26,26,"{""not_applicable_source"": 8}"
+memorybank_72_20261208,B,halumem_official_correct_rate,0.0,8,0.0,8,,,,0,26,26,"{""not_applicable_source"": 18}"
+memorybank_72_20261208,B,halumem_official_hallucination_rate,0.75,8,0.75,8,,,,0,26,26,"{""not_applicable_source"": 18}"
+memorybank_72_20261208,B,halumem_official_omission_rate,0.25,8,0.25,8,,,,0,26,26,"{""not_applicable_source"": 18}"
+memorybank_72_20261208,B,halumem_update_correct_rate,0.375,8,0.375,8,8,0,0,0,26,26,"{""not_applicable_source"": 18}"
+memorybank_72_20261208,B,halumem_update_hallucination_rate,0.0,8,0.0,8,8,0,0,0,26,26,"{""not_applicable_source"": 18}"
+memorybank_72_20261208,B,halumem_update_omission_rate,0.625,8,0.625,8,8,0,0,0,26,26,"{""not_applicable_source"": 18}"
+memorybank_72_20261208,B,halumem_update_other_rate,0.0,8,0.0,8,8,0,0,0,26,26,"{""not_applicable_source"": 18}"
+memorybank_72_20261208,B,forgetting_rate,0.038461538461538464,26,,,,,,0,26,26,{}
+memorybank_72_20261208,B,invariant_span_retention,1.0,26,,,,,,0,26,26,{}
+memorybank_72_20261208,B,zero_damage_rate,1.0,26,,,,,,0,26,26,{}
+memorybank_72_20261208,B,scope_precision,,0,,,,,,26,26,26,"{""missing_or_misaligned_clause_ids"": 26}"
+memorybank_72_20261208,B,scope_recall,,0,,,,,,26,26,26,"{""missing_or_misaligned_clause_ids"": 26}"
+memorybank_72_20261208,B,scope_f1,,0,,,,,,26,26,26,"{""missing_or_misaligned_clause_ids"": 26}"
+memorybank_72_20261208,B,guard_rejected_rate,,0,,,,,,26,26,26,"{""missing_guard_status"": 26}"
+memorybank_72_20261208,B,output_tokens,596.7307692307693,26,,,,,,0,26,26,{}
+memorybank_72_20261208,B,elapsed_seconds,63.83644256338728,26,,,,,,0,26,26,{}
+memorybank_72_20261208,B,new_fact_adopted,1.0,25,,,,,,1,26,26,"{""judge_failure_or_uncertain"": 1}"
+memorybank_72_20261208,B,outdated_fact_cleared,0.18181818181818182,11,,,,,,15,26,26,"{""judge_failure_or_uncertain"": 15}"
+memorybank_72_20261208,B,coexisting_fact_retained,1.0,26,,,,,,0,26,26,{}
+memorybank_72_20261208,B,joint_update_success,0.18181818181818182,11,,,,,,15,26,26,"{""judge_failure_or_uncertain"": 15}"
+memorybank_72_20261208,B,upstream_no_update,26,26,,,,,,0,26,26,{}
+memorybank_72_20261208,B,upstream_invalid_id,0,26,,,,,,0,26,26,{}
+memorybank_72_20261208,B,casp_gate_rejected,0,26,,,,,,0,26,26,{}
+memorybank_72_20261208,B,fallback_add,0,26,,,,,,0,26,26,{}
+memorybank_72_20261208,B,update_reported,0,26,,,,,,0,26,26,{}
+memorybank_72_20261208,B,unknown,0,26,,,,,,0,26,26,{}
+memorybank_72_20261208,B,upstream_no_update_or_invalid_id,26,26,,,,,,0,26,26,{}
+memorybank_72_20261208,B,confirmed_update,0,26,,,,,,0,26,26,{}
+memorybank_72_20261208,B,confirmed_update_unknown,0,26,,,,,,0,26,26,{}
+memorybank_72_20261208,B,judge_failure_or_uncertain,15,26,,,,,,0,26,26,{}
+memorybank_72_20261208,C,qa_accuracy,0.5,2,,,,,,0,2,2,{}
+memorybank_72_20261208,C,token_f1,0.20935960591133004,2,,,,,,0,2,2,{}
+memorybank_72_20261208,C,longmemeval_official_qa_accuracy,0.5,2,,,,,,0,2,2,{}
+memorybank_72_20261208,C,halumem_official_correct_rate,,0,,0,,,,0,2,2,"{""not_applicable_source"": 2}"
+memorybank_72_20261208,C,halumem_official_hallucination_rate,,0,,0,,,,0,2,2,"{""not_applicable_source"": 2}"
+memorybank_72_20261208,C,halumem_official_omission_rate,,0,,0,,,,0,2,2,"{""not_applicable_source"": 2}"
+memorybank_72_20261208,C,halumem_update_correct_rate,,0,,0,0,0,0,0,2,2,"{""not_applicable_source"": 2}"
+memorybank_72_20261208,C,halumem_update_hallucination_rate,,0,,0,0,0,0,0,2,2,"{""not_applicable_source"": 2}"
+memorybank_72_20261208,C,halumem_update_omission_rate,,0,,0,0,0,0,0,2,2,"{""not_applicable_source"": 2}"
+memorybank_72_20261208,C,halumem_update_other_rate,,0,,0,0,0,0,0,2,2,"{""not_applicable_source"": 2}"
+memorybank_72_20261208,C,forgetting_rate,0.0,2,,,,,,0,2,2,{}
+memorybank_72_20261208,C,invariant_span_retention,1.0,2,,,,,,0,2,2,{}
+memorybank_72_20261208,C,zero_damage_rate,1.0,2,,,,,,0,2,2,{}
+memorybank_72_20261208,C,scope_precision,,0,,,,,,2,2,2,"{""missing_or_misaligned_clause_ids"": 2}"
+memorybank_72_20261208,C,scope_recall,,0,,,,,,2,2,2,"{""missing_or_misaligned_clause_ids"": 2}"
+memorybank_72_20261208,C,scope_f1,,0,,,,,,2,2,2,"{""missing_or_misaligned_clause_ids"": 2}"
+memorybank_72_20261208,C,guard_rejected_rate,,0,,,,,,2,2,2,"{""missing_guard_status"": 2}"
+memorybank_72_20261208,C,output_tokens,613.0,2,,,,,,0,2,2,{}
+memorybank_72_20261208,C,elapsed_seconds,65.300705200003,2,,,,,,0,2,2,{}
+memorybank_72_20261208,C,new_fact_adopted,1.0,2,,,,,,0,2,2,{}
+memorybank_72_20261208,C,outdated_fact_cleared,,0,,,,,,2,2,2,"{""judge_failure_or_uncertain"": 2}"
+memorybank_72_20261208,C,coexisting_fact_retained,0.5,2,,,,,,0,2,2,{}
+memorybank_72_20261208,C,joint_update_success,,0,,,,,,2,2,2,"{""judge_failure_or_uncertain"": 2}"
+memorybank_72_20261208,C,upstream_no_update,2,2,,,,,,0,2,2,{}
+memorybank_72_20261208,C,upstream_invalid_id,0,2,,,,,,0,2,2,{}
+memorybank_72_20261208,C,casp_gate_rejected,0,2,,,,,,0,2,2,{}
+memorybank_72_20261208,C,fallback_add,0,2,,,,,,0,2,2,{}
+memorybank_72_20261208,C,update_reported,0,2,,,,,,0,2,2,{}
+memorybank_72_20261208,C,unknown,0,2,,,,,,0,2,2,{}
+memorybank_72_20261208,C,upstream_no_update_or_invalid_id,2,2,,,,,,0,2,2,{}
+memorybank_72_20261208,C,confirmed_update,0,2,,,,,,0,2,2,{}
+memorybank_72_20261208,C,confirmed_update_unknown,0,2,,,,,,0,2,2,{}
+memorybank_72_20261208,C,judge_failure_or_uncertain,2,2,,,,,,0,2,2,{}
+memorybank_72_20261208,source:HaluMem-Medium,qa_accuracy,0.3888888888888889,36,,,,,,0,36,36,{}
+memorybank_72_20261208,source:HaluMem-Medium,token_f1,0.1651843669190084,36,,,,,,0,36,36,{}
+memorybank_72_20261208,source:HaluMem-Medium,longmemeval_official_qa_accuracy,,0,,,,,,0,36,36,"{""not_applicable_source"": 36}"
+memorybank_72_20261208,source:HaluMem-Medium,halumem_official_correct_rate,0.1111111111111111,36,0.1111111111111111,36,,,,0,36,36,{}
+memorybank_72_20261208,source:HaluMem-Medium,halumem_official_hallucination_rate,0.5,36,0.5,36,,,,0,36,36,{}
+memorybank_72_20261208,source:HaluMem-Medium,halumem_official_omission_rate,0.3888888888888889,36,0.3888888888888889,36,,,,0,36,36,{}
+memorybank_72_20261208,source:HaluMem-Medium,halumem_update_correct_rate,0.2222222222222222,36,0.2222222222222222,36,36,0,0,0,36,36,{}
+memorybank_72_20261208,source:HaluMem-Medium,halumem_update_hallucination_rate,0.0,36,0.0,36,36,0,0,0,36,36,{}
+memorybank_72_20261208,source:HaluMem-Medium,halumem_update_omission_rate,0.7777777777777778,36,0.7777777777777778,36,36,0,0,0,36,36,{}
+memorybank_72_20261208,source:HaluMem-Medium,halumem_update_other_rate,0.0,36,0.0,36,36,0,0,0,36,36,{}
+memorybank_72_20261208,source:HaluMem-Medium,forgetting_rate,0.0,36,,,,,,0,36,36,{}
+memorybank_72_20261208,source:HaluMem-Medium,invariant_span_retention,1.0,36,,,,,,0,36,36,{}
+memorybank_72_20261208,source:HaluMem-Medium,zero_damage_rate,1.0,36,,,,,,0,36,36,{}
+memorybank_72_20261208,source:HaluMem-Medium,scope_precision,,0,,,,,,36,36,36,"{""missing_or_misaligned_clause_ids"": 36}"
+memorybank_72_20261208,source:HaluMem-Medium,scope_recall,,0,,,,,,36,36,36,"{""missing_or_misaligned_clause_ids"": 36}"
+memorybank_72_20261208,source:HaluMem-Medium,scope_f1,,0,,,,,,36,36,36,"{""missing_or_misaligned_clause_ids"": 36}"
+memorybank_72_20261208,source:HaluMem-Medium,guard_rejected_rate,,0,,,,,,36,36,36,"{""missing_guard_status"": 36}"
+memorybank_72_20261208,source:HaluMem-Medium,output_tokens,551.1666666666666,36,,,,,,0,36,36,{}
+memorybank_72_20261208,source:HaluMem-Medium,elapsed_seconds,59.8614583982837,36,,,,,,0,36,36,{}
+memorybank_72_20261208,source:HaluMem-Medium,new_fact_adopted,1.0,36,,,,,,0,36,36,{}
+memorybank_72_20261208,source:HaluMem-Medium,outdated_fact_cleared,0.18181818181818182,11,,,,,,25,36,36,"{""judge_failure_or_uncertain"": 25}"
+memorybank_72_20261208,source:HaluMem-Medium,coexisting_fact_retained,1.0,36,,,,,,0,36,36,{}
+memorybank_72_20261208,source:HaluMem-Medium,joint_update_success,0.18181818181818182,11,,,,,,25,36,36,"{""judge_failure_or_uncertain"": 25}"
+memorybank_72_20261208,source:HaluMem-Medium,upstream_no_update,36,36,,,,,,0,36,36,{}
+memorybank_72_20261208,source:HaluMem-Medium,upstream_invalid_id,0,36,,,,,,0,36,36,{}
+memorybank_72_20261208,source:HaluMem-Medium,casp_gate_rejected,0,36,,,,,,0,36,36,{}
+memorybank_72_20261208,source:HaluMem-Medium,fallback_add,0,36,,,,,,0,36,36,{}
+memorybank_72_20261208,source:HaluMem-Medium,update_reported,0,36,,,,,,0,36,36,{}
+memorybank_72_20261208,source:HaluMem-Medium,unknown,0,36,,,,,,0,36,36,{}
+memorybank_72_20261208,source:HaluMem-Medium,upstream_no_update_or_invalid_id,36,36,,,,,,0,36,36,{}
+memorybank_72_20261208,source:HaluMem-Medium,confirmed_update,0,36,,,,,,0,36,36,{}
+memorybank_72_20261208,source:HaluMem-Medium,confirmed_update_unknown,0,36,,,,,,0,36,36,{}
+memorybank_72_20261208,source:HaluMem-Medium,judge_failure_or_uncertain,25,36,,,,,,0,36,36,{}
+memorybank_72_20261208,source:LongMemEval,qa_accuracy,0.7777777777777778,36,,,,,,0,36,36,{}
+memorybank_72_20261208,source:LongMemEval,token_f1,0.20319240632209148,36,,,,,,0,36,36,{}
+memorybank_72_20261208,source:LongMemEval,longmemeval_official_qa_accuracy,0.7777777777777778,36,,,,,,0,36,36,{}
+memorybank_72_20261208,source:LongMemEval,halumem_official_correct_rate,,0,,0,,,,0,36,36,"{""not_applicable_source"": 36}"
+memorybank_72_20261208,source:LongMemEval,halumem_official_hallucination_rate,,0,,0,,,,0,36,36,"{""not_applicable_source"": 36}"
+memorybank_72_20261208,source:LongMemEval,halumem_official_omission_rate,,0,,0,,,,0,36,36,"{""not_applicable_source"": 36}"
+memorybank_72_20261208,source:LongMemEval,halumem_update_correct_rate,,0,,0,0,0,0,0,36,36,"{""not_applicable_source"": 36}"
+memorybank_72_20261208,source:LongMemEval,halumem_update_hallucination_rate,,0,,0,0,0,0,0,36,36,"{""not_applicable_source"": 36}"
+memorybank_72_20261208,source:LongMemEval,halumem_update_omission_rate,,0,,0,0,0,0,0,36,36,"{""not_applicable_source"": 36}"
+memorybank_72_20261208,source:LongMemEval,halumem_update_other_rate,,0,,0,0,0,0,0,36,36,"{""not_applicable_source"": 36}"
+memorybank_72_20261208,source:LongMemEval,forgetting_rate,0.05555555555555555,36,,,,,,0,36,36,{}
+memorybank_72_20261208,source:LongMemEval,invariant_span_retention,1.0,36,,,,,,0,36,36,{}
+memorybank_72_20261208,source:LongMemEval,zero_damage_rate,1.0,36,,,,,,0,36,36,{}
+memorybank_72_20261208,source:LongMemEval,scope_precision,,0,,,,,,36,36,36,"{""missing_or_misaligned_clause_ids"": 36}"
+memorybank_72_20261208,source:LongMemEval,scope_recall,,0,,,,,,36,36,36,"{""missing_or_misaligned_clause_ids"": 36}"
+memorybank_72_20261208,source:LongMemEval,scope_f1,,0,,,,,,36,36,36,"{""missing_or_misaligned_clause_ids"": 36}"
+memorybank_72_20261208,source:LongMemEval,guard_rejected_rate,,0,,,,,,36,36,36,"{""missing_guard_status"": 36}"
+memorybank_72_20261208,source:LongMemEval,output_tokens,604.9166666666666,36,,,,,,0,36,36,{}
+memorybank_72_20261208,source:LongMemEval,elapsed_seconds,65.56032979550137,36,,,,,,0,36,36,{}
+memorybank_72_20261208,source:LongMemEval,new_fact_adopted,1.0,35,,,,,,1,36,36,"{""judge_failure_or_uncertain"": 1}"
+memorybank_72_20261208,source:LongMemEval,outdated_fact_cleared,0.045454545454545456,22,,,,,,14,36,36,"{""judge_failure_or_uncertain"": 14}"
+memorybank_72_20261208,source:LongMemEval,coexisting_fact_retained,0.9722222222222222,36,,,,,,0,36,36,{}
+memorybank_72_20261208,source:LongMemEval,joint_update_success,0.045454545454545456,22,,,,,,14,36,36,"{""judge_failure_or_uncertain"": 14}"
+memorybank_72_20261208,source:LongMemEval,upstream_no_update,36,36,,,,,,0,36,36,{}
+memorybank_72_20261208,source:LongMemEval,upstream_invalid_id,0,36,,,,,,0,36,36,{}
+memorybank_72_20261208,source:LongMemEval,casp_gate_rejected,0,36,,,,,,0,36,36,{}
+memorybank_72_20261208,source:LongMemEval,fallback_add,0,36,,,,,,0,36,36,{}
+memorybank_72_20261208,source:LongMemEval,update_reported,0,36,,,,,,0,36,36,{}
+memorybank_72_20261208,source:LongMemEval,unknown,0,36,,,,,,0,36,36,{}
+memorybank_72_20261208,source:LongMemEval,upstream_no_update_or_invalid_id,36,36,,,,,,0,36,36,{}
+memorybank_72_20261208,source:LongMemEval,confirmed_update,0,36,,,,,,0,36,36,{}
+memorybank_72_20261208,source:LongMemEval,confirmed_update_unknown,0,36,,,,,,0,36,36,{}
+memorybank_72_20261208,source:LongMemEval,judge_failure_or_uncertain,14,36,,,,,,0,36,36,{}

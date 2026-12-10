@@ -1,0 +1,55 @@
+{
+  "adapter_version": "memorybank-adapted-v1",
+  "user_id": "bench-5f2d53a0a8394a48ad51fe1b571834a7",
+  "logical_date": "2026-12-09",
+  "records": [
+    {
+      "id": "caa186b982c04b208cd1407694aaad76",
+      "memory": "The user used a coffee-to-water ratio of 1 tablespoon of coffee for every 6 ounces of water in their French press. The user experimented with citrus notes in their coffee.",
+      "kind": "history",
+      "timestamp": "2026-12-09",
+      "memory_strength": 5,
+      "last_recall_date": "2026-12-09"
+    },
+    {
+      "id": "3a82c15e9ef846eda56a324b6075d585",
+      "memory": "I'm thinking of trying out a new tea blend this weekend. Do you have any recommendations for a relaxing tea that's similar to chamomile? By the way, I'm planning to brew a fresh pot of coffee in the morning, and I'm feeling excited to use my new beans - I've got my French press ratio down to a science: 1 tablespoon of coffee for every 5 ounces of water.",
+      "kind": "history",
+      "timestamp": "2026-12-09",
+      "memory_strength": 4,
+      "last_recall_date": "2026-12-09"
+    },
+    {
+      "id": "74ff509ba3fc49beb390c2d70f5359a8",
+      "memory": "**Summary of the Dialogue:**\n\n- **Coffee Brewing:** The user uses a coffee-to-water ratio of 1 tablespoon of coffee per 5–6 ounces of water in a French press, indicating they have refined their brewing method.\n- **Flavor Experimentation:** The user experiments with citrus notes in their coffee, suggesting a desire to explore different flavor profiles.\n- **Tea Interest:** The user is interested in trying a relaxing tea similar to chamomile, indicating a preference for calming beverages.\n- **Upcoming Coffee Experience:** The user plans to brew a fresh pot of coffee with new beans, showing enthusiasm and a routine established around coffee preparation.",
+      "kind": "summary",
+      "timestamp": "2026-12-09",
+      "memory_strength": 1,
+      "last_recall_date": "2026-12-09"
+    },
+    {
+      "id": "2c25b3928e2f458ca93a529231160913",
+      "memory": "**Summary of User's Personality Traits and Emotions:**\n\n**Personality Traits:**\n- **Curious and Experimenting:** The user enjoys experimenting with coffee and tea, indicating a curious and adventurous nature.\n- **Organized and Detail-Oriented:** The user has refined their coffee brewing ratio to a \"science,\" suggesting a methodical and detail-oriented approach.\n- **Creative and Open-Minded:** The user is open to trying new tea blends and experimenting with citrus notes in coffee, showing creativity and openness to new experiences.\n- **Enthusiastic and Passionate:** The user expresses excitement about using new beans and brewing coffee, indicating a genuine passion for coffee and tea.\n\n**Emotions:**\n- **Excited and Enthusiastic:** The user is excited about brewing coffee and trying new tea blends, showing a positive and enthusiastic mood.\n- **Curious and Engaged:** The user is actively seeking recommendations and is engaged in the conversation, showing interest and curiosity.\n- **Relaxed and Calm:** The user is looking for a \"relaxing tea\" similar to chamomile, indicating a desire for calm and relaxation.\n\n**AI's Response Strategy:**\n\n1. **Acknowledge Enthusiasm:** Recognize the user's excitement and passion for coffee and tea to build rapport.\n2. **Offer Personalized Recommendations:** Provide tea recommendations that align with the user's interest in relaxation and similarity to chamomile.\n3. **Encourage Experimentation:** Support the user's curiosity by suggesting ways to experiment with flavors and brewing methods.\n4. **Maintain a Supportive and Friendly Tone:** Keep the conversation engaging and encouraging, fostering a sense of community and shared interest.\n5. **Ask Open-Ended Questions:** Invite the user to share more about their preferences or experiences to deepen the conversation and provide more tailored advice.",
+      "kind": "personality",
+      "timestamp": "2026-12-09",
+      "memory_strength": 1,
+      "last_recall_date": "2026-12-09"
+    },
+    {
+      "id": "4680573e446842ea8e4879fa75b1c819",
+      "memory": "On December 9, 2026, the user discusses their refined coffee brewing method using a 1:5–6 coffee-to-water ratio in a French press, experimentation with citrus-flavored coffee, interest in calming teas like chamomile, and plans to brew a fresh coffee with new beans.",
+      "kind": "overall_history",
+      "timestamp": "2026-12-09",
+      "memory_strength": 1,
+      "last_recall_date": "2026-12-09"
+    },
+    {
+      "id": "4f0db579a36e4dc6bf478ad41eb9fee3",
+      "memory": "The user is curious, organized, creative, and enthusiastic about coffee and tea, with a calm and relaxed demeanor. The AI should acknowledge their passion, offer personalized recommendations, encourage experimentation, maintain a friendly tone, and ask open-ended questions to engage and support them.",
+      "kind": "overall_personality",
+      "timestamp": "2026-12-09",
+      "memory_strength": 1,
+      "last_recall_date": "2026-12-09"
+    }
+  ]
+}

@@ -1,0 +1,55 @@
+{
+  "adapter_version": "memorybank-adapted-v1",
+  "user_id": "bench-f4056b42711543b39a9633415164f7ac",
+  "logical_date": "2026-12-09",
+  "records": [
+    {
+      "id": "1cae5fa2ab3b42f480e8aadff297f22a",
+      "memory": "Sarah Garcia's physical health status was 'Optimized'. Sarah Garcia's name is Sarah Garcia.",
+      "kind": "history",
+      "timestamp": "2026-12-09",
+      "memory_strength": 6,
+      "last_recall_date": "2026-12-09"
+    },
+    {
+      "id": "401010835f8b4be8a2447514f70ec87c",
+      "memory": "Yes, the improvements in my physical health have been significant. I've reached a 'Peak' status now, and my mental health feels 'Focused and Energized'. It's amazing how much clarity this brings to my career path.",
+      "kind": "history",
+      "timestamp": "2026-12-09",
+      "memory_strength": 5,
+      "last_recall_date": "2026-12-09"
+    },
+    {
+      "id": "3b74e133ec744fff807caad4e3787035",
+      "memory": "**Summary of the Dialogue:**\n\n- **User Update:** Sarah Garcia has improved her physical health to \"Optimized\" status and has reached \"Peak\" status.  \n- **Mental Health Improvement:** She reports feeling \"Focused and Energized,\" which has enhanced her career clarity and overall well-being.  \n- **Key Themes:** Health optimization, mental clarity, and career impact.",
+      "kind": "summary",
+      "timestamp": "2026-12-09",
+      "memory_strength": 1,
+      "last_recall_date": "2026-12-09"
+    },
+    {
+      "id": "17db05e66a5647379b4ea189ff296151",
+      "memory": "**Summary of User's Personality Traits and Emotions:**\n\n**Personality Traits:**\n- **Achievement-Oriented:** The user is focused on improving their physical and mental health, which suggests a strong drive for self-improvement and success.\n- **Self-Aware:** They are conscious of their health status and how it impacts their career, indicating a level of introspection and self-regulation.\n- **Positive and Motivated:** The user expresses satisfaction with their progress, showing a positive outlook and motivation to continue improving.\n- **Goal-Driven:** The mention of career clarity suggests a clear sense of purpose and direction.\n\n**Emotions:**\n- **Proud and Satisfied:** The user seems proud of their achievements and satisfied with the results.\n- **Energetic and Focused:** They express feeling \"focused and energized,\" indicating a positive emotional state.\n- **Hopeful:** The user seems hopeful about their future career path, showing optimism and confidence.\n\n**AI's Response Strategy:**\n- **Acknowledge Achievements:** Recognize and validate the user's progress to reinforce their positive emotions.\n- **Encourage Continued Growth:** Offer support and motivation to maintain their current momentum.\n- **Provide Emotional Support:** Offer reassurance and encouragement to help the user stay focused and energized.\n- **Ask Open-Ended Questions:** Invite the user to reflect further on their goals and how they plan to continue growing, which can deepen the conversation and provide more insight into their motivations.",
+      "kind": "personality",
+      "timestamp": "2026-12-09",
+      "memory_strength": 1,
+      "last_recall_date": "2026-12-09"
+    },
+    {
+      "id": "18c5e174945b4cf5aa6f10d1c34b3923",
+      "memory": "On December 9, 2026, Sarah Garcia achieved \"Optimized\" and \"Peak\" physical health, leading to improved mental clarity and energy, which positively impacted her career and overall well-being. Key themes include health optimization, mental clarity, and career impact.",
+      "kind": "overall_history",
+      "timestamp": "2026-12-09",
+      "memory_strength": 1,
+      "last_recall_date": "2026-12-09"
+    },
+    {
+      "id": "49ddc91eb90f47639db0ea854106590a",
+      "memory": "The user is achievement-oriented, self-aware, positive, and goal-driven, with emotions of pride, satisfaction, and hope. The AI should acknowledge their achievements, encourage continued growth, provide emotional support, and ask open-ended questions to foster reflection and motivation.",
+      "kind": "overall_personality",
+      "timestamp": "2026-12-09",
+      "memory_strength": 1,
+      "last_recall_date": "2026-12-09"
+    }
+  ]
+}

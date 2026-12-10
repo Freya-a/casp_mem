@@ -1,0 +1,55 @@
+{
+  "adapter_version": "memorybank-adapted-v1",
+  "user_id": "bench-1546acfaed5642c0b5e0c096ff5824bf",
+  "logical_date": "2026-12-09",
+  "records": [
+    {
+      "id": "4e255e21a0ab4eec8836f6f25ab0cddb",
+      "memory": "The user's marathon target time was 4 hours and 10 minutes. The user completed a charity cycling event called \"Pedal for a Purpose\" in February, where they completed 30 miles in 2 hours and 15 minutes.",
+      "kind": "history",
+      "timestamp": "2026-12-09",
+      "memory_strength": 5,
+      "last_recall_date": "2026-12-09"
+    },
+    {
+      "id": "033f292e9b1e46a4b73590941a20cd97",
+      "memory": "I'm planning to travel to a new city for a work trip and I was wondering if you could recommend some good running routes in the area. By the way, I just completed my first full marathon in 4h 22min, so I'm looking for routes that can help me keep my endurance up while I'm away.",
+      "kind": "history",
+      "timestamp": "2026-12-09",
+      "memory_strength": 4,
+      "last_recall_date": "2026-12-09"
+    },
+    {
+      "id": "9af66e771a2346f9b0456c90d4c66d6b",
+      "memory": "**Summary of the Dialogue:**\n\n- **Marathon Achievement:** The user completed their first full marathon in 4 hours and 22 minutes.  \n- **Charity Cycling Event:** In February, the user participated in a charity cycling event called \"Pedal for a Purpose,\" completing 30 miles in 2 hours and 15 minutes.  \n- **Work Trip Inquiry:** The user is planning a work trip to a new city and is seeking recommendations for running routes to maintain their endurance.",
+      "kind": "summary",
+      "timestamp": "2026-12-09",
+      "memory_strength": 1,
+      "last_recall_date": "2026-12-09"
+    },
+    {
+      "id": "5e6934ad9c834add9581eb3cdd9b5db6",
+      "memory": "**Summary of User's Personality Traits and Emotions:**\n\n**Personality Traits:**\n- **Goal-Oriented:** The user has clear fitness goals, such as completing a marathon and participating in charity events.\n- **Disciplined:** They maintain a consistent exercise routine, as evidenced by their participation in both a marathon and a charity cycling event.\n- **Adventurous:** The user is open to new experiences, such as traveling for work and seeking out new running routes in unfamiliar cities.\n- **Ambitious:** They are continuously pushing themselves to improve, as seen in their marathon time and participation in endurance events.\n- **Community-Oriented:** Their involvement in a charity cycling event suggests a desire to contribute to a cause beyond personal achievement.\n\n**Emotions:**\n- **Confident:** The user is proud of their marathon completion and is seeking ways to maintain their endurance.\n- **Curious:** They are interested in new running routes and are open to suggestions.\n- **Motivated:** They are looking for ways to stay active and improve their performance.\n- **Positive:** The user’s tone is upbeat and enthusiastic about their fitness journey.\n\n**AI's Response Strategy:**\n- **Encourage and Support:** Acknowledge the user’s achievements and express enthusiasm for their goals.\n- **Provide Practical Suggestions:** Offer specific running route recommendations that align with their endurance goals.\n- **Ask Follow-Up Questions:** Inquire about the specific city and the user’s preferred running conditions (e.g., terrain, distance) to tailor the suggestions.\n- **Maintain a Friendly and Motivational Tone:** Keep the conversation positive and inspiring to reinforce the user’s confidence and motivation.",
+      "kind": "personality",
+      "timestamp": "2026-12-09",
+      "memory_strength": 1,
+      "last_recall_date": "2026-12-09"
+    },
+    {
+      "id": "bb3af1cf37f048d3a73f90e7a3917d22",
+      "memory": "On December 9, 2026, the user achieved their first full marathon in 4:22, participated in a charity cycling event (\"Pedal for a Purpose\") covering 30 miles in 2:15, and is seeking running route recommendations for an upcoming work trip.",
+      "kind": "overall_history",
+      "timestamp": "2026-12-09",
+      "memory_strength": 1,
+      "last_recall_date": "2026-12-09"
+    },
+    {
+      "id": "24c293d177744f1fbc5faabb1765a430",
+      "memory": "The user is goal-oriented, disciplined, adventurous, ambitious, and community-oriented, with a confident, curious, motivated, and positive attitude. The AI should respond by encouraging and supporting the user, offering practical suggestions, asking follow-up questions, and maintaining a friendly, motivational tone.",
+      "kind": "overall_personality",
+      "timestamp": "2026-12-09",
+      "memory_strength": 1,
+      "last_recall_date": "2026-12-09"
+    }
+  ]
+}

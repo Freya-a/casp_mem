@@ -1,0 +1,12 @@
+{"stage": "waiting_to_start_8b", "time": "2026-12-10T17:18:34+0800", "total": 72}
+{"stage": "starting_8b", "time": "2026-12-10T17:18:34+0800", "total": 72}
+{"stage": "running_casp", "time": "2026-12-10T17:18:53+0800", "total": 72, "server_pid": 33383}
+{"stage": "casp_pass_finished", "time": "2026-12-10T19:03:25+0800", "completed": 72, "total": 72, "attempt": 1, "exit_code": 0, "incomplete_ids": [], "outcomes": {"success": 72}}
+{"stage": "stopping_8b", "time": "2026-12-10T19:03:25+0800", "completed": 72, "total": 72}
+{"stage": "recovering_halumem_retrieval", "time": "2026-12-10T19:03:25+0800", "completed": 72, "total": 72}
+{"stage": "waiting_to_start_32b", "time": "2026-12-10T19:04:07+0800", "completed": 72, "total": 72}
+{"stage": "starting_32b", "time": "2026-12-10T19:04:07+0800", "completed": 72, "total": 72}
+{"stage": "evaluating_32b", "time": "2026-12-10T19:04:46+0800", "completed": 72, "total": 72, "server_pid": 183480}
+{"stage": "stopping_32b", "time": "2026-12-10T19:23:31+0800", "completed": 72, "total": 72}
+{"stage": "generating_comparison", "time": "2026-12-10T19:23:33+0800", "completed": 72, "total": 72}
+{"stage": "complete", "time": "2026-12-10T19:23:33+0800", "completed": 72, "total": 72, "prediction_exit_code": 0, "outcomes": {"success": 72}}

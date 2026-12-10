@@ -1,0 +1,16 @@
+Loading model
+Loading weights:   0%|          | 0/399 [00:00<?, ?it/s]Loading weights: 100%|██████████| 399/399 [00:00<00:00, 11341.41it/s]
+RUNTIME_METADATA {"attention_implementation": "sdpa", "flash_sdp_enabled": true, "memory_efficient_sdp_enabled": true, "math_sdp_enabled": true, "gpu_name": "NVIDIA GeForce RTX 3090 Ti", "torch_threads": 4, "torch_version": "2.7.1+cu118", "torch_cuda_version": "11.8", "transformers_version": "5.20.2"}
+READY 127.0.0.1:18889
+127.0.0.1 - - [10/Dec/2026 11:04:17] "GET /v1/models HTTP/1.1" 200 -
+127.0.0.1 - - [10/Dec/2026 11:04:29] "POST /v1/chat/completions HTTP/1.1" 200 -
+127.0.0.1 - - [10/Dec/2026 11:04:37] "POST /v1/chat/completions HTTP/1.1" 200 -
+127.0.0.1 - - [10/Dec/2026 11:04:46] "POST /v1/chat/completions HTTP/1.1" 200 -
+127.0.0.1 - - [10/Dec/2026 11:04:48] "POST /v1/chat/completions HTTP/1.1" 200 -
+127.0.0.1 - - [10/Dec/2026 11:04:49] "POST /v1/chat/completions HTTP/1.1" 200 -
+127.0.0.1 - - [10/Dec/2026 11:04:51] "POST /v1/chat/completions HTTP/1.1" 200 -
+127.0.0.1 - - [10/Dec/2026 11:05:05] "POST /v1/chat/completions HTTP/1.1" 200 -
+127.0.0.1 - - [10/Dec/2026 11:05:11] "POST /v1/chat/completions HTTP/1.1" 200 -
+127.0.0.1 - - [10/Dec/2026 11:05:19] "POST /v1/chat/completions HTTP/1.1" 200 -
+127.0.0.1 - - [10/Dec/2026 11:05:21] "POST /v1/chat/completions HTTP/1.1" 200 -
+127.0.0.1 - - [10/Dec/2026 11:05:25] "POST /v1/chat/completions HTTP/1.1" 200 -

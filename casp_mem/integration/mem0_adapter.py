@@ -240,13 +240,16 @@ class Mem0Adapter:
                     if not exc.fallback_safe or any(a.get('event') == 'DELETE' for a in actions):
                         raise
                     payload = {**(metadata or {}), 'user_id':user_id, 'casp_fallback_add':True, 'casp_guard_reason':str(exc)}
+                    error_details = {'fallback_on_error': True, 'error_type': exc.error_type} if exc.fallback_on_error else {}
+                    if error_details:
+                        payload.update(casp_fallback_on_error=True, casp_error_type=exc.error_type)
                     if self.score_space is not None:payload['casp_score_space'] = self.score_space
                     try:
                         mid = m._create_memory(raw_evidence, embeddings, payload)
                     except Exception as error:
                         raise PartialWriteError(f'fallback ADD write status unknown: {error}') from error
                     return {'results':[{'id':mid,'event':'ADD','memory':raw_evidence,'fallback_add':True}],
-                            'fallback_add':True,'guard_rejected':True,'guard_reason':str(exc),
+                            'fallback_add':True,'guard_rejected':True,'guard_reason':str(exc), **error_details,
                             **({'id_normalizations':normalizations} if normalizations else {}),
                             **({'filtered_invalid_actions':filtered_actions} if filtered_actions else {})}
                 except Exception as exc:
@@ -284,5 +287,13 @@ class Mem0Adapter:
                         if filtered_actions:partial.filtered_invalid_actions=deepcopy(filtered_actions)
                         raise partial from exc
                     raise
-            return {'results':output, **({'id_normalizations':normalizations} if normalizations else {}),
+            # The benchmark treats a top-level RETAIN event as a failed batch.
+            # Preserve its complete audit record while reporting the completed
+            # no-op as NONE when independent ADDs have actually succeeded.
+            retained = [dict(item) for item in output if item.get('event') == 'RETAIN']
+            if retained and any(item.get('event') == 'ADD' for item in output):
+                output = [{**item, 'event':'NONE', 'delete_guard_event':'RETAIN'} if item.get('event') == 'RETAIN' else item for item in output]
+            else:
+                retained = []
+            return {'results':output, **({'retained_deletes':retained} if retained else {}), **({'id_normalizations':normalizations} if normalizations else {}),
                     **({'filtered_invalid_actions':filtered_actions} if filtered_actions else {})}

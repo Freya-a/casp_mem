@@ -1,5 +1,5 @@
 from dataclasses import dataclass
-from casp_mem.segmentation.segmenter import BOUNDARY, cached_segment, cache_record, segment
+from casp_mem.segmentation.segmenter import BOUNDARY, SEGMENTATION_VERSION, cached_segment, cache_record, segment
 from casp_mem.segmentation.preconditions import annotate
 from casp_mem.grounding.seed_detector import detect, top_candidates
 from casp_mem.grounding.counterfactual import sensitivities
@@ -14,9 +14,11 @@ from casp_mem.patching.assembler import assemble
 from casp_mem.guard.fidelity_guard import audit
 
 class Rejected(Exception):
-    def __init__(self, message, *, fallback_safe=False):
+    def __init__(self, message, *, fallback_safe=False, fallback_on_error=False, error_type=None):
         super().__init__(message)
         self.fallback_safe = fallback_safe
+        self.fallback_on_error = fallback_on_error
+        self.error_type = error_type
 
 
 @dataclass
@@ -37,7 +39,7 @@ class Pipeline:
         try:
             enabled = self.options.get('preconditions', True)
             model = getattr(self.llm, 'annotation_cache_key', None)
-            annotation_config = {'schema': 1, 'model': model, 'annotator': type(self.llm).__module__ + '.' + type(self.llm).__qualname__, 'preconditions': enabled, 'boundary': BOUNDARY.pattern, 'boundary_flags': BOUNDARY.flags}
+            annotation_config = {'schema': 1, 'model': model, 'annotator': type(self.llm).__module__ + '.' + type(self.llm).__qualname__, 'preconditions': enabled, 'boundary': BOUNDARY.pattern, 'boundary_flags': BOUNDARY.flags, 'segmentation_version': SEGMENTATION_VERSION}
             cached = None
             if cache and model and forced_seeds is None:
                 try:
@@ -129,4 +131,6 @@ class Pipeline:
         except Rejected:
             raise
         except Exception as e:
-            raise Rejected(str(e), fallback_safe=isinstance(e, GuardViolation)) from e
+            format_error = isinstance(e, (ValueError, KeyError, TypeError)) and not isinstance(e, GuardViolation)
+            raise Rejected(str(e), fallback_safe=isinstance(e, GuardViolation) or format_error,
+                           fallback_on_error=format_error, error_type=type(e).__name__) from e

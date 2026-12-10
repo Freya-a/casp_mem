@@ -70,7 +70,9 @@ def _validate(rows, spans, selected, text=None, allow_selected_locked=False):
         candidates = expanded
     if not candidates <= set(result):
         raise GuardViolation('review must cover dependent candidate spans')
-    if not allow_selected_locked and any(result[i].label == 'LOCKED_INVARIANT' for i in selected):
+    # Review may identify optimizer-selected spans as independent invariants.
+    # They remain locked during assembly; reject only if none is left to edit.
+    if not allow_selected_locked and selected and all(result[i].label == 'LOCKED_INVARIANT' for i in selected):
         raise GuardViolation('review cannot lock selected spans')
     for span_id in sorted(ids - set(result)):
         logger.warning('Review omitted unselected span %s; filling LOCKED_INVARIANT', span_id)

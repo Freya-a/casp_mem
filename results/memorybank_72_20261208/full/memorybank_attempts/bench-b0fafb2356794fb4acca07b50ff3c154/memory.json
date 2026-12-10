@@ -1,0 +1,55 @@
+{
+  "adapter_version": "memorybank-adapted-v1",
+  "user_id": "bench-b0fafb2356794fb4acca07b50ff3c154",
+  "logical_date": "2026-12-09",
+  "records": [
+    {
+      "id": "05605fede10343a2bd5da493df58eae4",
+      "memory": "Donna Gonzalez's physical health status was Improved. Donna Gonzalez is female.",
+      "kind": "history",
+      "timestamp": "2026-12-09",
+      "memory_strength": 6,
+      "last_recall_date": "2026-12-09"
+    },
+    {
+      "id": "edf1359ed5504cb8bb24584a90988af2",
+      "memory": "Thank you. I do feel resilient, even though my physical health has deteriorated recently. It's been a bit of a setback.",
+      "kind": "history",
+      "timestamp": "2026-12-09",
+      "memory_strength": 5,
+      "last_recall_date": "2026-12-09"
+    },
+    {
+      "id": "ec7c77a3d4344be1a889f3fbdfe0b39c",
+      "memory": "**Summary:**  \n- Donna Gonzalez's physical health has improved.  \n- The user acknowledges feeling resilient despite recent physical health deterioration.  \n- The user views the recent health decline as a setback.",
+      "kind": "summary",
+      "timestamp": "2026-12-09",
+      "memory_strength": 1,
+      "last_recall_date": "2026-12-09"
+    },
+    {
+      "id": "1c3cff2289604bf9b68759ae248f3a28",
+      "memory": "**Summary of User's Personality Traits and Emotions:**\n\n**Personality Traits:**\n- **Resilient:** The user acknowledges feeling resilient despite recent physical health setbacks, indicating a strong ability to recover from adversity.\n- **Self-aware:** The user is aware of their physical health status and is reflecting on their emotional state in relation to it.\n- **Reflective:** The user is thoughtful about their situation, showing an introspective nature.\n\n**Emotions:**\n- **Frustration or Disappointment:** The user mentions that their physical health has deteriorated recently, which may indicate some level of frustration or disappointment.\n- **Hope or Determination:** The user expresses resilience, suggesting a sense of hope or determination to move forward despite the setback.\n\n**AI's Response Strategy:**\n- **Empathetic Acknowledgment:** The AI should validate the user's feelings and acknowledge the difficulty of dealing with physical health issues.\n- **Encouragement and Support:** The AI should reinforce the user's resilience and offer encouragement to maintain a positive outlook.\n- **Offer of Help or Resources:** The AI could provide information or suggest resources that may help the user cope with the situation or support their recovery.\n- **Open-ended Questions:** The AI could ask open-ended questions to encourage the user to explore their thoughts and feelings further, promoting emotional expression and reflection.",
+      "kind": "personality",
+      "timestamp": "2026-12-09",
+      "memory_strength": 1,
+      "last_recall_date": "2026-12-09"
+    },
+    {
+      "id": "4dd1a2a925af4c478169f9df4c1b4914",
+      "memory": "Donna Gonzalez's physical health has improved, while the user acknowledges resilience despite recent health decline, viewing it as a setback.",
+      "kind": "overall_history",
+      "timestamp": "2026-12-09",
+      "memory_strength": 1,
+      "last_recall_date": "2026-12-09"
+    },
+    {
+      "id": "c4c29ad6580542f891dc2cb6795d81cc",
+      "memory": "The user exhibits resilience, self-awareness, and reflectiveness, while experiencing frustration and hope. The AI should respond with empathy, encouragement, and support, offering help and using open-ended questions to foster emotional expression.",
+      "kind": "overall_personality",
+      "timestamp": "2026-12-09",
+      "memory_strength": 1,
+      "last_recall_date": "2026-12-09"
+    }
+  ]
+}

@@ -85,6 +85,8 @@ def scope_from_result(sample,result,seed_id):
 
 def run_sample(sample,method,backend,user_id):
     """Run a single attempt; failed attempts retain partial evidence for auditing."""
+    if method=='memorybank' and isinstance(backend,MemoryBankBackend):
+        backend.update_failure_type=UpdateFailure
     record={'sample_id':sample['id'],'method':method,'user_id':user_id,'status':'failed',
             'guard_rejected':None,'pred_affected_ids':None,'total_output_tokens':None}
     phase='seed'
@@ -149,6 +151,16 @@ def run_sample(sample,method,backend,user_id):
         official=sample.get('source',{}).get('official_qa')
         if isinstance(official,dict) and isinstance(official.get('question'),str):
             phase='official_qa_pred';question=official['question'];record[phase]=ask(question)
+        if method in ('amem','memorybank','lightmem'):
+            source=sample.get('source',{})
+            if not isinstance(source,dict):source={}
+            point=source.get('original_memory_point') if isinstance(source,dict) else None
+            query=point.get('memory_content') if isinstance(point,dict) else None
+            if source.get('dataset')=='HaluMem-Medium' and isinstance(query,str) and query.strip():
+                phase='halumem_update_retrieval'
+                hits=backend.search_update(query,user_id)
+                if not isinstance(hits,list):raise ValueError('invalid HaluMem update retrieval')
+                record[phase]={'query':query,'hits':hits}
         if not update_failed:record['status']='success'
     except Exception as exc:
         record.update(failed_phase=phase,error_type=type(exc).__name__,error=str(exc))
@@ -320,7 +332,12 @@ class RealBackend:
         finally:self._usage=None;logger.removeHandler(handler)
 
 
-METHODS={'casp':RealBackend,'mem0':RealBackend}
+from scripts.amem_bridge import AMemBackend
+from scripts.memorybank_backend import MemoryBankBackend
+from scripts.lightmem_bridge import LightMemBackend
+AMemBackend.update_failure_type=UpdateFailure
+LightMemBackend.update_failure_type=UpdateFailure
+METHODS={'casp':RealBackend,'mem0':RealBackend,'amem':AMemBackend,'memorybank':MemoryBankBackend,'lightmem':LightMemBackend}
 
 
 def main():
@@ -336,11 +353,43 @@ def main():
           'config_sha256':hashlib.sha256(json.dumps(cfg,ensure_ascii=False,sort_keys=True).encode()).hexdigest(),
           'runner_sha256':hashlib.sha256(Path(__file__).read_bytes()).hexdigest(),
           'adapter_sha256':hashlib.sha256((ROOT/'casp_mem/integration/mem0_adapter.py').read_bytes()).hexdigest()}
+    if args.method=='amem':
+        from scripts.amem_bridge import AMEM_ROOT, AMEM_WORKER
+        files=[ROOT/'scripts/amem_bridge.py',AMEM_WORKER]+[AMEM_ROOT/'agentic_memory'/name for name in ('memory_system.py','retrievers.py','llm_controller.py')]
+        spec['amem_source_sha256']={str(p):hashlib.sha256(p.read_bytes()).hexdigest() for p in files}
+    if args.method=='memorybank':
+        from scripts.memorybank_backend import ADAPTER_VERSION, UPSTREAM
+        files=[ROOT/'scripts/memorybank_backend.py',UPSTREAM/'memory_bank/summarize_memory.py',UPSTREAM/'memory_bank/memory_retrieval/forget_memory.py']
+        spec['memorybank_adapter_version']=ADAPTER_VERSION
+        spec['memorybank_clock']='same-day-fixed-at-seed'
+        spec['memorybank_source_sha256']={str(p):hashlib.sha256(p.read_bytes()).hexdigest() for p in files}
+    if args.method=='lightmem':
+        from scripts.lightmem_bridge import LIGHTMEM_ROOT, LIGHTMEM_WORKER
+        import subprocess
+        spec['lightmem_commit']=subprocess.check_output(['git','-C',str(LIGHTMEM_ROOT),'rev-parse','HEAD'],text=True).strip()
+        files=[ROOT/'scripts/lightmem_bridge.py',LIGHTMEM_WORKER,LIGHTMEM_ROOT/'src/lightmem/memory/lightmem.py',
+               LIGHTMEM_ROOT/'src/lightmem/memory/prompts.py',LIGHTMEM_ROOT/'src/lightmem/memory/utils.py',
+               LIGHTMEM_ROOT/'src/lightmem/factory/retriever/embeddingretriever/qdrant.py']
+        spec['lightmem_source_sha256']={str(p):hashlib.sha256(p.read_bytes()).hexdigest() for p in files}
+        spec['lightmem_settings']={'pre_compress':True,'messages_use':'user_only','score_threshold':0.8,
+                                   'embedding_dimensions':1024,'seed':'one-exact-entry','topic_segment':True}
+    if args.method=='amem' and (args.output_dir/'manifest.json').exists():
+        from scripts.memorybank_backend import legacy_amem_runner_hash
+        legacy_hash=legacy_amem_runner_hash(Path(__file__).read_text(encoding='utf8'))
+        saved=json.loads((args.output_dir/'manifest.json').read_text())
+        if legacy_hash and saved.get('runner_sha256')==legacy_hash:spec['runner_sha256']=legacy_hash
     # Check manifest before initializing local models or connecting services.
     manifest=args.output_dir/'manifest.json'
     if manifest.exists() and json.loads(manifest.read_text())!=spec:raise ValueError('run manifest differs from current inputs or method')
-    backend=lambda:METHODS[args.method](args.method,cfg,args.output_dir)
-    records=run_dataset(samples,args.method,args.output_dir,backend,spec)
+    instances=[]
+    def backend():
+        instance=METHODS[args.method](args.method,cfg,args.output_dir)
+        instances.append(instance)
+        return instance
+    try:records=run_dataset(samples,args.method,args.output_dir,backend,spec)
+    finally:
+        for instance in instances:
+            if isinstance(instance,(AMemBackend,MemoryBankBackend,LightMemBackend)):instance.close()
     failed=sum(x['status']!='success' for x in records)
     print(json.dumps({'samples':len(samples),'success':len(records)-failed,'failed':failed,'output':str(args.output_dir/'predictions.jsonl')},ensure_ascii=False))
     if failed:raise SystemExit(1)

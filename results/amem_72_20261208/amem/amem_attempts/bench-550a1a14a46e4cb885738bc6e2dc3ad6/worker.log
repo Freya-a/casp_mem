@@ -1,0 +1,2 @@
+Loading weights:   0%|          | 0/310 [00:00<?, ?it/s]Loading weights:  19%|█▉        | 59/310 [00:00<00:00, 584.86it/s]Loading weights:  86%|████████▋ | 268/310 [00:00<00:00, 1391.54it/s]Loading weights: 100%|██████████| 310/310 [00:00<00:00, 1425.31it/s]
+This model was loaded in torch.bfloat16 on CPU. Depending on your CPU, inference may be significantly slower than with torch.float32. Consider comparing inference speeds by loading with `model_kwargs={"dtype": torch.float32}`.

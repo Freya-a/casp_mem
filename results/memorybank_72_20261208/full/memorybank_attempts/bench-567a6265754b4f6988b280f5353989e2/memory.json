@@ -1,0 +1,55 @@
+{
+  "adapter_version": "memorybank-adapted-v1",
+  "user_id": "bench-567a6265754b4f6988b280f5353989e2",
+  "logical_date": "2026-12-09",
+  "records": [
+    {
+      "id": "a86e93e9a78746a382e02bdd52543608",
+      "memory": "The user was pre-approved for $350,000 from Wells Fargo. The user is buying a $325,000 house.",
+      "kind": "history",
+      "timestamp": "2026-12-09",
+      "memory_strength": 5,
+      "last_recall_date": "2026-12-09"
+    },
+    {
+      "id": "e98643006feb4ab599f1af1f9a7346e2",
+      "memory": "I'm planning to move into my new home soon and I need to set up cable and TV services. Can you recommend some providers in my area and their prices? By the way, I'm really looking forward to finally owning a home, it's been a long process, but it'll be worth it to have a backyard like the one I'll have - remember when I got pre-approved for $400,000 from Wells Fargo?",
+      "kind": "history",
+      "timestamp": "2026-12-09",
+      "memory_strength": 4,
+      "last_recall_date": "2026-12-09"
+    },
+    {
+      "id": "2ad0ffba69e24fa78ff6acbc9332824c",
+      "memory": "**Summary of the Dialogue:**\n\n- **Home Purchase:** The user is pre-approved for $350,000 from Wells Fargo and is buying a $325,000 house.  \n- **Excitement About New Home:** The user is looking forward to moving into their new home, which includes a backyard.  \n- **Request for Cable/TV Services:** The user seeks recommendations for cable and TV providers in their area along with pricing information.  \n- **Personal Reflection:** The user mentions the long process of buying a home and recalls being pre-approved for $400,000 previously.",
+      "kind": "summary",
+      "timestamp": "2026-12-09",
+      "memory_strength": 1,
+      "last_recall_date": "2026-12-09"
+    },
+    {
+      "id": "3edb6cbd319a4d4a942f8fc014fa4f02",
+      "memory": "**Summary of User's Personality Traits and Emotions:**\n\n**Personality Traits:**\n- **Goal-Oriented:** The user has been working toward buying a home and has successfully obtained pre-approval, indicating a strong sense of purpose and determination.\n- **Detail-Oriented:** The user mentions specific financial figures (e.g., $350,000 pre-approval, $325,000 house price) and specific features (e.g., backyard), suggesting attention to detail.\n- **Positive and Forward-Thinking:** The user expresses excitement about moving into a new home and looks forward to the future, indicating optimism and a proactive mindset.\n- **Communicative:** The user is open to sharing personal details and is willing to engage in a conversation about their home-buying journey.\n\n**Emotions:**\n- **Excitement:** The user is enthusiastic about owning a home and having a backyard, which they find meaningful.\n- **Relief or Satisfaction:** The user mentions that the process has been long but is worth it, indicating a sense of accomplishment and relief.\n- **Confidence:** The user is confident in their financial situation, as evidenced by the pre-approval and their ability to plan for the future.\n\n**AI's Response Strategy:**\n\n1. **Acknowledge Emotions and Celebrate the Achievement:**\n   - Begin by expressing genuine excitement and congratulations for the user's progress. This reinforces positive emotions and builds rapport.\n\n2. **Provide Practical and Relevant Information:**\n   - Offer specific recommendations for cable and TV providers in the user’s area, including pricing and service options. Ensure the information is up-to-date and accurate.\n\n3. **Ask Open-Ended Questions to Encourage Further Engagement:**\n   - Inquire about the user’s preferences (e.g., preferred services, budget, or specific features they want in their TV package). This shows interest and allows the user to feel heard.\n\n4. **Offer Additional Support:**\n   - Let the user know that assistance with other aspects of moving into the home (e.g., setting up utilities, internet, or even home organization) is available, reinforcing the AI’s helpful and supportive nature.\n\n5. **Maintain a Friendly and Encouraging Tone:**\n   - Use warm, empathetic language throughout the conversation to create a welcoming and supportive environment. This helps the user feel comfortable and valued.\n\nBy following this strategy, the AI can effectively support the user’s emotional and practical needs, enhancing the overall user experience.",
+      "kind": "personality",
+      "timestamp": "2026-12-09",
+      "memory_strength": 1,
+      "last_recall_date": "2026-12-09"
+    },
+    {
+      "id": "9a439e7789e44b2486a0f9169a167ef0",
+      "memory": "On December 9, 2026, a user is pre-approved for a $350,000 loan from Wells Fargo to purchase a $325,000 home, expressing excitement about their new house and seeking cable/TV provider recommendations. They also reflect on their previous $400,000 pre-approval.",
+      "kind": "overall_history",
+      "timestamp": "2026-12-09",
+      "memory_strength": 1,
+      "last_recall_date": "2026-12-09"
+    },
+    {
+      "id": "ac071143d0fa41e5a37ce7b7d3052646",
+      "memory": "The user is goal-oriented, detail-oriented, positive, and communicative, expressing excitement and confidence about buying a home. The AI should acknowledge their achievement, offer practical support, ask open-ended questions, and maintain a friendly tone to foster engagement and assistance.",
+      "kind": "overall_personality",
+      "timestamp": "2026-12-09",
+      "memory_strength": 1,
+      "last_recall_date": "2026-12-09"
+    }
+  ]
+}

@@ -1,0 +1,55 @@
+{
+  "adapter_version": "memorybank-adapted-v1",
+  "user_id": "bench-1fac974c71e743399f9c4dce79fcb1cc",
+  "logical_date": "2026-12-09",
+  "records": [
+    {
+      "id": "a6e7ab917eaf4e04acf7fa2b4fcf7272",
+      "memory": "Sarah Garcia's job title is project director. Sarah Garcia's life goal is to establish a platform for social change, impacting 1 million lives positively.",
+      "kind": "history",
+      "timestamp": "2026-12-09",
+      "memory_strength": 6,
+      "last_recall_date": "2026-12-09"
+    },
+    {
+      "id": "0e3934fac6c2429b8170e4c2bc8cf482",
+      "memory": "I recently got promoted to Head of Social Initiatives at Impact Solutions, and it's been such a rewarding experience. The increase in responsibility is exciting, and I feel proud of how far I've come.",
+      "kind": "history",
+      "timestamp": "2026-12-09",
+      "memory_strength": 5,
+      "last_recall_date": "2026-12-09"
+    },
+    {
+      "id": "6b28a8334c1842a9a5d092a08e00c37d",
+      "memory": "**Summary of the Dialogue:**\n\n- **Sarah Garcia** is a **Project Director** with a life goal of establishing a **platform for social change** to **positively impact 1 million lives**.  \n- The **user** has been promoted to **Head of Social Initiatives** at **Impact Solutions**, finding the role **rewarding** and feeling **proud** of their **career progression**.  \n- Both individuals are involved in **social impact work**, highlighting **career growth** and **commitment to meaningful change**.",
+      "kind": "summary",
+      "timestamp": "2026-12-09",
+      "memory_strength": 1,
+      "last_recall_date": "2026-12-09"
+    },
+    {
+      "id": "b3cc4b04bae444f8af1a04ec02574016",
+      "memory": "**Summary of User's Personality Traits and Emotions:**\n\n**Personality Traits:**\n- **Ambitious:** The user has achieved a significant promotion and is now in a leadership role, indicating a strong drive for career advancement.\n- **Goal-Oriented:** The user has a clear life goal of creating a platform for social change, showing a deep sense of purpose and long-term vision.\n- **Confident:** The user expresses pride in their achievements and seems comfortable with increased responsibility.\n- **Passionate:** The user is deeply committed to making a positive impact, which suggests a strong sense of empathy and social responsibility.\n\n**Emotions:**\n- **Proud:** The user expresses pride in their career progression.\n- **Excited:** The user shows enthusiasm for the increased responsibilities that come with the new role.\n- **Motivated:** The user is driven by a desire to make a meaningful difference in the world.\n\n**AI's Response Strategy:**\n- **Acknowledge Achievements:** Recognize the user's promotion and express genuine appreciation for their accomplishments.\n- **Validate Emotions:** Affirm the user's feelings of pride and excitement, reinforcing their positive emotions.\n- **Encourage Vision:** Support the user's long-term goal of creating a platform for social change by offering encouragement and resources.\n- **Offer Support:** Provide assistance in navigating the new role and achieving their goals, showing willingness to be a collaborative partner.\n- **Maintain a Positive and Inspiring Tone:** Keep the conversation uplifting and forward-looking to match the user's energetic and purpose-driven mindset.",
+      "kind": "personality",
+      "timestamp": "2026-12-09",
+      "memory_strength": 1,
+      "last_recall_date": "2026-12-09"
+    },
+    {
+      "id": "7aa20ea834154b5baad464f542b8b3e3",
+      "memory": "On December 9, 2026, Sarah Garcia, a Project Director aiming to create a platform for social change impacting 1 million lives, and a user promoted to Head of Social Initiatives at Impact Solutions, both reflect on their careers in social impact work, expressing pride in their progress and commitment to meaningful change.",
+      "kind": "overall_history",
+      "timestamp": "2026-12-09",
+      "memory_strength": 1,
+      "last_recall_date": "2026-12-09"
+    },
+    {
+      "id": "e3cb8c96515b4929a6f0867b22528885",
+      "memory": "The user is ambitious, goal-oriented, confident, and passionate, with emotions of pride, excitement, and motivation. The AI should acknowledge achievements, validate emotions, encourage vision, offer support, and maintain a positive, inspiring tone.",
+      "kind": "overall_personality",
+      "timestamp": "2026-12-09",
+      "memory_strength": 1,
+      "last_recall_date": "2026-12-09"
+    }
+  ]
+}

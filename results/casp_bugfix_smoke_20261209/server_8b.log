@@ -1,0 +1,97 @@
+Loading model
+Loading weights:   0%|          | 0/399 [00:00<?, ?it/s]Loading weights:  60%|██████    | 241/399 [00:00<00:00, 2319.29it/s]Loading weights: 100%|██████████| 399/399 [00:00<00:00, 2760.86it/s]
+RUNTIME_METADATA {"attention_implementation": "sdpa", "flash_sdp_enabled": true, "memory_efficient_sdp_enabled": true, "math_sdp_enabled": true, "gpu_name": "NVIDIA GeForce RTX 3090 Ti", "torch_threads": 4, "torch_version": "2.7.1+cu118", "torch_cuda_version": "11.8", "transformers_version": "5.20.2"}
+READY 127.0.0.1:18888
+127.0.0.1 - - [10/Dec/2026 10:34:13] "GET /v1/models HTTP/1.1" 200 -
+127.0.0.1 - - [10/Dec/2026 10:34:41] "POST /v1/chat/completions HTTP/1.1" 200 -
+127.0.0.1 - - [10/Dec/2026 10:34:43] "POST /v1/chat/completions HTTP/1.1" 200 -
+127.0.0.1 - - [10/Dec/2026 10:35:02] "POST /v1/chat/completions HTTP/1.1" 200 -
+127.0.0.1 - - [10/Dec/2026 10:35:07] "POST /v1/chat/completions HTTP/1.1" 200 -
+127.0.0.1 - - [10/Dec/2026 10:35:14] "POST /v1/chat/completions HTTP/1.1" 200 -
+127.0.0.1 - - [10/Dec/2026 10:36:47] "POST /v1/chat/completions HTTP/1.1" 200 -
+127.0.0.1 - - [10/Dec/2026 10:36:53] "POST /v1/chat/completions HTTP/1.1" 200 -
+127.0.0.1 - - [10/Dec/2026 10:36:55] "POST /v1/chat/completions HTTP/1.1" 200 -
+127.0.0.1 - - [10/Dec/2026 10:36:57] "POST /v1/chat/completions HTTP/1.1" 200 -
+127.0.0.1 - - [10/Dec/2026 10:37:03] "POST /v1/chat/completions HTTP/1.1" 200 -
+127.0.0.1 - - [10/Dec/2026 10:37:05] "POST /v1/chat/completions HTTP/1.1" 200 -
+127.0.0.1 - - [10/Dec/2026 10:37:24] "POST /v1/chat/completions HTTP/1.1" 200 -
+127.0.0.1 - - [10/Dec/2026 10:37:27] "POST /v1/chat/completions HTTP/1.1" 200 -
+127.0.0.1 - - [10/Dec/2026 10:37:33] "POST /v1/chat/completions HTTP/1.1" 200 -
+127.0.0.1 - - [10/Dec/2026 10:38:53] "POST /v1/chat/completions HTTP/1.1" 200 -
+127.0.0.1 - - [10/Dec/2026 10:39:29] "POST /v1/chat/completions HTTP/1.1" 200 -
+127.0.0.1 - - [10/Dec/2026 10:39:32] "POST /v1/chat/completions HTTP/1.1" 200 -
+127.0.0.1 - - [10/Dec/2026 10:39:36] "POST /v1/chat/completions HTTP/1.1" 200 -
+127.0.0.1 - - [10/Dec/2026 10:39:47] "POST /v1/chat/completions HTTP/1.1" 200 -
+127.0.0.1 - - [10/Dec/2026 10:39:49] "POST /v1/chat/completions HTTP/1.1" 200 -
+127.0.0.1 - - [10/Dec/2026 10:39:51] "POST /v1/chat/completions HTTP/1.1" 200 -
+127.0.0.1 - - [10/Dec/2026 10:39:56] "POST /v1/chat/completions HTTP/1.1" 200 -
+127.0.0.1 - - [10/Dec/2026 10:39:59] "POST /v1/chat/completions HTTP/1.1" 200 -
+127.0.0.1 - - [10/Dec/2026 10:40:18] "POST /v1/chat/completions HTTP/1.1" 200 -
+127.0.0.1 - - [10/Dec/2026 10:40:22] "POST /v1/chat/completions HTTP/1.1" 200 -
+127.0.0.1 - - [10/Dec/2026 10:40:27] "POST /v1/chat/completions HTTP/1.1" 200 -
+Loading model
+Loading weights:   0%|          | 0/399 [00:00<?, ?it/s]Loading weights: 100%|██████████| 399/399 [00:00<00:00, 7321.41it/s]
+RUNTIME_METADATA {"attention_implementation": "sdpa", "flash_sdp_enabled": true, "memory_efficient_sdp_enabled": true, "math_sdp_enabled": true, "gpu_name": "NVIDIA GeForce RTX 3090 Ti", "torch_threads": 4, "torch_version": "2.7.1+cu118", "torch_cuda_version": "11.8", "transformers_version": "5.20.2"}
+READY 127.0.0.1:18888
+127.0.0.1 - - [10/Dec/2026 10:41:40] "GET /v1/models HTTP/1.1" 200 -
+127.0.0.1 - - [10/Dec/2026 10:41:55] "POST /v1/chat/completions HTTP/1.1" 200 -
+127.0.0.1 - - [10/Dec/2026 10:41:57] "POST /v1/chat/completions HTTP/1.1" 200 -
+127.0.0.1 - - [10/Dec/2026 10:42:14] "POST /v1/chat/completions HTTP/1.1" 200 -
+127.0.0.1 - - [10/Dec/2026 10:42:18] "POST /v1/chat/completions HTTP/1.1" 200 -
+127.0.0.1 - - [10/Dec/2026 10:42:24] "POST /v1/chat/completions HTTP/1.1" 200 -
+127.0.0.1 - - [10/Dec/2026 10:43:42] "POST /v1/chat/completions HTTP/1.1" 200 -
+127.0.0.1 - - [10/Dec/2026 10:44:49] "POST /v1/chat/completions HTTP/1.1" 200 -
+127.0.0.1 - - [10/Dec/2026 10:45:57] "POST /v1/chat/completions HTTP/1.1" 200 -
+127.0.0.1 - - [10/Dec/2026 10:46:06] "POST /v1/chat/completions HTTP/1.1" 200 -
+127.0.0.1 - - [10/Dec/2026 10:46:09] "POST /v1/chat/completions HTTP/1.1" 200 -
+127.0.0.1 - - [10/Dec/2026 10:46:12] "POST /v1/chat/completions HTTP/1.1" 200 -
+127.0.0.1 - - [10/Dec/2026 10:46:15] "POST /v1/chat/completions HTTP/1.1" 200 -
+127.0.0.1 - - [10/Dec/2026 10:46:17] "POST /v1/chat/completions HTTP/1.1" 200 -
+127.0.0.1 - - [10/Dec/2026 10:46:31] "POST /v1/chat/completions HTTP/1.1" 200 -
+127.0.0.1 - - [10/Dec/2026 10:46:40] "POST /v1/chat/completions HTTP/1.1" 200 -
+127.0.0.1 - - [10/Dec/2026 10:46:44] "POST /v1/chat/completions HTTP/1.1" 200 -
+127.0.0.1 - - [10/Dec/2026 10:47:36] "POST /v1/chat/completions HTTP/1.1" 200 -
+127.0.0.1 - - [10/Dec/2026 10:48:14] "POST /v1/chat/completions HTTP/1.1" 200 -
+127.0.0.1 - - [10/Dec/2026 10:48:23] "POST /v1/chat/completions HTTP/1.1" 200 -
+127.0.0.1 - - [10/Dec/2026 10:48:24] "POST /v1/chat/completions HTTP/1.1" 200 -
+127.0.0.1 - - [10/Dec/2026 10:48:26] "POST /v1/chat/completions HTTP/1.1" 200 -
+127.0.0.1 - - [10/Dec/2026 10:48:31] "POST /v1/chat/completions HTTP/1.1" 200 -
+127.0.0.1 - - [10/Dec/2026 10:48:32] "POST /v1/chat/completions HTTP/1.1" 200 -
+127.0.0.1 - - [10/Dec/2026 10:48:45] "POST /v1/chat/completions HTTP/1.1" 200 -
+127.0.0.1 - - [10/Dec/2026 10:49:18] "POST /v1/chat/completions HTTP/1.1" 200 -
+127.0.0.1 - - [10/Dec/2026 10:49:25] "POST /v1/chat/completions HTTP/1.1" 200 -
+127.0.0.1 - - [10/Dec/2026 10:50:27] "POST /v1/chat/completions HTTP/1.1" 200 -
+127.0.0.1 - - [10/Dec/2026 10:51:50] "POST /v1/chat/completions HTTP/1.1" 200 -
+127.0.0.1 - - [10/Dec/2026 10:52:03] "POST /v1/chat/completions HTTP/1.1" 200 -
+127.0.0.1 - - [10/Dec/2026 10:52:05] "POST /v1/chat/completions HTTP/1.1" 200 -
+127.0.0.1 - - [10/Dec/2026 10:52:17] "POST /v1/chat/completions HTTP/1.1" 200 -
+127.0.0.1 - - [10/Dec/2026 10:52:32] "POST /v1/chat/completions HTTP/1.1" 200 -
+127.0.0.1 - - [10/Dec/2026 10:52:34] "POST /v1/chat/completions HTTP/1.1" 200 -
+127.0.0.1 - - [10/Dec/2026 10:52:37] "POST /v1/chat/completions HTTP/1.1" 200 -
+127.0.0.1 - - [10/Dec/2026 10:52:40] "POST /v1/chat/completions HTTP/1.1" 200 -
+127.0.0.1 - - [10/Dec/2026 10:52:42] "POST /v1/chat/completions HTTP/1.1" 200 -
+127.0.0.1 - - [10/Dec/2026 10:52:56] "POST /v1/chat/completions HTTP/1.1" 200 -
+127.0.0.1 - - [10/Dec/2026 10:53:01] "POST /v1/chat/completions HTTP/1.1" 200 -
+127.0.0.1 - - [10/Dec/2026 10:53:07] "POST /v1/chat/completions HTTP/1.1" 200 -
+127.0.0.1 - - [10/Dec/2026 10:53:11] "POST /v1/chat/completions HTTP/1.1" 200 -
+127.0.0.1 - - [10/Dec/2026 10:53:13] "POST /v1/chat/completions HTTP/1.1" 200 -
+127.0.0.1 - - [10/Dec/2026 10:53:16] "POST /v1/chat/completions HTTP/1.1" 200 -
+127.0.0.1 - - [10/Dec/2026 10:53:22] "POST /v1/chat/completions HTTP/1.1" 200 -
+127.0.0.1 - - [10/Dec/2026 10:53:23] "POST /v1/chat/completions HTTP/1.1" 200 -
+127.0.0.1 - - [10/Dec/2026 10:53:34] "POST /v1/chat/completions HTTP/1.1" 200 -
+127.0.0.1 - - [10/Dec/2026 10:53:44] "POST /v1/chat/completions HTTP/1.1" 200 -
+127.0.0.1 - - [10/Dec/2026 10:55:38] "POST /v1/chat/completions HTTP/1.1" 200 -
+127.0.0.1 - - [10/Dec/2026 10:55:40] "POST /v1/chat/completions HTTP/1.1" 200 -
+127.0.0.1 - - [10/Dec/2026 10:55:55] "POST /v1/chat/completions HTTP/1.1" 200 -
+127.0.0.1 - - [10/Dec/2026 10:56:18] "POST /v1/chat/completions HTTP/1.1" 200 -
+127.0.0.1 - - [10/Dec/2026 10:56:22] "POST /v1/chat/completions HTTP/1.1" 200 -
+127.0.0.1 - - [10/Dec/2026 10:56:25] "POST /v1/chat/completions HTTP/1.1" 200 -
+127.0.0.1 - - [10/Dec/2026 10:56:27] "POST /v1/chat/completions HTTP/1.1" 200 -
+127.0.0.1 - - [10/Dec/2026 10:56:33] "POST /v1/chat/completions HTTP/1.1" 200 -
+127.0.0.1 - - [10/Dec/2026 10:56:35] "POST /v1/chat/completions HTTP/1.1" 200 -
+127.0.0.1 - - [10/Dec/2026 10:56:48] "POST /v1/chat/completions HTTP/1.1" 200 -
+127.0.0.1 - - [10/Dec/2026 10:56:55] "POST /v1/chat/completions HTTP/1.1" 200 -
+127.0.0.1 - - [10/Dec/2026 10:58:31] "POST /v1/chat/completions HTTP/1.1" 200 -
+127.0.0.1 - - [10/Dec/2026 10:58:35] "POST /v1/chat/completions HTTP/1.1" 200 -
+127.0.0.1 - - [10/Dec/2026 10:58:37] "POST /v1/chat/completions HTTP/1.1" 200 -
+127.0.0.1 - - [10/Dec/2026 10:58:39] "POST /v1/chat/completions HTTP/1.1" 200 -

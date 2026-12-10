@@ -1,0 +1,5 @@
+Loading weights:   0%|          | 0/310 [00:00<?, ?it/s]Loading weights: 100%|██████████| 310/310 [00:00<00:00, 20866.85it/s]
+This model was loaded in torch.bfloat16 on CPU. Depending on your CPU, inference may be significantly slower than with torch.float32. Consider comparing inference speeds by loading with `model_kwargs={"dtype": torch.float32}`.
+{"sample_id": "lme-01493427", "status": "success", "failed_phase": null}
+{"sample_id": "halu-14-005-000", "status": "success", "failed_phase": null}
+{"samples": 2, "success": 2, "failed": 0, "output": "/home/shu1004/ld/system/casp_mem_project/results/memorybank_72_20261208/smoke/predictions.jsonl"}

@@ -1,0 +1,55 @@
+{
+  "adapter_version": "memorybank-adapted-v1",
+  "user_id": "bench-b4a1f44f365c49cab5d5bcb203814d0b",
+  "logical_date": "2026-12-09",
+  "records": [
+    {
+      "id": "a0ab3c2615bf4e78afbe3f8664c8dd59",
+      "memory": "The user watched 4 MCU films in the last 3 months. The user was planning a family movie marathon over a long weekend.",
+      "kind": "history",
+      "timestamp": "2026-12-09",
+      "memory_strength": 5,
+      "last_recall_date": "2026-12-09"
+    },
+    {
+      "id": "ce1b6e19dd054496803be0048b69446d",
+      "memory": "I'm planning a movie marathon with my family over the upcoming long weekend and I want to include some classic movies from my childhood. Can you give me some suggestions on what to watch? By the way, I've been on a roll with movies lately - I've watched 12 films in the last 3 months, including 5 MCU films, which is a lot for me!",
+      "kind": "history",
+      "timestamp": "2026-12-09",
+      "memory_strength": 4,
+      "last_recall_date": "2026-12-09"
+    },
+    {
+      "id": "8e3547b01686417991b1cd4592fa4c2f",
+      "memory": "The user is planning a family movie marathon over a long weekend and wants to include classic films from their childhood. They have been actively watching movies, having seen 12 films in the last three months, including 5 Marvel Cinematic Universe (MCU) films. The main themes are the user's movie-watching habits and their desire to blend recent films with nostalgic, classic choices for a family event.",
+      "kind": "summary",
+      "timestamp": "2026-12-09",
+      "memory_strength": 1,
+      "last_recall_date": "2026-12-09"
+    },
+    {
+      "id": "ef8318a38d9448b5b510c583ea7fbceb",
+      "memory": "**Summary of User's Personality Traits and Emotions:**\n\n**Personality Traits:**\n- **Movie Enthusiast:** The user has a strong interest in films, particularly the Marvel Cinematic Universe (MCU), and has been watching a significant number of movies in a short period.\n- **Family-Oriented:** The user is planning a family movie marathon, indicating a desire to spend quality time with loved ones.\n- **Reflective and Nostalgic:** The user is looking for classic movies from their childhood, suggesting a sentimental and nostalgic side.\n- **Open to Suggestions:** The user is seeking recommendations, showing a willingness to explore new or different films.\n\n**Emotions:**\n- **Excited and Engaged:** The user is enthusiastic about the movie marathon and has been enjoying watching films.\n- **Nostalgic:** The desire to include childhood classics suggests a longing for memories and a connection to the past.\n- **Curious and Open-Minded:** The user is open to new suggestions and is looking for a mix of familiar and new content.\n\n**AI's Response Strategy:**\n- **Acknowledge the User's Passion:** Recognize the user's enthusiasm for movies and their MCU binge.\n- **Balance Nostalgia with Variety:** Offer a mix of classic films and newer or diverse options to cater to both nostalgia and variety.\n- **Suggest Family-Friendly Options:** Ensure the recommendations are suitable for all ages and can be enjoyed together.\n- **Encourage Personal Connection:** Ask the user about specific childhood favorites or genres to tailor the suggestions more closely to their preferences.\n- **Keep the Tone Friendly and Supportive:** Maintain a warm and helpful tone to make the user feel understood and valued.",
+      "kind": "personality",
+      "timestamp": "2026-12-09",
+      "memory_strength": 1,
+      "last_recall_date": "2026-12-09"
+    },
+    {
+      "id": "11cbdebece3f4b8d8a1b8369c80d3c94",
+      "memory": "The user plans a family movie marathon over a long weekend, aiming to mix recent films with nostalgic childhood classics. They have watched 12 movies in three months, including 5 MCU films, reflecting their active movie-watching habits and interest in blending new and old cinematic experiences.",
+      "kind": "overall_history",
+      "timestamp": "2026-12-09",
+      "memory_strength": 1,
+      "last_recall_date": "2026-12-09"
+    },
+    {
+      "id": "843d9c9765d54a718fbce7258bf39a42",
+      "memory": "The user is a movie enthusiast, particularly fond of the MCU, with a nostalgic and family-oriented personality. They are seeking a mix of classic and new films for a family movie marathon. The AI should acknowledge their passion, balance nostalgia with variety, suggest family-friendly options, and keep the tone friendly and supportive.",
+      "kind": "overall_personality",
+      "timestamp": "2026-12-09",
+      "memory_strength": 1,
+      "last_recall_date": "2026-12-09"
+    }
+  ]
+}

@@ -1,0 +1,55 @@
+{
+  "adapter_version": "memorybank-adapted-v1",
+  "user_id": "bench-a97b8b17b9724326ad0e59b50fb3785a",
+  "logical_date": "2026-12-09",
+  "records": [
+    {
+      "id": "07a5c1749f184cd2b9fc56c4728e808c",
+      "memory": "Karen Brown works at Karen's Freelance Services. Karen Brown's life goal is to develop a software platform that revolutionizes property management, used by 100,000 agencies globally.",
+      "kind": "history",
+      "timestamp": "2026-12-09",
+      "memory_strength": 6,
+      "last_recall_date": "2026-12-09"
+    },
+    {
+      "id": "ea553a5056d14009a0cf1a318be00886",
+      "memory": "I'm really excited about my new role at Innovate Property Tech. It's a big change from freelancing.",
+      "kind": "history",
+      "timestamp": "2026-12-09",
+      "memory_strength": 5,
+      "last_recall_date": "2026-12-09"
+    },
+    {
+      "id": "5d935791f87c4fc9b0d056dd9f9d6c04",
+      "memory": "**Summary of the Dialogue:**\n\n- **Karen Brown** is a freelancer who aims to develop a revolutionary property management software platform with global reach.  \n- The user expresses excitement about starting a new role at **Innovate Property Tech**, marking a transition from freelancing to a full-time position in the property technology sector.",
+      "kind": "summary",
+      "timestamp": "2026-12-09",
+      "memory_strength": 1,
+      "last_recall_date": "2026-12-09"
+    },
+    {
+      "id": "1556ccdde03147fca923cfd7079599d4",
+      "memory": "**Summary of User's Personality Traits and Emotions:**\n\n**Personality Traits:**\n- **Ambitious:** The user has clear, long-term goals (e.g., developing a software platform for property management, aiming for global impact).\n- **Goal-Oriented:** Demonstrates a strong sense of direction and determination to achieve professional milestones.\n- **Adaptable:** Transitioning from freelancing to a new role at a tech company shows flexibility and a willingness to embrace change.\n- **Passionate:** Shows enthusiasm for their work, particularly in the tech and property management sectors.\n\n**Emotions:**\n- **Excited:** Expresses excitement about the new role and the potential it holds.\n- **Confident:** Implies a belief in their abilities and the value they can bring to the new position.\n- **Motivated:** Shows a drive to grow professionally and make an impact in their field.\n\n**AI's Response Strategy:**\n- **Acknowledge the user's excitement and ambition** to build rapport and show understanding.\n- **Validate their transition from freelancing to a new role**, recognizing the courage and adaptability involved.\n- **Offer support and encouragement** to help them navigate the new role and achieve their goals.\n- **Ask open-ended questions** to encourage deeper reflection and provide more context about their aspirations.\n- **Provide resources or advice** that align with their professional development goals, such as tips for success in a new role or strategies for innovation in property management software.",
+      "kind": "personality",
+      "timestamp": "2026-12-09",
+      "memory_strength": 1,
+      "last_recall_date": "2026-12-09"
+    },
+    {
+      "id": "a4f218d0200f48b2975313d9d23a4c11",
+      "memory": "On December 9, 2026, Karen Brown, a freelancer, aims to create a global property management software platform. The user expresses excitement about beginning a full-time role at Innovate Property Tech, transitioning from freelancing to a career in property technology.",
+      "kind": "overall_history",
+      "timestamp": "2026-12-09",
+      "memory_strength": 1,
+      "last_recall_date": "2026-12-09"
+    },
+    {
+      "id": "c38490f2fd64417ea0faa1fe9850e75f",
+      "memory": "The user is ambitious, goal-oriented, adaptable, and passionate, with positive emotions like excitement, confidence, and motivation. The AI should acknowledge these traits, validate their transition, offer support, ask open-ended questions, and provide relevant resources to aid their professional growth.",
+      "kind": "overall_personality",
+      "timestamp": "2026-12-09",
+      "memory_strength": 1,
+      "last_recall_date": "2026-12-09"
+    }
+  ]
+}

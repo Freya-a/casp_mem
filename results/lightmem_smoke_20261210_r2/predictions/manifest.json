@@ -1,0 +1,25 @@
+{
+  "adapter_sha256": "4ccb272d59f1c81615cadf3f29fdc66479612bdc3c069d0cf74dcff980dbaeaf",
+  "config_sha256": "e1c7166c85d0bc491a2a3ab0629495295ba5b6ce63370066a8cd476b7ff672be",
+  "dataset_sha256": "873dc49bbbc1474ab567a4cc8554d69bd8f1d6b5b25a6408af6d1a41c84f18fb",
+  "lightmem_commit": "80211869f55e9c2276a7e7f564356d6cb03b7d8c",
+  "lightmem_settings": {
+    "embedding_dimensions": 1024,
+    "messages_use": "user_only",
+    "pre_compress": true,
+    "score_threshold": 0.8,
+    "seed": "one-exact-entry",
+    "topic_segment": true
+  },
+  "lightmem_source_sha256": {
+    "/home/shu1004/ld/external/LightMem/src/lightmem/factory/retriever/embeddingretriever/qdrant.py": "09704ee891894745c061ce522db34fbac43e7953a7336d5edf428246b443ab70",
+    "/home/shu1004/ld/external/LightMem/src/lightmem/memory/lightmem.py": "239edb3fa5c85e0ab82edf09d5301b61df4ce6737c3bfe98a7c1619042786f6a",
+    "/home/shu1004/ld/external/LightMem/src/lightmem/memory/prompts.py": "973a818117496981fecd8a6dde46484fce1568a2cf2777897e27c6dea7b70a0b",
+    "/home/shu1004/ld/external/LightMem/src/lightmem/memory/utils.py": "f27fd81ce291a69fda884058293cd30de3c7c3d64aa48c6a71eee771c4ca9d03",
+    "/home/shu1004/ld/system/casp_mem_project/scripts/lightmem_bridge.py": "403b6f396b9d56d07399d992798b34402fa75528bb93088c1c10b8bf1860f58c",
+    "/home/shu1004/ld/system/casp_mem_project/scripts/lightmem_worker.py": "41aaa632bc33c3c940d5ad8a07d93aea24838fb9fe1a1974635c4001bd00d4f8"
+  },
+  "method": "lightmem",
+  "runner_sha256": "32fb2079f88c15ff36dba3eed47fa01c3712f11fe437cf45e74512fb6d4f6aaf",
+  "schema_version": 1
+}

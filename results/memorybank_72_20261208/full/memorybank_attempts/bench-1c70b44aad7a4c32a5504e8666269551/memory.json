@@ -1,0 +1,55 @@
+{
+  "adapter_version": "memorybank-adapted-v1",
+  "user_id": "bench-1c70b44aad7a4c32a5504e8666269551",
+  "logical_date": "2026-12-09",
+  "records": [
+    {
+      "id": "63a3b3af674940a78fef44c61021891e",
+      "memory": "Taylor David works at Global Nutrition Initiative. Taylor David's life goal is to revolutionize children's nutrition globally by developing comprehensive meal plans that are adopted by 10,000 hospitals worldwide.",
+      "kind": "history",
+      "timestamp": "2026-12-09",
+      "memory_strength": 6,
+      "last_recall_date": "2026-12-09"
+    },
+    {
+      "id": "5023c2001d58467480ebe40abcbb0ed4",
+      "memory": "I'm really thrilled about my new role as an International Nutrition Advocate with the World Nutrition Organization. It's a big step up from my previous position.",
+      "kind": "history",
+      "timestamp": "2026-12-09",
+      "memory_strength": 5,
+      "last_recall_date": "2026-12-09"
+    },
+    {
+      "id": "f44605f6198246f7b0a500bd1f8308ef",
+      "memory": "**Summary of the Dialogue:**\n\n- **Taylor David's Goal:** Works at Global Nutrition Initiative with a life mission to revolutionize children's nutrition globally by creating comprehensive meal plans adopted by 10,000 hospitals worldwide.  \n- **User's New Role:** Recently became an International Nutrition Advocate with the World Nutrition Organization, marking a significant career advancement.",
+      "kind": "summary",
+      "timestamp": "2026-12-09",
+      "memory_strength": 1,
+      "last_recall_date": "2026-12-09"
+    },
+    {
+      "id": "0b55de9b698c45d8a4519f8272caec14",
+      "memory": "**Summary of User's Personality Traits and Emotions:**\n\n**Personality Traits:**\n- **Ambitious:** The user has clear, long-term goals (e.g., revolutionizing children's nutrition globally, working with 10,000 hospitals).\n- **Driven:** They are motivated to take on significant roles, such as becoming an International Nutrition Advocate.\n- **Visionary:** They focus on large-scale, impactful change rather than small, incremental improvements.\n- **Confident:** The user expresses excitement and enthusiasm about their new role, indicating self-assurance.\n\n**Emotions:**\n- **Excited:** The user expresses enthusiasm about their new role, indicating a positive emotional state.\n- **Determined:** Their focus on achieving a global impact suggests a strong sense of purpose and resolve.\n\n**AI's Response Strategy:**\n- **Acknowledge and Validate:** Recognize the user's excitement and ambition to build rapport.\n- **Encourage and Support:** Offer positive reinforcement to motivate the user.\n- **Ask Open-Ended Questions:** Invite the user to elaborate on their goals and experiences to foster deeper engagement.\n- **Provide Resources or Ideas:** Offer support in the form of ideas, tools, or strategies that could help them achieve their goals.\n- **Maintain an Empathetic and Encouraging Tone:** Keep the conversation uplifting and constructive to align with the user's emotional state.",
+      "kind": "personality",
+      "timestamp": "2026-12-09",
+      "memory_strength": 1,
+      "last_recall_date": "2026-12-09"
+    },
+    {
+      "id": "f1c55222e48f49f090177ab6bacf7516",
+      "memory": "On December 9, 2026, Taylor David, working at the Global Nutrition Initiative, aims to revolutionize children's nutrition globally through adopted meal plans in 10,000 hospitals. Meanwhile, the user has been promoted to International Nutrition Advocate with the World Nutrition Organization, representing a major career milestone.",
+      "kind": "overall_history",
+      "timestamp": "2026-12-09",
+      "memory_strength": 1,
+      "last_recall_date": "2026-12-09"
+    },
+    {
+      "id": "8dd150ed26c84ba3930ad6fd7bbea56d",
+      "memory": "The user is ambitious, driven, visionary, and confident, with a strong sense of excitement and determination. The AI should acknowledge and validate their enthusiasm, offer encouragement, ask open-ended questions, provide supportive ideas, and maintain an empathetic and uplifting tone.",
+      "kind": "overall_personality",
+      "timestamp": "2026-12-09",
+      "memory_strength": 1,
+      "last_recall_date": "2026-12-09"
+    }
+  ]
+}

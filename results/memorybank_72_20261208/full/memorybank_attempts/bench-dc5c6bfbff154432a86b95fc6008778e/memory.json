@@ -1,0 +1,55 @@
+{
+  "adapter_version": "memorybank-adapted-v1",
+  "user_id": "bench-dc5c6bfbff154432a86b95fc6008778e",
+  "logical_date": "2026-12-09",
+  "records": [
+    {
+      "id": "dafc034ff616442fb9af6bba29377f4c",
+      "memory": "The user's personal best time in the charity 5K run was 27 minutes and 12 seconds (or 27:12). The user recently scored a goal in a recreational soccer game with their coworkers.",
+      "kind": "history",
+      "timestamp": "2026-12-09",
+      "memory_strength": 5,
+      "last_recall_date": "2026-12-09"
+    },
+    {
+      "id": "c905cd7308d940668c4732d9648c82cc",
+      "memory": "I'm training for another charity 5K run coming up and I was wondering if you could give me some tips on how to improve my endurance. By the way, I'm hoping to beat my personal best time of 25:50 this time around.",
+      "kind": "history",
+      "timestamp": "2026-12-09",
+      "memory_strength": 4,
+      "last_recall_date": "2026-12-09"
+    },
+    {
+      "id": "7124ff77894b4355a4453b5655a76a4f",
+      "memory": "**Summary of the Dialogue:**\n\n- **User's Background:** The user has a personal best time of 27:12 in a charity 5K run and recently scored a goal in a recreational soccer game with coworkers.  \n- **Training Goal:** The user is preparing for another charity 5K run and aims to improve their endurance and beat their previous personal best time of 25:50.  \n- **Request:** The user is seeking tips on how to enhance their endurance for the upcoming race.  \n\n**Main Themes:**  \n- Personal athletic goals and improvement  \n- Endurance training for a 5K run  \n- Motivation and progress in physical activities",
+      "kind": "summary",
+      "timestamp": "2026-12-09",
+      "memory_strength": 1,
+      "last_recall_date": "2026-12-09"
+    },
+    {
+      "id": "f85b69d5de7f44d397cec3a6a151eb69",
+      "memory": "**Summary of User's Personality Traits and Emotions:**\n\n**Personality Traits:**\n- **Goal-oriented:** The user is focused on improving their performance in a charity 5K run, indicating a strong sense of determination and ambition.\n- **Competitive:** They have a personal best time and are aiming to beat it, suggesting a competitive spirit.\n- **Motivated:** The user is actively training and seeking advice, showing a high level of motivation and commitment.\n- **Social and Team-oriented:** The user recently scored a goal in a recreational soccer game with coworkers, indicating a preference for social activities and teamwork.\n\n**Emotions:**\n- **Confident:** The user is confident enough to set a personal goal and seek advice on how to achieve it.\n- **Energetic and Positive:** The mention of a recent soccer goal and the enthusiasm for training suggest a positive and energetic mindset.\n- **Curious and Open to Learning:** The user is open to receiving tips and guidance, showing a willingness to learn and improve.\n\n**AI's Response Strategy:**\n- **Encourage and Support:** Acknowledge the user’s efforts and goals to build confidence and motivation.\n- **Provide Practical Tips:** Offer specific, actionable advice on improving endurance, such as training techniques, nutrition, and rest.\n- **Celebrate Achievements:** Recognize the user’s recent soccer goal to reinforce a positive attitude and highlight their progress.\n- **Maintain a Friendly and Encouraging Tone:** Keep the conversation supportive and uplifting to foster a positive interaction.",
+      "kind": "personality",
+      "timestamp": "2026-12-09",
+      "memory_strength": 1,
+      "last_recall_date": "2026-12-09"
+    },
+    {
+      "id": "5c0d3a77f233488183abca91e956c74f",
+      "memory": "On December 9, 2026, a user with a 5K personal best of 25:50 seeks tips to improve endurance for an upcoming charity 5K, aiming to beat their previous time. The conversation focuses on training strategies, personal athletic goals, and motivation in physical activities.",
+      "kind": "overall_history",
+      "timestamp": "2026-12-09",
+      "memory_strength": 1,
+      "last_recall_date": "2026-12-09"
+    },
+    {
+      "id": "5bded588e6f24afaa116d9839d7043fa",
+      "memory": "The user is goal-oriented, competitive, motivated, and social, with a confident and positive attitude. The AI should encourage, provide practical training tips, celebrate achievements, and maintain a friendly, supportive tone.",
+      "kind": "overall_personality",
+      "timestamp": "2026-12-09",
+      "memory_strength": 1,
+      "last_recall_date": "2026-12-09"
+    }
+  ]
+}

@@ -5,12 +5,20 @@ from casp_mem.schemas import Span
 
 # Keep delimiters and whitespace exactly where they appeared.
 BOUNDARY = re.compile(r'[。！？；;!?，,]|(?<!\bDr)\.|(?<=\bDr)\.(?!\s+(?-i:[A-Z]))|\b(?:if|when|unless|while|because)\b|如果|假如|除非|当|因为', re.I)
+SEGMENTATION_VERSION = 2
+_SHORT_LIST = re.compile(r'\b[A-Za-z]+(?:[-\'][A-Za-z]+)*(?:,\s+[A-Za-z]+(?:[-\'][A-Za-z]+)*)+,\s+(?:and|or)\s+[A-Za-z]+(?:[-\'][A-Za-z]+)*\b', re.I)
+_WEEKDAY_PAIR = re.compile(r'\b(?:Mon|Tues|Wednes|Thurs|Fri|Satur|Sun)days?,\s*(?:and\s+)?(?:Mon|Tues|Wednes|Thurs|Fri|Satur|Sun)days?\b', re.I)
 
 def segment(text):
     if not text:
         return []
     cuts = {0, len(text)}
+    lists = [(m.start(), m.end()) for regex in (_SHORT_LIST, _WEEKDAY_PAIR) for m in regex.finditer(text)]
     for m in BOUNDARY.finditer(text):
+        if m.group() == ',':
+            i = m.start()
+            if (i > 0 and i + 1 < len(text) and text[i-1].isdigit() and text[i+1].isdigit()) or any(a <= i < b for a, b in lists):
+                continue
         cuts.add(m.end() if len(m.group()) == 1 else m.start())
     boundaries = sorted(cuts)
     spans = [Span(i, a, b) for i, (a, b) in enumerate(zip(boundaries, boundaries[1:])) if b > a]

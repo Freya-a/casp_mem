@@ -1,0 +1,55 @@
+{
+  "adapter_version": "memorybank-adapted-v1",
+  "user_id": "bench-c45e3ba1700740fb8e47340f833dbc1e",
+  "logical_date": "2026-12-09",
+  "records": [
+    {
+      "id": "9fe51bf2547047b188139be192b00f0e",
+      "memory": "The user had met Alex from Germany only once before planning to meet again. The user met Alex from Germany at a music festival and bonded over shared love of indie rock music.",
+      "kind": "history",
+      "timestamp": "2026-12-09",
+      "memory_strength": 5,
+      "last_recall_date": "2026-12-09"
+    },
+    {
+      "id": "df90bfa6f6014dddac5dc974b6fa7d5a",
+      "memory": "I'm planning a trip to Germany soon and was wondering if you could recommend some indie rock music venues in Berlin. By the way, speaking of Germany, I've got a friend Alex from there who I met at a music festival, and we've met up twice already - he's really cool.",
+      "kind": "history",
+      "timestamp": "2026-12-09",
+      "memory_strength": 4,
+      "last_recall_date": "2026-12-09"
+    },
+    {
+      "id": "b04e4c4611ff45e796a5766c6e34bbf1",
+      "memory": "**Summary of the Dialogue:**\n\n- **Background:** The user met Alex, a German, once before at a music festival where they bonded over a shared love for indie rock music.  \n- **Current Plan:** The user is planning a trip to Germany and is seeking recommendations for indie rock music venues in Berlin.  \n- **Personal Connection:** The user mentions Alex again, noting they have met twice and describes Alex as \"really cool.\"  \n\n**Main Themes:**  \n- Shared interest in indie rock music  \n- Planning a trip to Germany  \n- Reconnecting with a friend from Germany",
+      "kind": "summary",
+      "timestamp": "2026-12-09",
+      "memory_strength": 1,
+      "last_recall_date": "2026-12-09"
+    },
+    {
+      "id": "c1e5be2465ef4018aa4468cb0ef2023d",
+      "memory": "**Summary of User's Personality Traits and Emotions:**\n\n**Personality Traits:**\n- **Curious and Enthusiastic:** The user is eager to learn and explore new experiences, as shown by their interest in indie rock music venues in Berlin.\n- **Social and Friendly:** They mention a friend from Germany, indicating a sociable nature and a willingness to form connections.\n- **Open-Minded:** The user is open to meeting new people and engaging in cultural experiences, as seen in their interest in reconnecting with Alex.\n- **Adventurous:** Planning a trip to Germany and seeking out music venues suggests a desire for new and exciting experiences.\n\n**Emotions:**\n- **Excited:** The user seems excited about the upcoming trip and the possibility of reuniting with Alex.\n- **Nostalgic:** They mention having met Alex before, indicating a sense of fondness and nostalgia for past experiences.\n- **Confident:** The user is comfortable sharing personal details about their friend, which suggests a level of self-assurance.\n\n**AI's Response Strategy:**\n- **Engage with Enthusiasm:** Acknowledge the user’s excitement and show interest in their plans.\n- **Provide Useful Information:** Offer specific recommendations for indie rock venues in Berlin to meet the user’s request.\n- **Encourage Connection:** Suggest ways to reconnect with Alex, such as sharing music or planning a meetup, to support the user’s social interests.\n- **Maintain a Friendly and Supportive Tone:** Keep the conversation warm and inviting to foster a positive interaction.",
+      "kind": "personality",
+      "timestamp": "2026-12-09",
+      "memory_strength": 1,
+      "last_recall_date": "2026-12-09"
+    },
+    {
+      "id": "3a54869984274a5688f68bccb3f643e9",
+      "memory": "In December 2026, a user planning a trip to Germany seeks indie rock music venue recommendations in Berlin, reconnecting with a German friend, Alex, whom they met at a music festival and describe as \"really cool.\" The conversation centers on their shared love for indie rock and the user's desire to visit Germany.",
+      "kind": "overall_history",
+      "timestamp": "2026-12-09",
+      "memory_strength": 1,
+      "last_recall_date": "2026-12-09"
+    },
+    {
+      "id": "985ad410fce04a559e39531e0631d7b8",
+      "memory": "The user is curious, social, open-minded, and adventurous, with emotions of excitement and nostalgia. The AI should respond with enthusiasm, provide useful information, encourage connection, and maintain a friendly tone.",
+      "kind": "overall_personality",
+      "timestamp": "2026-12-09",
+      "memory_strength": 1,
+      "last_recall_date": "2026-12-09"
+    }
+  ]
+}

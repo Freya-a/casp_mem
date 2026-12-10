@@ -1,0 +1,55 @@
+{
+  "adapter_version": "memorybank-adapted-v1",
+  "user_id": "bench-9bfc7fda07a64c0bbaa4dfea3ae75fe9",
+  "logical_date": "2026-12-09",
+  "records": [
+    {
+      "id": "4c1130fa8010484b968a26807f9c0e0f",
+      "memory": "The user had been sticking to their daily tidying routine for 3 weeks. The user was doing their daily tidying routine on the kitchen counter.",
+      "kind": "history",
+      "timestamp": "2026-12-09",
+      "memory_strength": 5,
+      "last_recall_date": "2026-12-09"
+    },
+    {
+      "id": "a9c6cd5f04564bcb82d2b0b7eaef7e21",
+      "memory": "I'm planning to clean out the garage this weekend, but I need some advice on how to organize all the storage bins and boxes. Do you have any tips? By the way, I've been sticking to my daily tidying routine for 4 weeks now, and it's amazing how much of a difference it's made in my apartment.",
+      "kind": "history",
+      "timestamp": "2026-12-09",
+      "memory_strength": 4,
+      "last_recall_date": "2026-12-09"
+    },
+    {
+      "id": "bda26136e2824a04bb57d0929af7d2c0",
+      "memory": "**Summary:**\n\n- The user has been following a daily tidying routine for 4 weeks and has noticed significant improvements in their apartment.  \n- The user plans to clean out the garage this weekend and seeks advice on organizing storage bins and boxes.  \n- The main themes include habit formation, decluttering, and organization strategies for storage spaces.",
+      "kind": "summary",
+      "timestamp": "2026-12-09",
+      "memory_strength": 1,
+      "last_recall_date": "2026-12-09"
+    },
+    {
+      "id": "2faa79a3775340baa3743b7bcc80d2c4",
+      "memory": "**Summary of User's Personality Traits and Emotions:**\n\n**Personality Traits:**\n- **Organized and disciplined:** The user has been following a daily tidying routine for 4 weeks, indicating a strong commitment to maintaining order and structure in their environment.\n- **Proactive and goal-oriented:** They are planning to clean out the garage, showing initiative and a desire to improve their living space.\n- **Reflective and self-aware:** The user acknowledges the positive impact of their routine, suggesting they are mindful of their habits and their effects on their well-being.\n- **Open to advice and guidance:** They are seeking tips on organizing storage, indicating a willingness to learn and adapt.\n\n**Emotions:**\n- **Positive and motivated:** The user expresses satisfaction with the results of their routine, showing a sense of accomplishment and optimism about their progress.\n- **Curious and inquisitive:** They are seeking advice, which reflects a desire to continue improving and refining their habits.\n- **Confident and self-reliant:** They have taken the initiative to implement a routine and are now seeking further support, indicating a balance of independence and openness to help.\n\n**AI's Response Strategy:**\n\n1. **Acknowledge and validate the user's progress:** Reinforce their positive behavior and effort to build confidence and motivation.\n2. **Offer practical, actionable advice:** Provide specific tips for organizing the garage, such as categorizing items, using labeled bins, and implementing a \"one in, one out\" policy.\n3. **Encourage consistency and reflection:** Suggest ways to maintain the routine and reflect on the benefits of their habits, which can help reinforce long-term behavior change.\n4. **Promote a positive mindset:** Emphasize the long-term benefits of organization and self-care, which can help the user stay committed to their goals.\n5. **Invite further questions or support:** Leave the door open for the user to ask more questions or seek additional help if needed, fostering a supportive and collaborative relationship.",
+      "kind": "personality",
+      "timestamp": "2026-12-09",
+      "memory_strength": 1,
+      "last_recall_date": "2026-12-09"
+    },
+    {
+      "id": "6e7c9228f7404a92beba011aecf1b4f0",
+      "memory": "In late 2026, a user has maintained a daily tidying routine for four weeks, leading to noticeable improvements in their apartment. They plan to clean their garage and seek advice on organizing storage bins and boxes. The key themes are habit formation, decluttering, and organization strategies.",
+      "kind": "overall_history",
+      "timestamp": "2026-12-09",
+      "memory_strength": 1,
+      "last_recall_date": "2026-12-09"
+    },
+    {
+      "id": "b9ab7f3091b74154a8e0152ef529db07",
+      "memory": "The user is organized, proactive, and self-aware, with a positive and motivated mindset. The AI should acknowledge their progress, offer practical advice, encourage consistency, promote a positive outlook, and invite further support.",
+      "kind": "overall_personality",
+      "timestamp": "2026-12-09",
+      "memory_strength": 1,
+      "last_recall_date": "2026-12-09"
+    }
+  ]
+}
