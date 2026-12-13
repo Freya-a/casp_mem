@@ -4,16 +4,16 @@
 
 | 方法版本 | 固定代码 | 说明 |
 | --- | --- | --- |
-| [CASP v1.0.0（旧版）](https://github.com/Freya-a/casp_mem/tree/casp-results-scored-20261208) | `eaa7f923c201f2fcc7902f50c26e9d69dfb21c2a` | 2026-12-08 的旧版基准，已有标签为 `casp-results-scored-20261208`。 |
-| [CASP v2.0.0（改进版）](https://github.com/Freya-a/casp_mem/tree/casp-improved-baselines-20261210) | `acc1bb3e07839e17f49654980327a49a1f2f178b` | 2026-12-10 的改进版，已有标签为 `casp-improved-baselines-20261210`；对应 `casp_v2_72_20261209` 实验记录中的方法源码。 |
+| [CASP v1.0.0（旧版）](https://github.com/Freya-a/casp_mem/tree/casp-v1.0.0) | `eaa7f923c201f2fcc7902f50c26e9d69dfb21c2a` | 2026-12-08 的旧版基准，原有标签为 `casp-results-scored-20261208`。 |
+| [CASP v2.0.0（改进版）](https://github.com/Freya-a/casp_mem/tree/casp-v2.0.0) | `acc1bb3e07839e17f49654980327a49a1f2f178b` | 2026-12-10 的改进版，原有标签为 `casp-improved-baselines-20261210`；对应 `casp_v2_72_20261209` 实验记录中的方法源码。 |
 
 以上版本号用于区分 **CASP 方法快照**，与 `pyproject.toml` 中的 Python 软件包版本、单条记忆的 `casp_version` 各自独立。v2 相比 v1 调整了范围复核、部分文本切分和异常回退等逻辑。旧标签继续保留。
 
 以后方法出现重要变化时，提交确定的代码后新建方法标签（例如 `casp-v2.1.0`）；小修复可用 `casp-v2.0.1`，重大方法变更可用 `casp-v3.0.0`。已发布的标签不移动。实验记录应同时保存方法版本、完整 Git 提交号、配置、模型和数据集信息；如果工作区有未提交修改，还需保存差异或源码快照，不能只用标签代表实际运行代码。标签只是代码快照，复现实验仍需相应的模型、数据和配置。
 
 ```bash
-git checkout casp-results-scored-20261208  # 查看旧版；以分离 HEAD 状态检出
-git checkout casp-improved-baselines-20261210  # 查看改进版
+git checkout casp-v1.0.0  # 查看旧版；以分离 HEAD 状态检出
+git checkout casp-v2.0.0  # 查看改进版
 ```
 
 独立的实验代码；基线是从 `../mem0_halumem_diagnosis/mem0_v0.1.118_local/` 复制的、已适配 Qwen3-8B 的 Mem0 0.1.118，**并非未经修改的官方原版**。CASP-Mem 没有修改复制版 `mem0/`；来源和逐文件 SHA-256 见 `docs/mem0-copy-sha256.txt`。本轮没有启动模型服务或使用既有持久化库；模型和真实服务尚未联调。
