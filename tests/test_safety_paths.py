@@ -92,6 +92,29 @@ def test_inferred_delete_uses_guard_with_raw_evidence_and_preserves_uncertain():
     assert result['event'] == 'RETAIN' and seen == [('tea and music','raw evidence')]
 
 
+def test_delete_guard_prepares_prune_inference_before_ordered_commit():
+    from casp_mem.integration.delete_guard import DeleteGuard
+    old = 'bad. good.'
+    prepared_update = ({'data': old, 'user_id': 'u'}, SimpleNamespace(text=' good.'))
+    calls = []
+    adapter = SimpleNamespace(
+        _get=lambda *args: SimpleNamespace(payload={'data': old, 'user_id': 'u'}),
+        _prepare_update=lambda memory_id, **kwargs: calls.append(('prepare', kwargs)) or prepared_update,
+        pipeline=SimpleNamespace(llm=SimpleNamespace(classify_delete=lambda *args: {
+            'decision': 'PRUNE', 'reason': 'first fact invalid', 'invalid_span_ids': [0]})),
+        update=lambda memory_id, **kwargs: calls.append(('commit', kwargs)) or {
+            'id': memory_id, 'event': 'UPDATE', 'memory': 'good.', 'stages': ['step1', 'step4']})
+    guard = DeleteGuard(adapter)
+
+    plan = guard.prepare('id', 'new evidence', 'u', prepare_update=True)
+    result = guard.handle('id', 'new evidence', 'u', prepared=plan)
+
+    assert calls[0] == ('prepare', {'raw_evidence': 'new evidence', 'user_id': 'u', 'forced_seeds': [0]})
+    assert calls[1][0] == 'commit'
+    assert calls[1][1]['forced_seeds'] == [0] and calls[1][1]['_prepared'] is prepared_update
+    assert result['event'] == 'UPDATE' and result['delete_resolution'] == 'PRUNED_OR_ADAPTED'
+
+
 def test_partial_delete_runs_pipeline_and_preserves_locked_characters():
     from casp_mem.pipeline import Pipeline
     class LLM:

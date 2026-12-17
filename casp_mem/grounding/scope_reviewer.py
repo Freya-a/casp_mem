@@ -1,11 +1,12 @@
 from casp_mem.errors import GuardViolation
 from casp_mem.schemas import ScopeDecision
 import logging
+import inspect
 import re
 
 logger = logging.getLogger(__name__)
 
-LABELS = {'ATTR_CONFLICT', 'CONDITION_SHIFT', 'CASCADED_INVALID', 'LOCKED_INVARIANT', 'UNCERTAIN'}
+LABELS = {'ATTR_CONFLICT', 'CONDITION_SHIFT', 'CASCADED_INVALID', 'LOCKED_INVARIANT', 'UNCERTAIN', 'ADDITIVE', 'REPAIR_REFERENCE'}
 UNREVIEWED_REASON = 'Unselected span omitted from review; preserved by default'
 
 
@@ -14,21 +15,33 @@ def _require_complete(result):
         raise GuardViolation('semantic review incomplete')
     return result
 
-def review(llm, text, evidence, spans, selected):
-    rows = llm.review(text, evidence, spans, selected)
+def _call_with_thinking(method, *args, thinking):
+    parameters = inspect.signature(method).parameters.values()
+    supports_mode = any(p.name == 'thinking' or p.kind == inspect.Parameter.VAR_KEYWORD for p in parameters)
+    return method(*args, thinking=thinking) if supports_mode else method(*args)
+
+
+def review(llm, text, evidence, spans, selected, *, thinking=False, escalate_uncertain=True):
+    rows = _call_with_thinking(llm.review, text, evidence, spans, selected, thinking=thinking)
     try:
         result = _validate(rows, spans, selected, text)
     except ValueError as exc:
         repair = getattr(llm, 'repair_review', None)
         if not callable(repair):
             raise
-        rows = repair(text, evidence, spans, selected, rows, str(exc))
-        return _require_complete(_validate(rows, spans, selected, text))
+        rows = _call_with_thinking(repair, text, evidence, spans, selected, rows, str(exc), thinking=thinking)
+        result = _require_complete(_validate(rows, spans, selected, text))
     if any(d.reason == UNREVIEWED_REASON for d in result) and callable(getattr(llm, 'repair_review', None)):
-        rows = llm.repair_review(text, evidence, spans, selected, rows, 'Review is incomplete; decide every span explicitly.')
-        return _require_complete(_validate(rows, spans, selected, text))
-    if any(d.label == 'UNCERTAIN' for d in result) and callable(getattr(llm, 'repair_review', None)):
-        rows = llm.repair_review(text, evidence, spans, selected, rows, 'Distinguish independent preserved facts from genuinely uncertain relationships; keep genuine uncertainty.')
+        rows = _call_with_thinking(llm.repair_review, text, evidence, spans, selected, rows,
+                                   'Review is incomplete; decide every span explicitly.', thinking=thinking)
+        result = _require_complete(_validate(rows, spans, selected, text))
+    if any(d.label == 'UNCERTAIN' for d in result) and escalate_uncertain and not thinking:
+        repair = getattr(llm, 'repair_review', None)
+        if callable(repair):
+            rows = _call_with_thinking(repair, text, evidence, spans, selected, rows,
+                                       'Distinguish independent preserved facts from genuinely uncertain relationships; keep genuine uncertainty.', thinking=True)
+        else:
+            rows = _call_with_thinking(llm.review, text, evidence, spans, selected, thinking=True)
         return _require_complete(_validate(rows, spans, selected, text))
     return result
 
@@ -80,25 +93,32 @@ def _validate(rows, spans, selected, text=None, allow_selected_locked=False):
     return [result[s.id] for s in spans]
 
 
-def screen(llm, text, evidence, spans, candidates):
-    rows = llm.screen_candidates(text, evidence, spans, candidates)
+def screen(llm, text, evidence, spans, candidates, *, thinking=False, escalate_uncertain=True):
+    rows = _call_with_thinking(llm.screen_candidates, text, evidence, spans, candidates, thinking=thinking)
     try:
         result = _validate(rows, spans, candidates, text, allow_selected_locked=True)
     except ValueError as exc:
-        if not hasattr(llm, 'repair_candidate_screen'):
+        repair = getattr(llm, 'repair_candidate_screen', None)
+        if not callable(repair):
             raise
-        rows = llm.repair_candidate_screen(text, evidence, spans, candidates, rows, str(exc))
-        return _require_complete(_validate(rows, spans, candidates, text, allow_selected_locked=True))
+        rows = _call_with_thinking(repair, text, evidence, spans, candidates, rows, str(exc), thinking=thinking)
+        result = _require_complete(_validate(rows, spans, candidates, text, allow_selected_locked=True))
     if any(d.reason == UNREVIEWED_REASON for d in result) and callable(getattr(llm, 'repair_candidate_screen', None)):
-        rows = llm.repair_candidate_screen(text, evidence, spans, candidates, rows, 'Review is incomplete; decide every span explicitly.')
-        return _require_complete(_validate(rows, spans, candidates, text, allow_selected_locked=True))
-    if any(d.label == 'UNCERTAIN' for d in result) and callable(getattr(llm, 'repair_candidate_screen', None)):
-        rows = llm.repair_candidate_screen(text, evidence, spans, candidates, rows, 'Distinguish independent preserved facts from genuinely uncertain relationships; keep genuine uncertainty.')
+        rows = _call_with_thinking(llm.repair_candidate_screen, text, evidence, spans, candidates, rows,
+                                   'Review is incomplete; decide every span explicitly.', thinking=thinking)
+        result = _require_complete(_validate(rows, spans, candidates, text, allow_selected_locked=True))
+    if any(d.label == 'UNCERTAIN' for d in result) and escalate_uncertain and not thinking:
+        repair = getattr(llm, 'repair_candidate_screen', None)
+        if callable(repair):
+            rows = _call_with_thinking(repair, text, evidence, spans, candidates, rows,
+                                       'Distinguish independent preserved facts from genuinely uncertain relationships; keep genuine uncertainty.', thinking=True)
+        else:
+            rows = _call_with_thinking(llm.screen_candidates, text, evidence, spans, candidates, thinking=True)
         return _require_complete(_validate(rows, spans, candidates, text, allow_selected_locked=True))
     return result
 
 
-def resolve_temporal_shifts(llm, text, evidence, spans, decisions):
+def resolve_temporal_shifts(llm, text, evidence, spans, decisions, *, thinking=False):
     classify = getattr(llm, 'classify_temporal_change', None)
     if not callable(classify):
         return decisions
@@ -112,13 +132,13 @@ def resolve_temporal_shifts(llm, text, evidence, spans, decisions):
             result.append(decision)
             continue
         span = by_id[decision.span_id]
-        verdict = classify(text[span.start:span.end], evidence)
+        verdict = _call_with_thinking(classify, text[span.start:span.end], evidence, thinking=thinking)
         if (isinstance(verdict, dict) and verdict.get('kind', verdict.get('type')) == 'TEMPORAL_REPLACEMENT'
                 and (not isinstance(verdict.get('old_quote'), str) or verdict['old_quote'] not in evidence
                      or not isinstance(verdict.get('new_quote'), str) or verdict['new_quote'] not in evidence)):
             repair = getattr(llm, 'repair_temporal_change', None)
             if callable(repair):
-                verdict = repair(text[span.start:span.end], evidence, verdict, 'Temporal quotes must be exact evidence substrings with past and present markers.')
+                verdict = _call_with_thinking(repair, text[span.start:span.end], evidence, verdict, 'Temporal quotes must be exact evidence substrings with past and present markers.', thinking=thinking)
         old_quote = verdict.get('old_quote') if isinstance(verdict, dict) else None
         new_quote = verdict.get('new_quote') if isinstance(verdict, dict) else None
         reason = verdict.get('reason') if isinstance(verdict, dict) else None
@@ -136,7 +156,7 @@ def resolve_temporal_shifts(llm, text, evidence, spans, decisions):
     return result
 
 
-def resolve_independent_uncertainty(llm, text, evidence, spans, decisions, scores):
+def resolve_independent_uncertainty(llm, text, evidence, spans, decisions, scores, *, thinking=True):
     classify = getattr(llm, 'classify_independence', None)
     changed = {d.span_id for d in decisions if d.label in {'ATTR_CONFLICT', 'CONDITION_SHIFT', 'CASCADED_INVALID'}}
     if not callable(classify) or not changed:
@@ -156,7 +176,7 @@ def resolve_independent_uncertainty(llm, text, evidence, spans, decisions, score
         if (decision.label == 'UNCERTAIN' and decision.span_id not in related
                 and isinstance(score, (int, float)) and score < .2):
             s = by_id[decision.span_id]
-            verdict = classify(text[s.start:s.end], changed_text, evidence)
+            verdict = _call_with_thinking(classify, text[s.start:s.end], changed_text, evidence, thinking=thinking)
             if (isinstance(verdict, dict) and verdict.get('verdict') == 'INDEPENDENT'
                     and isinstance(verdict.get('reason'), str) and verdict['reason'].strip()):
                 decision = ScopeDecision(decision.span_id, 'LOCKED_INVARIANT', verdict['reason'])

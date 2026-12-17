@@ -4,6 +4,7 @@
 
 | 方法版本 | 固定代码 | 说明 |
 | --- | --- | --- |
+| [CASP v3.0.0（方法完善版）](https://github.com/Freya-a/casp_mem/tree/casp-v3.0.0) | `casp-v3.0.0` 标签指向的提交 | 完善方法，已经在 bemula 和 halumem 探针试过，效果还行，换 8b-awq 模型。探针只是小样本验证；各次实际运行的模型、配置和源码哈希以实验记录为准。 |
 | [CASP v1.0.0（旧版）](https://github.com/Freya-a/casp_mem/tree/casp-v1.0.0) | `eaa7f923c201f2fcc7902f50c26e9d69dfb21c2a` | 2026-12-08 的旧版基准，原有标签为 `casp-results-scored-20261208`。 |
 | [CASP v2.0.0（改进版）](https://github.com/Freya-a/casp_mem/tree/casp-v2.0.0) | `acc1bb3e07839e17f49654980327a49a1f2f178b` | 2026-12-10 的改进版，原有标签为 `casp-improved-baselines-20261210`；对应 `casp_v2_72_20261209` 实验记录中的方法源码。 |
 
@@ -31,8 +32,8 @@ git checkout casp-v2.0.0  # 查看改进版
 ## 算法和边界
 
 1. 原文 SHA-256、偏移覆盖、完整标注及标注模型/接口、提示版本、切分规则和前提开关均匹配才复用缓存；不满足时重新标注。更新后的候选文本重新标注后才缓存，标注失败则清空缓存。按标点和条件连接词过切分，Python 字符偏移为 `[start,end)`，严格验证连续性及拼接还原。Qwen 非思考模式标注断言、条件、作用域、修饰关系和前提；结构异常直接拒绝。前提开关关闭时不请求也不使用前提。
-2. CPU NLI 对证据与各跨度/前提打分；矛盾达到 `contradiction_threshold` 的是种子，条件跨度与证据的蕴含达到阈值也作为条件触发种子。无种子拒绝。对非种子，反事实与原上下文都排除当前跨度，再取 `max(0, 原蕴含 - 反事实蕴含)`。不以代词过滤任何跨度。
-3. `a_i = modification_cost`；`b_i = miss_cost * max(该跨度及前提最大矛盾分, ΔP_i)`；对于标注 `modifies_id=j` 的跨度 i 建立 `j→i`，`w_ji=dependency_weight`。`propagation` 为 λ。精确枚举所有自由二元变量，强制种子为 1，按字典序打破同成本平局；为控制资源，超过 `max_spans`（默认 22）直接拒绝。反事实关闭时 ΔP=0 且不调用相应 NLI。思考模式复核只接受规定标签与理由；选中项不能改为锁定，`UNCERTAIN` 拒绝。
+2. NLI 默认使用 CUDA（显存不足时回退 CPU），对证据与各跨度/前提进行小批量打分；矛盾达到 `contradiction_threshold` 的是种子，条件跨度与证据的蕴含达到阈值也作为条件触发种子。无种子拒绝。对非种子，反事实与原上下文都排除当前跨度，再取 `max(0, 原蕴含 - 反事实蕴含)`。不以代词过滤任何跨度。
+3. `a_i = modification_cost`；`b_i = miss_cost * max(该跨度及前提最大矛盾分, ΔP_i)`；对于标注 `modifies_id=j` 的跨度 i 建立 `j→i`，`w_ji=dependency_weight`。`propagation` 为 λ。精确枚举所有自由二元变量，强制种子为 1，按字典序打破同成本平局；为控制资源，超过 `max_spans`（默认 22）直接拒绝。反事实关闭时 ΔP=0 且不调用相应 NLI。语义复核默认使用非思考模式及 JSON schema；候选跨度的矛盾或蕴含概率处于 `[0.3, 0.7]` 时直接开启思考模式，非思考结果含 `UNCERTAIN` 时再以思考模式复核。区间由 `scope_ambiguity_low/high` 配置；`scope_review_thinking` 可设为 `auto`、`always` 或 `never`。复核只接受规定标签与理由，最终仍为 `UNCERTAIN` 时拒绝。
 4. 非思考模式仅获得影响跨度和相邻跨度。每个影响跨度恰好一条局部补丁，检查失败最多重生成一次。条件变化必须使用条件分叉；旧、新分支分别须是原文、证据和补丁中可核对的原样子串；锚点必须是原文或证据与补丁均存在的原样子串，且包含保守的时间/条件/地点提示，无法识别即拒绝。该字符规则与模型/NLI 复核不能证明锚点语义一定正确，需要人工与真实模型评估。关闭分叉遇到此类变化拒绝。
 5. 原文锁定跨度按原偏移逐字符拼接，接缝不修改它们。审计锁定跨度邻接窗口的蕴含与矛盾，并双向检查候选整体与证据的矛盾。**局部窗口包含目标跨度时蕴含可能偏高**；字符硬锁定只保证被判为锁定的文字不变，不能证明语义正确或影响范围定位准确。NLI 的阈值是可配置的实验默认值，未经真实数据校准；输入超过模型最大长度会被 tokenizer 截断。
 
@@ -48,7 +49,7 @@ Mem0 推断的 `DELETE` 先由独立 `delete_guard` 用原始证据判断整条�
 
 ## 运行
 
-先放入三个本地模型，配置合适的 Qwen OpenAI-compatible 服务地址与 served model name。按 `pyproject.toml` 安装依赖到独立 Python 3.10+ 环境，并可在新环境安装复制的 `mem0_v0.1.118_local` 以提供基线依赖及 `mem0ai` 包元数据（本机现有旧项目 `.venv` 可用于离线测试；它不会被复制或修改）。实际服务需支持 `response_format=json_object` 及 `chat_template_kwargs.enable_thinking`，并返回可识别的思考内容；否则调用会报错，不会静默伪造标注。旧项目现有 `local_llm_server.py` 固定关闭思考模式、忽略该参数，不能直接承担完整方法的语义终审；需另行提供支持思考模式的兼容服务后联调。
+先放入三个本地模型，配置合适的 Qwen OpenAI-compatible 服务地址与 served model name。按 `pyproject.toml` 安装依赖到独立 Python 3.10+ 环境，并可在新环境安装复制的 `mem0_v0.1.118_local` 以提供基线依赖及 `mem0ai` 包元数据（本机现有旧项目 `.venv` 可用于离线测试；它不会被复制或修改）。实际服务需支持 `response_format=json_object`、`response_format=json_schema`（用于非思考语义复核）及 `chat_template_kwargs.enable_thinking`，开启思考时还需返回可识别的思考内容；否则调用会报错，不会静默伪造标注。旧项目现有 `local_llm_server.py` 固定关闭思考模式、忽略该参数，不能直接承担完整方法的语义终审；需另行提供支持思考模式的兼容服务后联调。
 
 ```bash
 cd ~/ld/system/casp_mem_project

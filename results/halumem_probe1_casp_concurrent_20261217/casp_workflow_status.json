@@ -1,0 +1,54 @@
+{
+  "stage": "completed",
+  "started_at": "2026-12-17T10:01:31+0800",
+  "gpu_before_start": {
+    "free_mib": 20977,
+    "total_mib": 24564,
+    "compute": [
+      {
+        "pid": 1295080,
+        "used_mib": 2912
+      }
+    ]
+  },
+  "gpu_memory_utilization": "0.75",
+  "max_model_len": 16000,
+  "max_num_seqs": 4,
+  "prefix_caching": true,
+  "run_dir": "/home/shu1004/ld/system/casp_mem_project/results/halumem_probe1_casp_concurrent_20261217/casp",
+  "logs": {
+    "workflow": "/home/shu1004/ld/system/casp_mem_project/results/halumem_probe1_casp_concurrent_20261217/casp_workflow.log",
+    "vllm": "/home/shu1004/ld/system/casp_mem_project/results/halumem_probe1_casp_concurrent_20261217/casp_vllm.log",
+    "inference": "/home/shu1004/ld/system/casp_mem_project/results/halumem_probe1_casp_concurrent_20261217/casp_inference.log",
+    "scoring": "/home/shu1004/ld/system/casp_mem_project/results/halumem_probe1_casp_concurrent_20261217/casp_scoring.log"
+  },
+  "service_pid": 2987285,
+  "service_ready_at": "2026-12-17T10:02:12+0800",
+  "gpu_after_service_start": {
+    "free_mib": 2636,
+    "total_mib": 24564,
+    "compute": [
+      {
+        "pid": 1295080,
+        "used_mib": 2912
+      },
+      {
+        "pid": 2987600,
+        "used_mib": 18338
+      }
+    ]
+  },
+  "inference_completed_at": "2026-12-17T14:26:03+0800",
+  "gpu_after_stop": {
+    "free_mib": 20977,
+    "total_mib": 24564,
+    "compute": [
+      {
+        "pid": 1295080,
+        "used_mib": 2912
+      }
+    ]
+  },
+  "completed_at": "2026-12-17T14:33:19+0800",
+  "elapsed_seconds": 16307.2
+}

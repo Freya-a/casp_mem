@@ -1,5 +1,8 @@
 experiment: full
 seed: 42
+retrieval:
+  limit: 100
+  query_prompt: false
 models:
   llm_path: model/Qwen3-8B
   llm_service_url: http://127.0.0.1:18888/v1
@@ -19,6 +22,13 @@ modules:
   multi_anchor: true
   split_condition: true
   fallback_add: false
+  independent_actions: true
+  scope_localization: true
+  local_audit: true
+  free_rewrite: false
+  scope_review_thinking: never
+  scope_ambiguity_low: 0.3
+  scope_ambiguity_high: 0.7
   fast_scope_review: true
   fast_scope_threshold: 0.95
   casp_max_output_tokens: 4096

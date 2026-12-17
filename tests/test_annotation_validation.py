@@ -189,14 +189,14 @@ def test_client_review_repair_passes_all_spans_and_missing_error():
     from casp_mem.clients.llm_client import QwenClient
     client = QwenClient.__new__(QwenClient)
     calls = []
-    def fake_json(instruction, payload, thinking=False):
+    def fake_json(instruction, payload, thinking=False, schema=None):
         calls.append((instruction, payload, thinking))
         return {'decisions': decision_rows()}
     client._json = fake_json
     client.repair_review(TEXT, 'new evidence', SPANS, {SPANS[0].id}, [], 'missing')
     assert [s['id'] for s in calls[0][1]['spans']] == [s.id for s in SPANS]
     assert calls[0][1]['validation_error'] == 'missing'
-    assert calls[0][2] is True
+    assert calls[0][2] is False
 
 
 def test_title_abbreviation_is_not_split_from_doctor_name():

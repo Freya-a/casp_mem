@@ -24,11 +24,12 @@ if str(ROOT) not in sys.path:sys.path.insert(0,str(ROOT))
 
 
 class UpdateFailure(RuntimeError):
-    def __init__(self,message,model_calls,completed_actions=None,filtered_invalid_actions=None):
+    def __init__(self,message,model_calls,completed_actions=None,filtered_invalid_actions=None,action_audit=None):
         super().__init__(message)
         self.model_calls=model_calls
         self.completed_actions=completed_actions
         self.filtered_invalid_actions=filtered_invalid_actions
+        self.action_audit=action_audit
 
 
 def jsonable(obj):
@@ -108,7 +109,7 @@ def run_sample(sample,method,backend,user_id):
         record['qa_invariant_before_pred']=ask(question)
         phase='update'
         snapshot=backend.snapshot(user_id) if hasattr(backend,'snapshot') else None
-        update_failed=False
+        update_failed=False;partial_update=False
         start=time.perf_counter()
         try:outcome=backend.update(sample['new_evidence'],user_id)
         except UpdateFailure as exc:
@@ -136,8 +137,10 @@ def run_sample(sample,method,backend,user_id):
                 record['pred_affected_ids'],record['scope_unavailable_reason']=scope_from_result(sample,record['result'],seed_id)
                 if guard and not fallback:
                     update_failed=True
+                    partial_update=isinstance(record['result'],dict) and isinstance(record['result'].get('action_audit'),dict)
+                    if partial_update:record['partial_update']=True
                     record.update(failed_phase='update',error_type='GuardRejected',error=outcome.get('error') or 'Guard rejected update')
-        if update_failed:
+        if update_failed and not partial_update:
             if snapshot is None:raise RuntimeError('cannot restore update: snapshot unavailable')
             backend.restore(user_id,snapshot)
             record['rollback_applied']=True
@@ -221,6 +224,21 @@ def configure_casp_client(adapter):
     llm.client=llm.client.with_options(timeout=900)
 
 
+def configure_query_prompt(embedder, enabled):
+    """Use the model's query prompt only for searches; stored facts remain unchanged."""
+    if type(enabled) is not bool: raise ValueError('query_prompt must be a boolean')
+    if not enabled: return
+    model = getattr(embedder, 'model', None)
+    if model is None or not callable(getattr(model, 'encode', None)):
+        raise ValueError('query prompt requires a local sentence-transformer embedder')
+    original = embedder.embed
+    def embed(text, memory_action=None):
+        if memory_action == 'search':
+            return model.encode(text, convert_to_numpy=True, prompt_name='query').tolist()
+        return original(text, memory_action)
+    embedder.embed = embed
+
+
 class RealBackend:
     """Mem0/CASP implementation; all communication occurs only on execution."""
     def __init__(self,method,cfg,outdir):
@@ -235,6 +253,10 @@ class RealBackend:
         import mem0.memory.main as main
         main.mem0_dir=str(outdir/'mem0_internal')
         obj=build(cfg,outdir,mem0);self.memory=obj if method=='mem0' else obj.memory;self.adapter=None if method=='mem0' else obj
+        retrieval=cfg.get('retrieval',{})
+        self.retrieval_limit=retrieval.get('limit',100)
+        if type(self.retrieval_limit) is not int or self.retrieval_limit < 1:raise ValueError('retrieval limit must be a positive integer')
+        configure_query_prompt(self.memory.embedding_model,retrieval.get('query_prompt',False))
         if self.adapter:configure_casp_client(self.adapter)
         self.llm=self.memory.llm.client;self.model=name;self._usage=None
         clients=[self.memory.llm.client]
@@ -246,6 +268,21 @@ class RealBackend:
     def instrument(self,client):
         create=client.chat.completions.create
         def counted(*args,**kwargs):
+            if os.environ.get('CASP_BEMULA_VLLM') == '1':
+                # The legacy Transformers server enforced these settings and
+                # accepted a custom CASP output limit. vLLM needs standard keys.
+                extra=dict(kwargs.get('extra_body') or {})
+                limit=extra.pop('casp_max_new_tokens', None)
+                # The previous service ignored OpenAI max_tokens entirely and
+                # used 10000 unless CASP supplied its own explicit limit.
+                kwargs['max_tokens']=limit if limit is not None else kwargs.get('max_tokens',10000)
+                kwargs.update(temperature=0.6,top_p=0.95,seed=42)
+                extra.update(top_k=20,min_p=0.0)
+                extra.setdefault('chat_template_kwargs', {'enable_thinking': False})
+                kwargs['extra_body']=extra
+            from casp_mem.trace_context import set_request_metadata
+            chat = (kwargs.get('extra_body') or {}).get('chat_template_kwargs') or {}
+            set_request_metadata({'max_tokens': kwargs.get('max_tokens'), 'thinking': chat.get('enable_thinking')})
             try:response=create(*args,**kwargs)
             except Exception:
                 if self._usage is not None:self._usage.append({'output_tokens':None,'status':'error'})
@@ -260,9 +297,44 @@ class RealBackend:
                 if isinstance(content,str):item['raw_response']=content
                 if truncated:item['status']='truncated'
                 self._usage.append(item)
-            if truncated:raise ValueError('model response truncated or incomplete')
+            if truncated:
+                from casp_mem.errors import IncompleteModelResponse
+                from casp_mem.trace_context import current_context
+                capture = os.environ.get('HALU_TRUNCATED_SAMPLE')
+                content = getattr(getattr(choice, 'message', None), 'content', None)
+                if (capture and current_context().get('stage') == 'mem0_action' and
+                        getattr(choice, 'finish_reason', None) == 'length' and isinstance(content, str)):
+                    try:
+                        fd = os.open(capture, os.O_WRONLY | os.O_CREAT | os.O_EXCL, 0o600)
+                        with os.fdopen(fd, 'w', encoding='utf8') as out:
+                            json.dump({'context': current_context(), 'content': content}, out, ensure_ascii=False)
+                    except FileExistsError:
+                        pass
+                    except OSError as exc:
+                        logging.getLogger(__name__).warning('Could not save optional truncated output sample: %s', type(exc).__name__)
+                raise IncompleteModelResponse(
+                    finish_reason=getattr(choice, 'finish_reason', None), choices_empty=choice is None,
+                    input_tokens=getattr(usage, 'prompt_tokens', None), output_tokens=n,
+                    max_tokens=kwargs.get('max_tokens'))
             return response
-        client.chat.completions.create=counted
+        if os.environ.get('CASP_BEMULA_JSON_RETRY') == '1':
+            from scripts.bemula_json_retry import retry_json_response
+            def structured(*args,**kwargs):
+                is_memory=client is self.memory.llm.client and self._usage is not None
+                is_json=isinstance(kwargs.get('response_format'),dict) and kwargs['response_format'].get('type')=='json_object'
+                if not (is_memory or is_json):return counted(*args,**kwargs)
+                def record(event):
+                    path=os.environ.get('BEMULA_JSON_RETRY_LOG')
+                    if not path:raise RuntimeError('BEMULA_JSON_RETRY_LOG is required')
+                    with open(path,'a',encoding='utf8') as f:
+                        f.write(json.dumps({'time':time.time(),'method':self.method,'client':'memory' if is_memory else 'casp',**event},ensure_ascii=False)+'\n')
+                        f.flush();os.fsync(f.fileno())
+                from casp_mem.trace_context import current_context
+                split = bool(getattr(self, 'bemula_split_actions', False) and current_context().get('batch_split_on_length'))
+                return retry_json_response(lambda **req:counted(*args,**req),kwargs,record,allow_prefix=not is_memory,split_on_length=split)
+            client.chat.completions.create=structured
+        else:
+            client.chat.completions.create=counted
     def seed(self,old,user_id):self.memory.add(old,user_id=user_id,infer=False)
     def snapshot(self,user_id):
         from qdrant_client import models
@@ -288,7 +360,8 @@ class RealBackend:
                 client.upsert(collection_name=collection,points=[models.PointStruct(id=p.id,vector=p.vector,payload=p.payload) for p in points],wait=True)
     def read(self,user_id):return self.memory.get_all(user_id=user_id)['results']
     def search(self,question,user_id):
-        return self.adapter.search(question,user_id=user_id) if self.adapter else self.memory.search(question,user_id=user_id)['results']
+        limit=getattr(self,'retrieval_limit',100)
+        return self.adapter.search(question,user_id=user_id,limit=limit) if self.adapter else self.memory.search(question,user_id=user_id,limit=limit)['results']
     def search_update(self,question,user_id):
         return self.adapter.search(question,user_id=user_id,limit=10) if self.adapter else self.memory.search(question,user_id=user_id,limit=10)['results']
     def answer(self,question,hits):
@@ -317,7 +390,7 @@ class RealBackend:
                 raise UpdateFailure('invalid update result',list(self._usage))
             events=result.get('results',[]) if isinstance(result,dict) else []
             fallback=self.adapter is not None and result.get('fallback_add') is True
-            guarded=fallback or (any(isinstance(x,dict) and x.get('event')=='RETAIN' and x.get('reason') for x in events) if isinstance(events,list) else False)
+            guarded=fallback or result.get('guard_rejected') is True or (any(isinstance(x,dict) and x.get('event')=='RETAIN' and x.get('reason') for x in events) if isinstance(events,list) else False)
             return {'result':result,'model_calls':list(self._usage),'guard_rejected':bool(guarded) if self.adapter else None, 'fallback_add':fallback}
         except Rejected as exc:
             if not self.adapter:raise
@@ -326,9 +399,9 @@ class RealBackend:
         except PartialBatchError as exc:
             if self.adapter and isinstance(exc.cause,Rejected):
                 return {'result':{'results':exc.completed, **({'filtered_invalid_actions':exc.filtered_invalid_actions} if getattr(exc,'filtered_invalid_actions',None) else {})},'model_calls':list(self._usage),'guard_rejected':True,'error':'Rejected: '+str(exc)}
-            raise UpdateFailure(str(exc),list(self._usage),completed_actions=exc.completed,filtered_invalid_actions=getattr(exc,'filtered_invalid_actions',None)) from exc
+            raise UpdateFailure(str(exc),list(self._usage),completed_actions=exc.completed,filtered_invalid_actions=getattr(exc,'filtered_invalid_actions',None),action_audit=getattr(exc,'action_audit',None)) from exc
         except UpdateFailure:raise
-        except Exception as exc:raise UpdateFailure(str(exc),list(self._usage),filtered_invalid_actions=getattr(exc,'filtered_invalid_actions',None)) from exc
+        except Exception as exc:raise UpdateFailure(str(exc),list(self._usage),filtered_invalid_actions=getattr(exc,'filtered_invalid_actions',None),action_audit=getattr(exc,'action_audit',None)) from exc
         finally:self._usage=None;logger.removeHandler(handler)
 
 

@@ -236,3 +236,81 @@ def test_low_nli_candidate_does_not_authorize_update_without_explicit_conflict(l
     llm = ScreeningLLM(label)
     with pytest.raises(Rejected):
         Pipeline(llm, LowConflictNLI(), {'preconditions': False}).run('Likes tea. Enjoys hiking.', 'Likes coffee.')
+
+
+@pytest.mark.parametrize('contradiction,entailment,mode,expected', [
+    (.95, .05, 'auto', False),
+    (.95, .50, 'auto', True),
+    (.95, .05, 'always', True),
+    (.95, .50, 'never', False),
+])
+def test_scope_review_thinking_uses_nli_confidences_and_policy(contradiction, entailment, mode, expected):
+    calls = []
+    class LLM(FakeLLM):
+        def review(self, text, evidence, spans, selected, *, thinking=False):
+            calls.append(thinking)
+            return super().review(text, evidence, spans, selected)
+    class NLI(FakeNLI):
+        def score(self, premise, hypothesis):
+            if premise == 'Likes coffee.' and hypothesis == 'Likes tea.':
+                return {'contradiction': contradiction, 'entailment': entailment}
+            return {'contradiction': 0., 'entailment': 1.}
+    Pipeline(LLM(), NLI(), {'scope_review_thinking': mode, 'preconditions': False,
+                            'counterfactual': False, 'patch_check': False}).run('Likes tea.', 'Likes coffee.')
+    assert calls == [expected]
+
+
+def test_uncertain_non_thinking_review_escalates_once():
+    calls = []
+    class LLM(FakeLLM):
+        def review(self, text, evidence, spans, selected, *, thinking=False):
+            calls.append(thinking)
+            return [{'span_id': s.id, 'label': 'ATTR_CONFLICT' if thinking else 'UNCERTAIN', 'reason': 'reviewed'} for s in spans]
+    class NLI(FakeNLI):
+        def score(self, premise, hypothesis):
+            return {'contradiction': .95 if (premise, hypothesis) == ('Likes coffee.', 'Likes tea.') else 0., 'entailment': .05}
+    Pipeline(LLM(), NLI(), {'preconditions': False, 'counterfactual': False, 'patch_check': False}).run('Likes tea.', 'Likes coffee.')
+    assert calls == [False, True]
+
+
+def test_ambiguous_candidate_screen_uses_thinking_without_redundant_non_thinking_call():
+    calls = []
+    class LLM(FakeLLM):
+        def screen_candidates(self, text, evidence, spans, selected, *, thinking=False):
+            calls.append(thinking)
+            return [{'span_id': s.id, 'label': 'ATTR_CONFLICT', 'reason': 'conflict'} for s in spans]
+    class NLI(FakeNLI):
+        def score(self, premise, hypothesis):
+            if (premise, hypothesis) == ('Likes coffee.', 'Likes tea.'):
+                return {'contradiction': .5, 'entailment': .1}
+            return {'contradiction': 0., 'entailment': 1.}
+    Pipeline(LLM(), NLI(), {'preconditions': False, 'counterfactual': False, 'patch_check': False}).run('Likes tea.', 'Likes coffee.')
+    assert calls == [True]
+
+
+def test_never_thinking_policy_rejects_uncertainty_without_escalating():
+    calls = []
+    class LLM(FakeLLM):
+        def review(self, text, evidence, spans, selected, *, thinking=False):
+            calls.append(thinking)
+            return [{'span_id': s.id, 'label': 'UNCERTAIN', 'reason': 'unclear'} for s in spans]
+    class NLI(FakeNLI):
+        def score(self, premise, hypothesis):
+            return {'contradiction': .95 if (premise, hypothesis) == ('Likes coffee.', 'Likes tea.') else 0., 'entailment': .05}
+    with pytest.raises(Rejected, match='uncertain'):
+        Pipeline(LLM(), NLI(), {'scope_review_thinking': 'never', 'preconditions': False,
+                                'counterfactual': False, 'patch_check': False}).run('Likes tea.', 'Likes coffee.')
+    assert calls == [False]
+
+
+def test_uncertain_non_thinking_candidate_screen_escalates_once():
+    calls = []
+    class LLM(FakeLLM):
+        def screen_candidates(self, text, evidence, spans, selected, *, thinking=False):
+            calls.append(thinking)
+            return [{'span_id': s.id, 'label': 'ATTR_CONFLICT' if thinking else 'UNCERTAIN', 'reason': 'reviewed'} for s in spans]
+    class NLI(FakeNLI):
+        def score(self, premise, hypothesis):
+            return {'contradiction': .1 if (premise, hypothesis) == ('Likes coffee.', 'Likes tea.') else 0., 'entailment': .05}
+    Pipeline(LLM(), NLI(), {'preconditions': False, 'counterfactual': False, 'patch_check': False}).run('Likes tea.', 'Likes coffee.')
+    assert calls == [False, True]

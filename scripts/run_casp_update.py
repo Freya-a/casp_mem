@@ -62,7 +62,7 @@ def build(cfg, data_dir, mem0):
         comparable = (isinstance(parent_vectors, qmodels.VectorParams) and isinstance(anchor_vectors, qmodels.VectorParams) and parent_vectors.distance == anchor_vectors.distance == qmodels.Distance.COSINE)
     else:
         comparable = False
-    return Mem0Adapter(memory, Pipeline(llm, nli, switches), anchors, switches.get('multi_anchor', True), comparable_scores=comparable, score_space=score_space, fallback_add=switches.get('fallback_add', False))
+    return Mem0Adapter(memory, Pipeline(llm, nli, switches), anchors, switches.get('multi_anchor', True), comparable_scores=comparable, score_space=score_space, fallback_add=switches.get('fallback_add', False), independent_actions=switches.get('independent_actions', False))
 
 
 def main():

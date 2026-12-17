@@ -1,0 +1,31 @@
+{
+  "backend_sha256": "56a25042c49d30365b00a562010af6122145d0fb3a308a9622a9c894113dfdf0",
+  "config_sha256": "4d44899891d064a40cc018ef7c956d9a40a8ac6eebcb01aa1645fb0690c9e964",
+  "format": 1,
+  "inputs": {
+    "dialogues.jsonl": "5eb77ddcfc5b2ae394985d451cadde5562f17d5e6437946fc05316f849a98062",
+    "questions.jsonl": "221f90177b3e74dc95569c031c378dafc59ed1b95e32d3257704650162759efc"
+  },
+  "instance_ids": [
+    "profile-0006:inst0",
+    "profile-0015:inst0",
+    "profile-0011:inst0"
+  ],
+  "limit": null,
+  "method": "casp",
+  "official_sources": {
+    "bemula/baselines/base.py": "9956e89f2548ebc1b133852a59bb8fe357168385eb32c8b4b7a79f33a69fdfc1",
+    "bemula/dialogues/planner.py": "68be374a7bbd402e03f1e2980e2cdd6ca0935d3328c576058d3e564f53ccb42f",
+    "bemula/eval/judge.py": "c520a2f66df86d7de8153c3d74bff38e71a79b65d215b957e5d12523b1712312",
+    "bemula/eval/metrics.py": "7361a87a07aa3979acfa1fbfeec516412d85c5cfc6179acb2ebd64cc67dcbe7b",
+    "bemula/eval/runner.py": "8b087a0603c10741e810b14896bb75f00d34073af0c5aea95cfb0bf6194e4f1a",
+    "bemula/llm.py": "fd528da6c96a4ac949d3612c76d4f17c43e8131e5145edd83c3da9c95d5878b0",
+    "bemula/questions/generator.py": "476335f73c1cabb27914e8713c3ec6643b2eeca57fcf913427ca7abee1fd059a",
+    "bemula/schemas.py": "c4e6eb56fe44902907b1b6e1452ea91718096b7a77d35ed2de41adf3fe26779b"
+  },
+  "retrieval": {
+    "limit": 20,
+    "query_prompt": true
+  },
+  "runner_sha256": "7a7336d159ee4656ae80a16072c847d8baa67f44a83b4cd927c21407b67e03bd"
+}

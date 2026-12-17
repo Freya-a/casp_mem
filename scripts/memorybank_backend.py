@@ -28,6 +28,80 @@ def legacy_amem_runner_hash(source):
     Each known change must occur exactly once; all other source bytes remain
     covered by the existing runner hash. This never changes a manifest.
     """
+    # These changes affect the Mem0/CASP backend or add an optional exception
+    # attribute; none change the separate A-MEM worker or sample protocol.
+    # Normalize only exact known snippets, preserving sensitivity to other edits.
+    query_helper = '''def configure_query_prompt(embedder, enabled):
+    """Use the model's query prompt only for searches; stored facts remain unchanged."""
+    if type(enabled) is not bool: raise ValueError('query_prompt must be a boolean')
+    if not enabled: return
+    model = getattr(embedder, 'model', None)
+    if model is None or not callable(getattr(model, 'encode', None)):
+        raise ValueError('query prompt requires a local sentence-transformer embedder')
+    original = embedder.embed
+    def embed(text, memory_action=None):
+        if memory_action == 'search':
+            return model.encode(text, convert_to_numpy=True, prompt_name='query').tolist()
+        return original(text, memory_action)
+    embedder.embed = embed
+
+
+'''
+    retrieval_init = '''        retrieval=cfg.get('retrieval',{})
+        self.retrieval_limit=retrieval.get('limit',100)
+        if type(self.retrieval_limit) is not int or self.retrieval_limit < 1:raise ValueError('retrieval limit must be a positive integer')
+        configure_query_prompt(self.memory.embedding_model,retrieval.get('query_prompt',False))
+'''
+    vllm_sampling = '''            if os.environ.get('CASP_BEMULA_VLLM') == '1':
+                # The legacy Transformers server enforced these settings and
+                # accepted a custom CASP output limit. vLLM needs standard keys.
+                extra=dict(kwargs.get('extra_body') or {})
+                limit=extra.pop('casp_max_new_tokens', None)
+                # The previous service ignored OpenAI max_tokens entirely and
+                # used 10000 unless CASP supplied its own explicit limit.
+                kwargs['max_tokens']=limit if limit is not None else 10000
+                kwargs.update(temperature=0.6,top_p=0.95,seed=42)
+                extra.update(top_k=20,min_p=0.0)
+                extra.setdefault('chat_template_kwargs', {'enable_thinking': False})
+                kwargs['extra_body']=extra
+'''
+    json_wrapper = '''        if os.environ.get('CASP_BEMULA_JSON_RETRY') == '1':
+            from scripts.bemula_json_retry import retry_json_response
+            def structured(*args,**kwargs):
+                is_memory=client is self.memory.llm.client and self._usage is not None
+                is_json=isinstance(kwargs.get('response_format'),dict) and kwargs['response_format'].get('type')=='json_object'
+                if not (is_memory or is_json):return counted(*args,**kwargs)
+                def record(event):
+                    path=os.environ.get('BEMULA_JSON_RETRY_LOG')
+                    if not path:raise RuntimeError('BEMULA_JSON_RETRY_LOG is required')
+                    with open(path,'a',encoding='utf8') as f:
+                        f.write(json.dumps({'time':time.time(),'method':self.method,'client':'memory' if is_memory else 'casp',**event},ensure_ascii=False)+'\\n')
+                        f.flush();os.fsync(f.fileno())
+                return retry_json_response(lambda **req:counted(*args,**req),kwargs,record,allow_prefix=not is_memory)
+            client.chat.completions.create=structured
+        else:
+            client.chat.completions.create=counted
+'''
+    unrelated_changes = [
+        (query_helper, ''), (retrieval_init, ''), (vllm_sampling, ''),
+        (json_wrapper, '        client.chat.completions.create=counted\n'),
+        ('        update_failed=False;partial_update=False\n', '        update_failed=False\n'),
+        ("                    partial_update=isinstance(record['result'],dict) and isinstance(record['result'].get('action_audit'),dict)\n                    if partial_update:record['partial_update']=True\n", ''),
+        ('        if update_failed and not partial_update:\n', '        if update_failed:\n'),
+        ('def __init__(self,message,model_calls,completed_actions=None,filtered_invalid_actions=None,action_audit=None):', 'def __init__(self,message,model_calls,completed_actions=None,filtered_invalid_actions=None):'),
+        ('        self.action_audit=action_audit\n', ''),
+        ("        limit=getattr(self,'retrieval_limit',100)\n        return self.adapter.search(question,user_id=user_id,limit=limit) if self.adapter else self.memory.search(question,user_id=user_id,limit=limit)['results']", "        return self.adapter.search(question,user_id=user_id) if self.adapter else self.memory.search(question,user_id=user_id)['results']"),
+        ("guarded=fallback or result.get('guard_rejected') is True or (", "guarded=fallback or ("),
+        (",action_audit=getattr(exc,'action_audit',None)", ''),
+    ]
+    for new, old in unrelated_changes:
+        count = source.count(new)
+        # The exception keyword occurs in exactly two independent catch paths.
+        if new.startswith(',action_audit='):
+            if count not in (0, 2): return None
+        elif count > 1:
+            return None
+        if count: source = source.replace(new, old)
     lightmem_addition = """    if args.method=='lightmem':
         from scripts.lightmem_bridge import LIGHTMEM_ROOT, LIGHTMEM_WORKER
         import subprocess

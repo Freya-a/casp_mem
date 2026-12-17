@@ -10,7 +10,7 @@ from casp_mem.schemas import PatchOp, ScopeDecision, Span
 
 def test_patch_model_receives_only_editable_spans():
     client = QwenClient.__new__(QwenClient)
-    def request(instruction, payload, thinking=False):
+    def request(instruction, payload, thinking=False, schema=None):
         # A model that treats every supplied span as editable must not see a locked ID.
         return {'patches': [{'span_id': s['id'], 'operation': 'REPLACE_ATTR', 'text': 'two.'}
                             for s in payload['local_context']]}
@@ -51,7 +51,7 @@ def test_uncertain_screen_retries_and_preserves_independent_fact():
 
 def test_candidate_repair_explicitly_corrects_the_rejected_review():
     client = QwenClient.__new__(QwenClient)
-    def request(instruction, payload, thinking=False):
+    def request(instruction, payload, thinking=False, schema=None):
         if 'correct' in instruction.lower() and 'previous' in instruction.lower():
             return {'decisions': [{'span_id': 0, 'label': 'ATTR_CONFLICT', 'reason': 'new ratio'},
                                   {'span_id': 1, 'label': 'LOCKED_INVARIANT', 'reason': 'independent subscription'}]}

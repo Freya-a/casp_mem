@@ -1,0 +1,7 @@
+{
+  "state": "complete",
+  "stage": "complete",
+  "time": "2026-12-17T19:31:50+0800",
+  "inference_seconds": 15858.51,
+  "predictions": "/home/shu1004/ld/system/casp_mem_project/results/bemula_probe3_casp_v3_20261217/casp/predictions.jsonl"
+}

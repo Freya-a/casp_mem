@@ -97,7 +97,7 @@ def main():
     if args.force_thinking:
         from casp_mem.clients.llm_client import QwenClient
         original_json = QwenClient._json
-        def all_thinking(self, instruction, payload, thinking=False):
+        def all_thinking(self, instruction, payload, thinking=False, schema=None):
             return original_json(self, instruction, payload, thinking=True)
         QwenClient._json = all_thinking
 

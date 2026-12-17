@@ -70,3 +70,27 @@ python -m eval.evaluate --run-id RUN_ID --judge-mode external
 - HaluMem 官方幻觉率所需的官方问题及关键记忆点在当前自编 QA 中缺失，值和有效数为 `null` / 0，不将任何替代方法冒充官方口径。参见 [裁判来源](official_judges/README.md)。试跑集尚未人工复核；指标中的 gold 字段是预标注。报告 CSV 和 Markdown 都显示每项有效 `n`，`metrics.json` 保留完整不可用原因。
 - 数据库联合审计向裁判提供所有 `database_readback[*].memory`，分别判断新事实、过时事实清除和未受影响事实保留；要求先引用回读证据、给出简短理由再判定。明确限定为过去的旧事实可保留，共存旧事实只需得到语义支持，C 类同时检查受影响的派生关系。逐项证据及理由保存在 `metrics.json` 的 `audit_evidence` 中。三项均明确回答才进入联合指标分母，均为 yes 才成功；任一失败或不确定返回 `null`，不将其计为成功或失败。QA 字段缺失时不发起对应 QA 裁判调用。不同记录同时保留新旧当前事实时，新事实支持与旧事实清除分别判定。
 - 输出按总体、A/B/C 和 `source.dataset`（或字符串 `source`）分组。`audit_counts` 的每项给出数量及该组全部样本的分母：上游没有 UPDATE、无效 ID、这两者合计、CASP 拒绝、已报告 UPDATE、操作状态未知、裁判失败或不确定。操作状态分类互斥，合计行与其两项子类重叠；裁判失败可与任一操作状态重叠；缺失回读或标注另见指标不可用原因，不算裁判失败。报告的状态行 Value 是数量，n 是组样本数。操作分类基于记录中的动作和错误，不替代数据库语义审计。
+
+### Bemula
+
+`dataset/Bemula` links to the upstream full split. `scripts/run_bemula.py`
+replays each instance using the official paired-control protocol and writes
+unjudged `predictions.jsonl`; `eval/evaluate.py --benchmark bemula` scores
+those answers later. The wrapper imports the checked-out upstream judge and
+metric code directly, and the manifest records source and data hashes. An
+instance must have every expected probe before scoring; a failed judge call is
+retried through `judge_cache.jsonl` instead of being silently scored as wrong.
+
+For example, after providing the required Python dependencies and inference
+service, generate answers with `python -m scripts.run_bemula --method mem0
+--limit 10 --output-dir results/bemula_mem0_10`. Change `mem0` to `casp` and
+use a separate output directory for CASP. Score separately, after configuring
+the 32B judge endpoint, with `python eval/evaluate.py --benchmark bemula
+--run-dir results/bemula_mem0_10`. Neither command starts a model service.
+
+The Mem0 adapter passes user/assistant messages to the existing Mem0 backend;
+the CASP adapter's existing API accepts text only, so it receives role-labeled
+text. Both pass forget requests through their ordinary write path without
+using the dataset's gold forget targets. Their answers use this project's
+existing backend, and thus are not a byte-for-byte reproduction of the
+upstream Mem0 baseline's answer prompt or configuration.

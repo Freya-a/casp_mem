@@ -73,3 +73,87 @@ def test_client_passes_optional_casp_token_limit_without_affecting_other_clients
     client.client.chat.completions.create=create
     assert client._json('instruction',{})=={'ok':True}
     assert captured['extra_body']['casp_max_new_tokens']==500
+
+
+def test_scope_decisions_missing_retries_once_and_accepts_recovery():
+    from casp_mem.schemas import Span
+    client = make_client(SimpleNamespace(content='{}', model_extra={}))
+    calls = []
+    def request(instruction, payload, thinking=False, schema=None):
+        calls.append((instruction, thinking))
+        return {} if len(calls) == 1 else {'decisions': [{'span_id': 0, 'label': 'ATTR_CONFLICT', 'reason': 'changed'}]}
+    client._json = request
+    assert client.review('old', 'new', [Span(0, 0, 3)], {0})[0]['label'] == 'ATTR_CONFLICT'
+    assert len(calls) == 2 and not any(thinking for _, thinking in calls)
+    assert 'previous response' in calls[1][0]
+
+
+@pytest.mark.parametrize('method', ['review', 'screen_candidates', 'repair_review', 'repair_candidate_screen'])
+def test_scope_decisions_missing_after_retry_fails_closed(method):
+    from casp_mem.errors import GuardViolation
+    from casp_mem.schemas import Span
+    client = make_client(SimpleNamespace(content='{}', model_extra={}))
+    calls = []
+    def request(*args, **kwargs):
+        calls.append(1)
+        return {'decisions': None}
+    client._json = request
+    args = ['old', 'new', [Span(0, 0, 3)], {0}]
+    if method.startswith('repair_'):
+        args += [[], 'invalid']
+    with pytest.raises(GuardViolation, match='missing decisions'):
+        getattr(client, method)(*args)
+    assert len(calls) == 2
+
+
+def test_non_thinking_scope_review_requests_vllm_json_schema():
+    from casp_mem.clients.llm_client import DECISIONS_SCHEMA
+    from casp_mem.schemas import Span
+    client = make_client(SimpleNamespace(content='{}', model_extra={}))
+    calls = []
+    def create(**kwargs):
+        calls.append(kwargs)
+        message = SimpleNamespace(content='{"decisions":[{"span_id":0,"label":"ATTR_CONFLICT","reason":"changed"}]}', model_extra={})
+        return SimpleNamespace(choices=[SimpleNamespace(message=message, finish_reason='stop')])
+    client.client.chat.completions.create = create
+    client.review('old', 'new', [Span(0, 0, 3)], {0})
+    request = calls[0]
+    assert request['extra_body']['chat_template_kwargs']['enable_thinking'] is False
+    assert request['response_format']['type'] == 'json_schema'
+    assert request['response_format']['json_schema']['schema'] == DECISIONS_SCHEMA
+    assert DECISIONS_SCHEMA['required'] == ['decisions']
+
+
+@pytest.mark.parametrize(('row', 'expected'), [
+    ({'op': 'REPLACE_ATTR'}, 'REPLACE_ATTR'),
+    ({'operation': 'PRUNE_OR_ADAPT', 'op': 'REPLACE_ATTR'}, 'PRUNE_OR_ADAPT'),
+    ({'operation': 'REPLACE_ATTR'}, 'REPLACE_ATTR'),
+])
+def test_patch_schema_and_operation_key_compatibility(row, expected):
+    from casp_mem.clients.llm_client import PATCHES_SCHEMA
+    from casp_mem.schemas import ScopeDecision
+    client = make_client(SimpleNamespace(content='{}', model_extra={}))
+    captured = {}
+    def request(instruction, payload, thinking=False, schema=None):
+        captured['schema'] = schema
+        return {'patches': [dict(span_id=0, text='new', **row)]}
+    client._json = request
+    patch = client.patches('new', [{'id': 0, 'text': 'old', 'editable': True}],
+                           [ScopeDecision(0, 'ADDITIVE', 'new detail')], True)[0]
+    assert patch.operation == expected
+    assert captured['schema'] == PATCHES_SCHEMA
+
+
+def test_thinking_scope_review_uses_json_schema_and_keeps_reasoning():
+    from casp_mem.clients.llm_client import DECISIONS_SCHEMA
+    from casp_mem.schemas import Span
+    client = make_client(SimpleNamespace(content='{}', model_extra={}))
+    calls = []
+    def create(**kwargs):
+        calls.append(kwargs)
+        message = SimpleNamespace(content='{"decisions":[{"span_id":0,"label":"ADDITIVE","reason":"new detail"}]}', model_extra={'reasoning_content':'reasoning'})
+        return SimpleNamespace(choices=[SimpleNamespace(message=message, finish_reason='stop')])
+    client.client.chat.completions.create = create
+    assert client.review('old', 'new', [Span(0, 0, 3)], {0}, thinking=True)[0]['label'] == 'ADDITIVE'
+    assert calls[0]['response_format']['json_schema']['schema'] == DECISIONS_SCHEMA
+    assert calls[0]['extra_body']['chat_template_kwargs']['enable_thinking'] is True

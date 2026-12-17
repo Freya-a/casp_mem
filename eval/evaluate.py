@@ -430,4 +430,12 @@ def main():
     (run/'metrics.json').write_text(json.dumps(result,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
     print(json.dumps({'run_id':args.run_id,'samples':len(samples),'predictions':len(predictions),'missing_predictions':len(result['diagnostics']['missing_predictions']),'predictions_file_missing':not pred_path.is_file(),'output':str(run/'metrics.json')},ensure_ascii=False))
 
-if __name__=='__main__':main()
+if __name__=='__main__':
+    # Bemula has paired, per-probe records rather than update-pilot samples.
+    # Dispatch here while preserving the existing CLI for all other datasets.
+    if sys.argv[1:3] == ['--benchmark', 'bemula']:
+        del sys.argv[1:3]
+        from eval.bemula_evaluate import main as bemula_main
+        bemula_main()
+    else:
+        main()

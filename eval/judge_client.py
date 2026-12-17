@@ -6,6 +6,7 @@ from pathlib import Path
 import urllib.request
 from urllib.parse import urlsplit
 import ipaddress
+import time
 
 from eval.official_judges.longmemeval import PROMPT, PROMPT_VERSION
 from eval.official_judges import halumem
@@ -28,6 +29,8 @@ class CachedJudge:
                             self.completed[row['key']] = row['value']
                         elif isinstance(row,dict) and row.get('status') == 'ok' and row.get('kind') == 'halumem_update' and row.get('value') in halumem.UPDATE_LABELS:
                             self.completed[row['key']] = row['value']
+                        elif isinstance(row,dict) and row.get('status') == 'ok' and row.get('kind') == 'bemula_official' and isinstance(row.get('value'),str):
+                            self.completed[row['key']] = row['value']
                     except (ValueError, KeyError, TypeError, UnicodeDecodeError):
                         continue
 
@@ -43,6 +46,9 @@ class CachedJudge:
             raise ValueError('external judge API key is missing')
         payload = {'model':model,'messages':[{'role':'user','content':prompt}],
                    'temperature':cfg.get('temperature',0),'max_tokens':max_tokens if max_tokens is not None else cfg.get('max_tokens',10)}
+        if cfg.get('bemula_deepseek_json'):
+            payload['thinking'] = {'type': 'disabled'}
+            payload['response_format'] = {'type': 'json_object'}
         req = urllib.request.Request(base.rstrip('/')+'/chat/completions',
              data=json.dumps(payload,ensure_ascii=False).encode(),
              headers={'Content-Type':'application/json','Authorization':'Bearer '+key})
@@ -65,6 +71,42 @@ class CachedJudge:
 
     def judge_audit(self, prompt, prompt_version):
         return self._judge(prompt,prompt_version,structured=True)
+
+    def judge_bemula(self, prompt, prompt_version, max_tokens=4096):
+        """Cache the upstream JSON response; malformed or failed calls are retryable."""
+        from eval.official_judges.bemula_official import parse_response
+        cfg = {k:v for k,v in self.config.items() if k != 'api_key'}
+        for k in ('base_url','model'):
+            if not cfg.get(k) and cfg.get(k+'_env'):
+                cfg['resolved_'+k]=os.environ.get(cfg[k+'_env'],'')
+        key=hashlib.sha256(json.dumps({'prompt_version':prompt_version,'prompt':prompt,
+            'config':cfg,'max_tokens':max_tokens,'kind':'bemula_official'},sort_keys=True,ensure_ascii=False).encode()).hexdigest()
+        if key in self.completed:return self.completed[key]
+        try:
+            attempts = 3 if self.config.get('bemula_deepseek_json') else 1
+            for attempt in range(attempts):
+                try:
+                    raw=self._request(prompt,max_tokens) if self.transport==self._request else self.transport(prompt)
+                    parsed = parse_response(raw)
+                    if self.config.get('bemula_deepseek_json') and (
+                        parsed.get('verdict') not in ('correct','incorrect') or parsed.get('leakage') not in ('yes','no')):
+                        raise ValueError('invalid Bemula judge verdict')
+                    break
+                except Exception:
+                    if attempt + 1 == attempts: raise
+                    time.sleep(2 ** attempt)
+            self.completed[key]=raw
+            row={'key':key,'status':'ok','kind':'bemula_official','value':raw,'prompt_version':prompt_version}
+        except Exception as exc:
+            raw=None
+            row={'key':key,'status':'error','kind':'bemula_official','error_type':type(exc).__name__,'prompt_version':prompt_version}
+        with self.path.open('a+b') as f:
+            f.seek(0,os.SEEK_END)
+            if f.tell():
+                f.seek(-1,os.SEEK_END)
+                if f.read(1)!=b'\n':f.write(b'\n')
+            f.write((json.dumps(row,ensure_ascii=False)+'\n').encode('utf-8'));f.flush();os.fsync(f.fileno())
+        return raw
 
     def judge_halu(self, question, answer, points, response):
         try:

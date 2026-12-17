@@ -180,3 +180,27 @@ def test_delete_failure_reports_anchor_state_and_recovery():
     with pytest.raises(PartialDeleteError, match='recover'):
         adapter.delete('id', user_id='u')
     assert index.calls == [('id','u',0,[])]
+
+
+@pytest.mark.parametrize('fallback,independent', [(False, False), (True, False), (False, True)])
+def test_unchanged_update_proposal_skips_pipeline_and_write(tmp_path, fallback, independent):
+    from scripts.run_casp_update import import_mem0
+    import_mem0({'paths': {'mem0': 'mem0_v0.1.118_local'}}, tmp_path / 'mem0')
+    class LLM:
+        def __init__(self): self.calls = 0
+        def generate_response(self, **kwargs):
+            self.calls += 1
+            return '{"facts":["new evidence"]}' if self.calls == 1 else '{"memory":[{"id":"0","event":"UPDATE","text":"  OLD  "}]}'
+    memory = Memory()
+    memory.llm = LLM()
+    memory.config = SimpleNamespace(custom_fact_extraction_prompt=None, custom_update_memory_prompt=None)
+    memory.embedding_model = SimpleNamespace(embed=lambda *args: [0])
+    memory.search = lambda *a, **kw: {'results': [{'id': 'id', 'memory': 'old', 'score': 1}]}
+    index = Index()
+    adapter = Mem0Adapter(memory, Pipeline(True), index, fallback_add=fallback, independent_actions=independent)
+    result = adapter.add('raw input', user_id='u')
+    assert result['results'][0]['reason'] == 'noop_unchanged'
+    assert result['results'][0]['memory'] == 'old'
+    assert memory.payload['data'] == 'old' and memory.writes == [] and index.calls == []
+    if independent:
+        assert result['action_audit']['actions'][0]['status'] == 'noop_unchanged'
