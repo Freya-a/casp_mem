@@ -1,5 +1,6 @@
 import json
 import logging
+import re
 import threading
 from dataclasses import asdict
 from copy import deepcopy
@@ -7,6 +8,30 @@ from casp_mem.concurrency import ordered_map
 from casp_mem.trace_context import trace_context
 
 logger = logging.getLogger(__name__)
+
+_ROLE_LINE = re.compile(r'(?im)^(user|assistant|system|developer)\s*:\s*')
+_FORGET_CUE = re.compile(
+    r"(?<!don't )(?<!don’t )(?<!do not )\bforget(?:ting)?\b|\b(?:erase|delete)\b"
+    r"|\b(?:stop|cease)\s+remembering\b"
+    r"|\b(?:don't|don’t|do not|never|stop|no longer)\s+(?:\w+\s+){0,3}(?:keep|remember|store|save|retain)\b"
+    r"|\bno longer\s+be\s+(?:kept|stored|saved|retained)\b"
+    r"|\bshould(?:n't|n’t| not)\s+remain\s+in\s+(?:my|your|the)\s+(?:memory|records)\b"
+    r"|\b(?:clear(?:ing)?|remov(?:e|ing))\s+(?:out\s+)?(?:everything|all|what|any)\b[^\n]*\b(?:saved|stored|memory|records)\b"
+    r"|\b(?:clear(?:ing)?|remov(?:e|ing))\b[^\n]{0,200}\b(?:memor(?:y|ies)|records|saved|stored)\b"
+    r'|忘记|遗忘|删除|清除|不再记|不要记|别再记', re.I)
+
+
+def _current_user_text(evidence):
+    """Use the latest user turn, never an assistant turn, to detect intent."""
+    roles = list(_ROLE_LINE.finditer(evidence))
+    if not roles:
+        return evidence.strip()
+    user_turns = [(match.end(), roles[i + 1].start() if i + 1 < len(roles) else len(evidence))
+                  for i, match in enumerate(roles) if match.group(1).lower() == 'user']
+    if not user_turns:
+        return ''
+    start, end = user_turns[-1]
+    return evidence[start:end].strip()
 
 class PartialSyncError(RuntimeError):
     def __init__(self, memory_id, version, reason):
@@ -130,10 +155,20 @@ class Mem0Adapter:
                 raise PartialDeleteError(f'delete of {memory_id}: parent {state}, anchors {anchor_state}; history may be incomplete; if parent exists run recover: {exc}') from exc
             return {'id':memory_id, 'event':'DELETE'}
 
-    def search(self, query, *, user_id, limit=10):
+    def search(self, query, *, user_id, limit=10, query_prompt=False):
         if not user_id:
             raise ValueError('user_id required')
-        main = self.memory.search(query, user_id=user_id, limit=limit)['results']
+        if query_prompt:
+            model = getattr(self.memory.embedding_model, 'model', None)
+            if model is None or not callable(getattr(model, 'encode', None)):
+                raise ValueError('explicit forget retrieval requires a query-prompt capable embedder')
+            vector = model.encode(query, convert_to_numpy=True, prompt_name='query').tolist()
+            points = self.memory.vector_store.search(query=query, vectors=vector, limit=limit,
+                                                     filters={'user_id':user_id})
+            main = [{'id':str(p.id), 'memory':p.payload['data'], 'score':p.score, 'user_id':user_id}
+                    for p in points if p.payload.get('user_id') == user_id]
+        else:
+            main = self.memory.search(query, user_id=user_id, limit=limit)['results']
         if not self.multi_anchor:
             return main
         hits = self.anchors.search(query, user_id, limit)
@@ -173,7 +208,88 @@ class Mem0Adapter:
         # Scores from distinct embedding pipelines cannot be ranked against one another.
         return (main + sorted(extra.values(), key=lambda x:x['score'], reverse=True))[:limit]
 
+    def _forget_targets(self, raw_evidence):
+        user_text = _current_user_text(raw_evidence)
+        if not user_text or not _FORGET_CUE.search(user_text):
+            return []
+        classifier = getattr(self.pipeline.llm, 'extract_forget_targets', None)
+        if not callable(classifier):
+            raise ValueError('explicit forget intent classifier is unavailable')
+        result = classifier(user_text)
+        if not isinstance(result, dict) or type(result.get('explicit')) is not bool or not isinstance(result.get('targets'), list):
+            raise ValueError('invalid explicit forget intent result')
+        if not result['explicit']:
+            return []
+        targets = result['targets']
+        if not targets or len(targets) > 8 or any(not isinstance(t, str) or not t.strip() or t.strip().casefold() not in user_text.casefold() for t in targets):
+            logger.warning('Explicit forget targets failed validation; using the current user utterance as retrieval query (target_count=%d)', len(targets))
+            return [user_text]
+        return list(dict.fromkeys(t.strip() for t in targets))
+
+    def _route_explicit_forget(self, targets, raw_evidence, user_id):
+        from casp_mem.integration.delete_guard import DeleteGuard
+        # Round-robin distinct targets, keeping the total set capped at 20.
+        pages = [self.search(target, user_id=user_id, limit=20, query_prompt=True) for target in targets]
+        candidates, seen = [], set()
+        for rank in range(20):
+            for page in pages:
+                if rank >= len(page): continue
+                hit = page[rank]
+                mid = str(hit['id'])
+                if mid not in seen:
+                    seen.add(mid); candidates.append(hit)
+                if len(candidates) == 20: break
+            if len(candidates) == 20: break
+        guard, output, audit = DeleteGuard(self), [], []
+        try:
+            for hit in candidates:
+                mid = str(hit['id'])
+                prepared = guard.prepare(mid, raw_evidence, user_id)
+                verdict = prepared.get('verdict')
+                if verdict is not None and (verdict.get('explicit_forget') is not True or verdict.get('decision') not in ('FULL', 'PRUNE')):
+                    result = {'id':mid, 'event':'RETAIN', 'reason':'explicit forget not confirmed by delete guard'}
+                else:
+                    result = guard.handle(mid, raw_evidence, user_id, prepared=prepared)
+                event = result.get('event')
+                if event not in ('DELETE', 'UPDATE', 'RETAIN'):
+                    raise ValueError('unexpected explicit forget guard result')
+                entry = {'action':{'event':'DELETE','id':mid}, 'memory_id':mid,
+                         'status':'rejected' if event == 'RETAIN' else 'written',
+                         'stage':result.get('rejection_stage','delete_guard') if event == 'RETAIN' else 'complete',
+                         'reason':result.get('reason'), 'result':deepcopy(result)}
+                if event == 'UPDATE': entry['effective_event'] = 'UPDATE'
+                audit.append(entry); output.append(result)
+        except Exception as exc:
+            if output: raise PartialBatchError(output, exc) from exc
+            raise
+        return {'results':output, 'targets':targets, 'candidate_count':len(candidates),
+                'candidate_limit':20, 'candidate_limit_reached':len(candidates)==20, 'actions':audit}
+
     def add(self, raw_evidence, *, user_id, metadata=None):
+        if not isinstance(raw_evidence, str) or not raw_evidence.strip() or not user_id:
+            raise ValueError('raw_evidence and user_id required')
+        with self._lock:
+            targets = self._forget_targets(raw_evidence)
+            normal = self._add_standard(raw_evidence, user_id=user_id, metadata=metadata)
+            if not targets:
+                return normal
+            try:
+                routed = self._route_explicit_forget(targets, raw_evidence, user_id)
+            except Exception as exc:
+                prior = list(normal.get('results', []))
+                if isinstance(exc, PartialBatchError): prior.extend(exc.completed)
+                if prior: raise PartialBatchError(prior, exc) from exc
+                raise
+            result = dict(normal)
+            result['results'] = [*normal.get('results', []), *routed['results']]
+            audit = deepcopy(normal.get('action_audit') or {'original_actions':[], 'repaired_actions':None, 'actions':[]})
+            audit['actions'].extend(routed.pop('actions'))
+            result['action_audit'] = audit
+            result['explicit_forget'] = {k:v for k,v in routed.items() if k != 'results'}
+            result['guard_rejected'] = bool(normal.get('guard_rejected')) or any(x['event']=='RETAIN' for x in routed['results'])
+            return result
+
+    def _add_standard(self, raw_evidence, *, user_id, metadata=None):
         """Mem0 fact/action prompts; execute UPDATE ourselves without swallowed exceptions."""
         if not isinstance(raw_evidence, str) or not raw_evidence.strip() or not user_id:
             raise ValueError('raw_evidence and user_id required')

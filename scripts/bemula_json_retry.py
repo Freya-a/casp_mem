@@ -2,7 +2,7 @@
 import copy
 import json
 import re
-from casp_mem.errors import JSONRetriesExhausted
+from casp_mem.errors import JSONRetriesExhausted, IncompleteModelResponse
 
 
 def retry_json_response(create, kwargs, record, *, allow_prefix=False, split_on_length=False):
@@ -15,7 +15,7 @@ def retry_json_response(create, kwargs, record, *, allow_prefix=False, split_on_
         try:
             response=create(**request)
         except ValueError as exc:
-            if str(exc) != 'model response truncated or incomplete':raise
+            if not isinstance(exc, IncompleteModelResponse) and str(exc) != 'model response truncated or incomplete':raise
             if split_on_length and getattr(exc, 'finish_reason', None) == 'length':
                 record({'attempt':attempt+1, 'reason':'length', 'status':'split'})
                 raise

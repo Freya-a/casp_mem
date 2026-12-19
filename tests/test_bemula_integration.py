@@ -185,47 +185,67 @@ def test_deepseek_retries_invalid_verdict_and_does_not_cache_it(monkeypatch, tmp
     assert len((tmp_path/'cache').read_text().splitlines()) == 1
 
 
-def test_concurrent_checkpoint_extension_and_retry(monkeypatch, tmp_path):
-    import time
-    from scripts import run_bemula
-    dataset = tmp_path / 'dataset'
-    dataset.mkdir()
+
+def test_independent_workers_checkpoint_and_resume(tmp_path):
+    import sys
+    import hashlib
+    dataset = tmp_path / 'dataset'; dataset.mkdir()
     instances = [json.loads(line) for line in (DATA / 'dialogues.jsonl').open()][:3]
     ids = {x['instance_id'] for x in instances}
-    questions = [json.loads(line) for line in (DATA / 'questions.jsonl').open()
-                 if json.loads(line)['instance_id'] in ids]
+    questions = [json.loads(line) for line in (DATA / 'questions.jsonl').open() if json.loads(line)['instance_id'] in ids]
     for filename, rows in [('dialogues.jsonl', instances), ('questions.jsonl', questions)]:
         (dataset / filename).write_text(''.join(json.dumps(x) + '\n' for x in rows))
-    config = tmp_path / 'config'
-    config.write_text('test')
-    out = tmp_path / 'out'
-    marker = tmp_path / 'fail'
-    marker.touch()
-    class Record:
-        def __init__(self, instance_id): self.instance_id = instance_id
-        def model_dump(self, **kwargs): return {'instance_id': self.instance_id}
-    def fake_instance(adapter, inst, items, judge):
-        with (tmp_path / 'events').open('a') as f:
-            f.write(json.dumps([inst.instance_id, 'start', time.monotonic()]) + '\n')
-        time.sleep(0.2)
-        if inst.instance_id == instances[1]['instance_id'] and marker.exists():
-            raise RuntimeError('injected failure')
-        with (tmp_path / 'events').open('a') as f:
-            f.write(json.dumps([inst.instance_id, 'end', time.monotonic()]) + '\n')
-        return [Record(inst.instance_id)]
-    monkeypatch.setattr(run_bemula.official, 'run_instance', fake_instance)
+    config = tmp_path / 'config'; config.write_text('test')
+    out = tmp_path / 'out'; marker = tmp_path / 'fail'; marker.touch()
+    script = tmp_path / 'worker.py'
+    script.write_text("""import json, os, pathlib, signal, sys, time
+instance, directory, failed, marker = sys.argv[1:]
+if instance == failed and pathlib.Path(marker).exists():
+    print('intentional failure', file=sys.stderr, flush=True)
+    os.kill(os.getpid(), signal.SIGKILL)
+time.sleep(0.2)
+pathlib.Path(directory, 'result.json').write_text(json.dumps({'instance_id': instance, 'records': [{'instance_id': instance}]}))
+""")
+    def command(inst, directory):
+        return [sys.executable, str(script), inst.instance_id, str(directory), instances[1]['instance_id'], str(marker)]
     factory = lambda path: object()
-    with pytest.raises(RuntimeError, match='injected failure'):
-        run(dataset, out, 'casp', 2, config, factory, instance_concurrency=2)
-    assert len(list((out / 'samples').glob('*.json'))) == 1
-    events = [json.loads(x) for x in (tmp_path / 'events').read_text().splitlines()]
-    assert len([e for e in events if e[1] == 'start' and e[2] < next(x[2] for x in events if x[1] == 'end')]) == 2
+    with pytest.raises(RuntimeError, match='SIGKILL'):
+        run(dataset, out, 'casp', 3, config, factory, instance_concurrency=2, worker_command_factory=command)
+    saved = list((out/'samples').glob('*.json'))
+    assert len(saved) == 2
+    hashes = {p.name:hashlib.sha256(p.read_bytes()).hexdigest() for p in saved}
+    events = [json.loads(x) for x in (out/'instance_processes.jsonl').read_text().splitlines()]
+    assert any(x.get('signal') == 'SIGKILL' and x.get('returncode') == -9 for x in events)
+    failed = next(x for x in events if x.get('signal') == 'SIGKILL')
+    assert 'intentional failure' in Path(failed['stderr']).read_text()
     marker.unlink()
-    assert run(dataset, out, 'casp', 3, config, factory, instance_concurrency=2) == 3
-    assert len(list((out / 'samples').glob('*.json'))) == 3
-    rows = [json.loads(x) for x in (out / 'predictions.jsonl').read_text().splitlines()]
-    assert [row['instance_id'] for row in rows] == [x['instance_id'] for x in instances]
-    events = [json.loads(x) for x in (tmp_path / 'events').read_text().splitlines()]
-    assert sum(e[0] == instances[0]['instance_id'] and e[1] == 'start' for e in events) == 1
-    with pytest.raises(ValueError, match='not an extension'):
-        run(dataset, out, 'casp', 2, config, factory, instance_concurrency=2)
+    assert run(dataset, out, 'casp', 3, config, factory, instance_concurrency=2, worker_command_factory=command) == 3
+    assert len(list((out/'samples').glob('*.json'))) == 3
+    assert hashes == {name:hashlib.sha256((out/'samples'/name).read_bytes()).hexdigest() for name in hashes}
+    events = [json.loads(x) for x in (out/'instance_processes.jsonl').read_text().splitlines()]
+    assert sum(x.get('event') == 'started' and x.get('instance_id') == instances[0]['instance_id'] for x in events) == 1
+    rows = [json.loads(x) for x in (out/'predictions.jsonl').read_text().splitlines()]
+    assert [r['instance_id'] for r in rows] == [i['instance_id'] for i in instances]
+
+
+def test_manifest_migration_requires_explicit_matching_runner_hash(tmp_path):
+    import sys
+    dataset = tmp_path/'dataset'; dataset.mkdir()
+    instances = [json.loads(line) for line in (DATA/'dialogues.jsonl').open()][:2]
+    ids = {x['instance_id'] for x in instances}
+    questions = [json.loads(line) for line in (DATA/'questions.jsonl').open() if json.loads(line)['instance_id'] in ids]
+    for name, rows in [('dialogues.jsonl', instances), ('questions.jsonl', questions)]:
+        (dataset/name).write_text(''.join(json.dumps(x)+'\n' for x in rows))
+    config=tmp_path/'config'; config.write_text('test'); out=tmp_path/'out'
+    script=tmp_path/'worker.py'
+    script.write_text("import json,pathlib,sys\ni,d=sys.argv[1:]\npathlib.Path(d,'result.json').write_text(json.dumps({'instance_id':i,'records':[]}))\n")
+    def cmd(inst, directory): return [sys.executable,str(script),inst.instance_id,str(directory)]
+    run(dataset,out,'casp',2,config,lambda p:object(),instance_concurrency=2,worker_command_factory=cmd)
+    manifest=out/'manifest.json'; old=json.loads(manifest.read_text()); old['runner_sha256']='a'*64; old['backend_sha256']='b'*64
+    manifest.write_text(json.dumps(old))
+    with pytest.raises(ValueError,match='manifest'):
+        run(dataset,out,'casp',2,config,lambda p:object(),instance_concurrency=2,worker_command_factory=cmd)
+    with pytest.raises(ValueError,match='manifest'):
+        run(dataset,out,'casp',2,config,lambda p:object(),instance_concurrency=2,worker_command_factory=cmd,resume_runner_sha256='a'*64)
+    run(dataset,out,'casp',2,config,lambda p:object(),instance_concurrency=2,worker_command_factory=cmd,resume_runner_sha256='a'*64,resume_backend_sha256='b'*64)
+    assert json.loads((out/('manifest_before_runner_'+'a'*64+'.json')).read_text()) == old

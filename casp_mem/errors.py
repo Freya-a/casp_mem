@@ -16,3 +16,8 @@ class IncompleteModelResponse(ValueError):
         self.input_tokens = input_tokens
         self.output_tokens = output_tokens
         self.max_tokens = max_tokens
+
+    def __str__(self):
+        return (f'{super().__str__()} (finish_reason={self.finish_reason!r}, '
+                f'choices_empty={self.choices_empty!r}, input_tokens={self.input_tokens!r}, '
+                f'output_tokens={self.output_tokens!r}, max_tokens={self.max_tokens!r})')

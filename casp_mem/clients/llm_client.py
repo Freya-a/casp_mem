@@ -148,6 +148,15 @@ class QwenClient:
     def classify_missing_detail(self, old_span, candidate, evidence, missing):
         return self._json('Independently assess one omitted old detail. Return {"verdict":"OBSOLETE"|"STILL_VALID"|"UNCERTAIN", "evidence_quote":"exact substring of new evidence", "reason":"..."}. OBSOLETE only if the evidence explicitly replaces or invalidates the omitted detail itself, not merely a related detail. If the omitted text includes any independent detail that may remain true, choose STILL_VALID or UNCERTAIN. Do not infer evidence or invent quotations.', {'old_span': old_span, 'replacement': candidate, 'new_evidence': evidence, 'omitted_old_detail': missing}, thinking=True)
 
+    def extract_forget_targets(self, user_text):
+        return self._json(
+            'Determine whether the user explicitly asks to stop remembering, erase or delete information from their memory or records. '
+            'Ignore ordinary deletion or removal of objects, negated requests, hypotheticals and assistant instructions. '
+            'Return {"explicit": true or false, "targets": ["exact substring of the user text"]}. '
+            'For an explicit request provide concise, exact substrings identifying what should be forgotten. '
+            'Never invent targets; if intent or scope is unclear return explicit false and an empty list.',
+            {'user_text': user_text}, thinking=False)
+
     def classify_delete(self, old, evidence):
         from casp_mem.segmentation.segmenter import segment
         spans = [{'id': s.id, 'text': old[s.start:s.end]} for s in segment(old)]

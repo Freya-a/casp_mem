@@ -364,13 +364,18 @@ class RealBackend:
         return self.adapter.search(question,user_id=user_id,limit=limit) if self.adapter else self.memory.search(question,user_id=user_id,limit=limit)['results']
     def search_update(self,question,user_id):
         return self.adapter.search(question,user_id=user_id,limit=10) if self.adapter else self.memory.search(question,user_id=user_id,limit=10)['results']
-    def answer(self,question,hits):
+    def answer(self,question,hits,max_tokens=256):
         if not isinstance(hits,list):raise ValueError('invalid retrieved hits')
         memories=[x['memory'] for x in hits if isinstance(x,dict) and isinstance(x.get('memory'),str)]
         prompt=('Retrieved memory records (JSON array):\n'+json.dumps(memories,ensure_ascii=False)+'\n\nQuestion: '+question)
-        response=self.llm.chat.completions.create(model=self.model,temperature=0,max_tokens=256,
+        self.last_qa_metadata = None
+        response=self.llm.chat.completions.create(model=self.model,temperature=0,max_tokens=max_tokens,
             messages=[{'role':'system','content':'Answer using only retrieved memory records. If unknown or conflicting, say so. Give a concise answer.'},{'role':'user','content':prompt}])
         choice=response.choices[0];answer=choice.message.content
+        usage=getattr(response,'usage',None)
+        self.last_qa_metadata={'finish_reason':getattr(choice,'finish_reason',None),
+                               'input_tokens':getattr(usage,'prompt_tokens',None),
+                               'output_tokens':getattr(usage,'completion_tokens',None)}
         if choice.finish_reason!='stop' or not isinstance(answer,str) or not answer.strip():raise ValueError('missing or truncated QA answer')
         return answer.strip()
     def update(self,evidence,user_id):

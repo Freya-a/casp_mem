@@ -160,3 +160,17 @@ def test_instrumented_bemula_casp_length_reaches_batch_planner(tmp_path, monkeyp
     _, info = plan_action_batches(['a','b'], {}, {}, {}, request)
     assert calls == [8192, 8192, 8192]
     assert [row['status'] for row in info['batches']] == ['split_length', 'completed', 'completed']
+
+
+def test_duplicate_target_before_writes_is_logged_and_skipped(tmp_path):
+    from scripts.run_bemula import MemoryAdapter
+    from scripts.run_benchmark import UpdateFailure
+    class Backend:
+        def update(self, *args):
+            raise UpdateFailure("multiple actions target the same memory id '23'", [])
+    adapter = MemoryAdapter(Backend(), 'casp', tmp_path)
+    adapter.begin_instance(SimpleNamespace(instance_id='i')); adapter.reset()
+    adapter._write([{'role':'user', 'content':'hello'}])
+    row = json.loads((tmp_path / 'duplicate_target_skips.jsonl').read_text())
+    assert (row['instance_id'], row['variant'], row['write_index']) == ('i', 'control', 1)
+    assert json.loads((tmp_path / 'action_audit.jsonl').read_text())['status'] == 'failed'

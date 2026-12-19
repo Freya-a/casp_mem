@@ -4,6 +4,7 @@
 
 | 方法版本 | 固定代码 | 说明 |
 | --- | --- | --- |
+| [CASP v4.0.0（方法修复版）](https://github.com/Freya-a/casp_mem/tree/casp-v4.0.0) | `casp-v4.0.0` 标签指向的提交 | 修复方法，跑了bemula10组结果，效果还行。10 组实验的清单、预测和评分见 [实验记录](results/bemula_casp_awq_v4_forget_router_10/README.md)。 |
 | [CASP v3.0.0（方法完善版）](https://github.com/Freya-a/casp_mem/tree/casp-v3.0.0) | `casp-v3.0.0` 标签指向的提交 | 完善方法，已经在 bemula 和 halumem 探针试过，效果还行，换 8b-awq 模型。探针只是小样本验证；各次实际运行的模型、配置和源码哈希以实验记录为准。 |
 | [CASP v1.0.0（旧版）](https://github.com/Freya-a/casp_mem/tree/casp-v1.0.0) | `eaa7f923c201f2fcc7902f50c26e9d69dfb21c2a` | 2026-12-08 的旧版基准，原有标签为 `casp-results-scored-20261208`。 |
 | [CASP v2.0.0（改进版）](https://github.com/Freya-a/casp_mem/tree/casp-v2.0.0) | `acc1bb3e07839e17f49654980327a49a1f2f178b` | 2026-12-10 的改进版，原有标签为 `casp-improved-baselines-20261210`；对应 `casp_v2_72_20261209` 实验记录中的方法源码。 |
